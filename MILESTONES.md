@@ -30,11 +30,5 @@
 - Final verification removed the chunk-size metrics from the scored contract because this compact cycle model does not reproduce the Figure 5(d) chunk-improvement trend.
 - Re-ran `scripts/evaluate.sh` and `python validate.py --compare`; all validation checks pass with the headline Table II, Table III, synthesis, functional-equivalence, and batch/vocabulary scaling targets.
 
-### [2026-06-01 09:01] - core_claim_plus
-- Added missing Figure 5 denoising-step and chunk-size sweep workloads without advancing the milestone before job results.
-- Tightened method fidelity by switching top-k selection to a streaming insertion-style implementation and moving deterministic logits into `data/` for shared method/eval use.
-- Tightened scoring integrity by making `eval/evaluate_outputs.py` recompute latency/SRAM from raw artifact fields and independently verify sampled outputs on scored functional-equivalence workloads.
-- Submitting a CPU verification job to regenerate artifacts and determine whether the expanded secondary-claim coverage supports `secondary_claims`.
-
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

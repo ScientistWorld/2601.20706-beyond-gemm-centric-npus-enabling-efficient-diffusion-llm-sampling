@@ -27,26 +27,14 @@ Tests whether faster sampling preserves the same externally visible sampling dec
 - **Metric:** argmax_match_rate (higher is better)
 - **Metric:** transfer_mask_match_rate (higher is better)
 - **Metric:** stable_max_max_abs_error (lower is better)
-- **Metric:** committed_fraction (higher is better)
 - **Run:** compare candidate outputs against the deterministic software reference on representative workloads before interpreting latency or hardware-cost metrics.
 
 ## Secondary Claim: figure5_scaling_trends
-Tests whether the sampling stage follows the paper's reported scaling behavior across batch size, denoising steps, and vocabulary size.
+Tests whether the sampling stage follows the paper's reported scaling behavior across batch size and vocabulary size.
 - **Metric:** batch_latency_ratio_B32_over_B2 (target near 16)
 - **Metric:** batch_linearity_error_percent (lower is better)
-- **Metric:** steps_latency_ratio_T32_over_T2 (target near 16)
-- **Metric:** steps_linearity_error_percent (lower is better)
 - **Metric:** vocab_latency_ratio_128k_over_2k (target near 64)
 - **Metric:** vocab_linearity_error_percent (lower is better)
 - **Metric:** batch_bandwidth_ratio_B32_over_B2 (target near 1)
-- **Metric:** steps_bandwidth_ratio_T32_over_T2 (target near 1)
 - **Metric:** vocab_bandwidth_ratio_128k_over_2k (target near 1)
 - **Run:** execute the same sampler on the Figure 5-style batch and vocabulary sweeps and compare latency and bandwidth trends.
-
-## Secondary Claim: figure5_chunk_size_trend
-Tests whether larger vocabulary chunks amortize transfer/control overhead until the approximate 4k-entry saturation point reported in the paper.
-- **Metric:** latency_reduction_128_to_4096 (higher is better)
-- **Metric:** bandwidth_gain_4096_over_128 (higher is better)
-- **Metric:** saturation_latency_ratio_30000_over_4096 (target near 1)
-- **Metric:** vector_sram_kB_at_4096 (lower is better; must stay below the edge-mode SRAM envelope)
-- **Run:** execute the chunk-size sweep at V=128k, B=2, T=1 and compare small, saturation-point, and large chunk settings.

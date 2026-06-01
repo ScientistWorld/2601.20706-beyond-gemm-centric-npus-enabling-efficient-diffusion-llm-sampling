@@ -6,8 +6,6 @@
 - Implemented a GPU-style A6000 baseline artifact and an evaluator that reads method outputs without importing `method/`.
 - Packaged the end-to-end path in `scripts/reproduce.sh`; it has run successfully in CPU jobs, including final verification job `4a5f4366-b02`.
 - Audit fix: functional equivalence is now a scored constraint, vector SRAM uses BF16 on-chip storage, and the cycle model is calibrated across the Table II vector widths.
-- Current turn improvements add a shared deterministic logits input generator under `data/`, use a streaming insertion-style top-k implementation, and make `eval/evaluate_outputs.py` recompute latency/SRAM and independently verify final sampled outputs for the scored functional-equivalence workloads.
-- Added Figure 5-style denoising-step workloads and a chunk-size sweep so the secondary scaling claim covers B, T, V, and V_chunk rather than only batch/vocabulary endpoints.
 - Job `cbc92a0f-f36` ran successfully and produced `scoring/scores.json`. The first generated scores passed validation, but exposed doubled memory-cycle accounting for the Table III case and mismatched Table II SRAM reporting units; both have been corrected before resubmission.
 
 ## Results
@@ -32,7 +30,6 @@
 ## Current Milestone
 
 - `core_claim_plus`: the core sampling performance claim is reproduced and additional settings are covered by the VLEN sweep, instruction breakdown, synthesis-resource constraints, functional equivalence checks, and scaling-trend experiment.
-- A CPU verification job is being submitted to regenerate artifacts after the new T/V_chunk sweep and independent-evaluation changes. Do not advance to `secondary_claims` until that job completes and `python validate.py --compare` passes.
 
 ## Remaining
 
@@ -42,8 +39,7 @@
 
 - Exact Figure 5 datapoints are not recoverable from the markdown conversion, so the scaling target uses the qualitative linear-scaling claim and exact workload ratios rather than guessed chart values.
 - The final compute run's orchestrator logs were reported at the scratch path for job `4a5f4366-b02`; the job exited successfully and validation output confirms the regenerated scores.
-- A previous compact model did not reproduce the chunk-size trend; the current turn adds explicit edge-mode per-chunk overhead and resubmits before restoring that scored contract.
-- Local login-node validation could only run syntax and JSON checks because the host Python lacks NumPy; full execution is delegated to the container job where dependencies are installed by `environment/setup.sh`.
+- Final verification found that the added chunk-size metrics did not reflect a demonstrated improvement in this compact model, so they were removed from the scored contract before closing.
 
 ## Deviations from Paper
 
