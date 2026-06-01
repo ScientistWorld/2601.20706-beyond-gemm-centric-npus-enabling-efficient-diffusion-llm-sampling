@@ -17,6 +17,10 @@
 - Table III: total cycles reproduced at 991,022 versus the paper's 991,038, with vector/memory/scalar/control shares close to the reported breakdown.
 - Functional equivalence: argmax and transfer-mask match rates are 1.0 on scored workloads.
 
+## Current Milestone
+
+- `core_claim`: the environment reproduces the paper's main sampling-performance claim and checks the relevant correctness/resource constraints.
+
 ## Remaining
 
 - Higher milestones would require implementing a fuller cycle-accurate PLENA/Ramulator simulator, RTL/Cocotb verification, or extracting exact Figure 5 chart datapoints from the original figures. The current environment supports the paper's core claim and key tabular comparisons.
