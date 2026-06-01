@@ -1,17 +1,18 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can the sampling phase of diffusion language model inference be executed substantially faster and more efficiently than a conventional GPU baseline while preserving the exact token-selection behavior of a standard software implementation?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Diffusion LLM decoding repeatedly processes vocabulary-sized logits for multiple positions and denoising steps. As transformer compute becomes faster through optimized kernels and quantization, this non-matrix sampling work can become a major fraction of end-to-end latency. A good solution would make diffusion decoding practical on accelerator hardware without changing the model's outputs.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful reproduction should:
+
+- Match a software reference for selected token IDs and transfer masks across representative sampling workloads.
+- Reduce or explain sampling latency relative to the GPU/reference baseline under comparable workload settings.
+- Report resource and efficiency constraints, including SRAM footprint, bandwidth behavior, and area/power where modeled.
+- Demonstrate scaling behavior across batch size, denoising steps, vocabulary size, and logit chunk size.

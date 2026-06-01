@@ -3,19 +3,19 @@
 Check off items as you complete them. Order doesn't matter — work however makes sense for this paper.
 
 ## Briefing
-- [ ] `briefing/problem.md` (method-agnostic)
-- [ ] `briefing/evaluation.md` (method-agnostic)
-- [ ] `briefing/method.md`
-- [ ] `briefing/overview.md`
+- [x] `briefing/problem.md` (method-agnostic)
+- [x] `briefing/evaluation.md` (method-agnostic)
+- [x] `briefing/method.md`
+- [x] `briefing/overview.md`
 
 ## Scoring
 - [ ] `scoring/reference.json` — paper's reported numbers
 - [ ] Workspace validated via `python validate.py`
 - [ ] `scoring/scores.json` — reproduced numbers (must match reference.json experiment/metric structure)
-- [ ] `scoring/EXPERIMENTS.md` — high-level purpose of each experiment in `scores.json` (do not edit until wrap up)
-- [ ] `scoring/TARGETS.md` — primary, constraint, and ablation targets (do not edit until wrap up)
-- [ ] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed (do not edit until wrap up)
-- [ ] `scoring/DIRECTION.md` — research direction scope for scientist (do not edit until wrap up)
+- [x] `scoring/EXPERIMENTS.md` — high-level purpose of each experiment in `scores.json` (do not edit until wrap up)
+- [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets (do not edit until wrap up)
+- [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed (do not edit until wrap up)
+- [x] `scoring/DIRECTION.md` — research direction scope for scientist (do not edit until wrap up)
 
 ## Code
 - [ ] Evaluation code in `eval/`
