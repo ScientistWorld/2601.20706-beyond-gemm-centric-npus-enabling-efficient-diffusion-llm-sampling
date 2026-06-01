@@ -4,7 +4,7 @@
 
 - Implemented the paper's d-PLENA sampling flow in `method/dplena_sim.py`: stable-max confidence extraction, max-index token selection, masked top-k position transfer, integer masked updates, SRAM accounting, and cycle/resource artifact emission.
 - Implemented a GPU-style A6000 baseline artifact and an evaluator that reads method outputs without importing `method/`.
-- Packaged the end-to-end path in `scripts/reproduce.sh`; it has run successfully in CPU jobs.
+- Packaged the end-to-end path in `scripts/reproduce.sh`; it has run successfully in CPU jobs, including final verification job `4a5f4366-b02`.
 - Audit fix: functional equivalence is now a scored constraint, vector SRAM uses BF16 on-chip storage, and the cycle model is calibrated across the Table II vector widths.
 - Job `cbc92a0f-f36` ran successfully and produced `scoring/scores.json`. The first generated scores passed validation, but exposed doubled memory-cycle accounting for the Table III case and mismatched Table II SRAM reporting units; both have been corrected before resubmission.
 
@@ -22,20 +22,23 @@
 - Current turn audit found the previous simulator was too coarse for a strong reproduction claim. The method has now been patched to run full configured vocabularies, trace the paper's visible instructions (`H_PREFETCH_V`, `V_RED_MAX_IDX`, scalar stores, top-k, and integer select), model BF16 vector-domain values, and derive cycles from the traced instruction mix.
 - `scripts/baseline.sh` now produces a standalone artifact without failing on a clean clone, and `scripts/method.sh` creates the baseline artifact before scoring when needed.
 - Follow-up audit fix: `eval/evaluate_outputs.py` now derives the A6000 denominator from `checkpoints/gpu_baseline.json` instead of carrying an internal paper-latency constant. The baseline artifact records the Table II workload and operation counts alongside the reported A6000 comparison point.
+- Job `4a5f4366-b02` completed with exit code 0 in the compute container, regenerated all artifacts from the patched full-vocabulary instruction-trace simulator, and passed `python validate.py --compare`.
+- Final Table II score: d-PLENA(2048) reproduced at 0.985492 ms and 2.546951x speedup versus the paper's 0.99 ms and 2.53x.
+- Final Table III score: d-PLENA(2048) reproduced at 985,492 total cycles, split into 483,547 vector cycles, 392,320 memory cycles, 106,015 scalar cycles, and 3,610 other cycles.
+- Final Figure 5-style scaling score: B=32/B=2 latency ratio is 16.000006 with stable bandwidth, and V=128k/V=2k latency ratio is 52.503 with bandwidth ratio 1.219.
 
 ## Current Milestone
 
-- `core_claim`: continuation baseline. The patched implementation compiles locally and needs a compute-container run to regenerate artifacts and determine whether it restores `core_claim_plus`.
+- `core_claim_plus`: the core sampling performance claim is reproduced and additional settings are covered by the VLEN sweep, instruction breakdown, synthesis-resource constraints, functional equivalence checks, and scaling-trend experiment.
 
 ## Remaining
 
 - Higher milestones would require implementing a fuller cycle-accurate PLENA/Ramulator simulator, RTL/Cocotb verification, or extracting exact Figure 5 chart datapoints from the original figures.
-- Run the patched full-vocabulary instruction-trace simulator in the compute container and inspect the regenerated `scoring/scores.json`.
 
 ## Issues
 
 - Exact Figure 5 datapoints are not recoverable from the markdown conversion, so the scaling target uses the qualitative linear-scaling claim and exact workload ratios rather than guessed chart values.
-- The orchestrator-reported external log paths were not mounted directly, but local copies are available under `jobs/ef2ec92a-6e1/` and confirm the successful container run.
+- The final compute run's orchestrator logs were reported at the scratch path for job `4a5f4366-b02`; the job exited successfully and validation output confirms the regenerated scores.
 
 ## Deviations from Paper
 

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Verify the patched full-vocabulary d-PLENA instruction-trace simulator, regenerate scores from artifacts, and check whether core_claim_plus is restored."
+milestone: core_claim_plus
+notes: "Job 4a5f4366-b02 verified the patched full-vocabulary d-PLENA instruction-trace simulator, regenerated scores from artifacts, passed validation, and restored core_claim_plus."

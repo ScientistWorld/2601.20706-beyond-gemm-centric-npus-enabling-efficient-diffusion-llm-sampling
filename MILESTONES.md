@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -14,5 +14,11 @@
 - Patched evaluation so speedup scoring consumes the generated baseline artifact rather than an evaluator-local paper constant.
 - Submitting a CPU verification job to regenerate scores from the patched full-vocabulary instruction-trace simulator and determine whether `core_claim_plus` is restored.
 
+### [2026-06-01 08:27] - core_claim_plus
+- Job `4a5f4366-b02` completed with exit code 0 inside the compute container.
+- Regenerated `checkpoints/gpu_baseline.json`, `checkpoints/dplena_results.json`, and `scoring/scores.json` from the patched implementation, then passed `python validate.py --compare`.
+- Restored `core_claim_plus`: Table II d-PLENA(2048) reproduced at 0.985492 ms and 2.546951x speedup, with full-vocabulary instruction tracing and functional equivalence constraints passing at 1.0 match rate.
+- Additional settings are scored through the VLEN sweep, instruction breakdown, synthesis-resource constraints, and Figure 5-style batch/vocabulary scaling trends.
+
 ## Stop Justification
-- Not stopped. A CPU compute job is being submitted to verify the full-vocabulary instruction-trace simulator and regenerate scores.
+- Stopping at `core_claim_plus` with a validated reusable environment. Higher milestones would require rebuilding unreleased PLENA/Ramulator or RTL/Cocotb infrastructure and extracting exact Figure 5 datapoints that are not recoverable from the markdown conversion.
