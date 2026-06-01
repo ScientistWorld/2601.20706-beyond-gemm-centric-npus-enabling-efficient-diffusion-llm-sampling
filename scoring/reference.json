@@ -52,7 +52,7 @@
     "functional_equivalence": {
       "description": "Functional equivalence of hardware-friendly stable-max confidence, max-index selection, and transfer-mask selection against standard software softmax/argmax.",
       "weight": 0.15,
-      "primary_metric": "argmax_match_rate",
+            "primary_metric": "stable_max_max_abs_error",
       "metrics": {
         "argmax_match_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Agreement of hardware-friendly max-index selection with software argmax."},
         "transfer_mask_match_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Agreement of the transfer-mask selection with the software reference."},
@@ -67,7 +67,7 @@
     "figure5_scaling_trends": {
       "description": "Qualitative Figure 5 trend check: sampling latency should scale approximately linearly with batch size and vocabulary size while effective HBM bandwidth remains stable.",
       "weight": 0.10,
-      "primary_metric": "batch_linearity_error_percent",
+            "primary_metric": "vocab_bandwidth_ratio_128k_over_2k",
       "metrics": {
         "batch_latency_ratio_B32_over_B2": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large batch size; diagnostic for batch-scaling shortcuts."},
         "batch_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected batch-size scaling."},

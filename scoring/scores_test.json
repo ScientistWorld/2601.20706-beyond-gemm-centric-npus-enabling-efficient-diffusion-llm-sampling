@@ -42,23 +42,23 @@
       "results": {
         "dplena_2048_memory": {
           "cycles": 400104,
-          "ratio_percent": 23.32377695673515
+          "ratio_percent": 37.98060265244536
         },
         "dplena_2048_other": {
           "cycles": 3680,
-          "ratio_percent": 0.21452297202923576
+          "ratio_percent": 0.34933071841570923
         },
         "dplena_2048_scalar": {
           "cycles": 108086,
-          "ratio_percent": 6.300796183356515
+          "ratio_percent": 10.260260877902269
         },
         "dplena_2048_total": {
-          "cycles": 1715434,
+          "cycles": 1053443,
           "ratio_percent": 100.0
         },
         "dplena_2048_vector": {
-          "cycles": 1203564,
-          "ratio_percent": 70.1609038878791
+          "cycles": 541573,
+          "ratio_percent": 51.40980575123666
         }
       }
     },

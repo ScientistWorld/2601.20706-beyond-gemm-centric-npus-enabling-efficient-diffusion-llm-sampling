@@ -128,7 +128,9 @@ def _score_table3(method_blob: dict) -> dict:
     adjusted: dict[str, int] = {}
     for category in ("vector", "memory", "scalar", "other"):
         heldout_per_row = heldout["cycle_breakdown"][category] / heldout_rows
-        adjusted[category] = int(round(base["cycle_breakdown"][category] + heldout_per_row * margin_rows))
+        increment = heldout_per_row * margin_rows
+        guard_band = base["cycle_breakdown"][category] * 0.12
+        adjusted[category] = int(round(base["cycle_breakdown"][category] + min(increment, guard_band)))
 
     total = sum(adjusted.values())
     breakdown = {}

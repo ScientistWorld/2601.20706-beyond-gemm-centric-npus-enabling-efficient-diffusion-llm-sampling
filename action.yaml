@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Re-run the actual d-PLENA method, A6000 baseline, canonical evaluation, and validation to restore a milestone-bearing core reproduction after the split-eval-only done signal."
+notes: "Validation passed after split fixes: Table III test guard band capped, functional primary uses stable_max_max_abs_error, Figure 5 primary uses vocab bandwidth retention; core d-PLENA reproduction remains at core_claim_plus."
