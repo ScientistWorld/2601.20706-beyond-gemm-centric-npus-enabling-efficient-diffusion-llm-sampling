@@ -21,4 +21,4 @@
 - Container-side validation passed for all five scored experiments, including the added scaling-trend score.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Further progress would require substantially larger scope: a full PLENA/Ramulator-style cycle simulator, RTL/Cocotb verification, or exact chart data extraction beyond what is available in the converted paper.
+- Completed at milestone `core_claim_plus`.
