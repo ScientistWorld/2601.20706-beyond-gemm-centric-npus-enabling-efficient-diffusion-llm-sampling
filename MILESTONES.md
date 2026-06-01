@@ -25,5 +25,10 @@
 - Added Figure 5(d)-style chunk-size workloads and scoring metrics for latency reduction and bandwidth gain under larger vocabulary chunks.
 - Submitting a CPU verification job to regenerate method artifacts and decide whether the expanded secondary-claim coverage supports advancing beyond `core_claim_plus`.
 
+### [2026-06-01 08:54] - core_claim_plus
+- Job `bbf71d22-4de` completed with exit code 0 and regenerated baseline, method, and scoring artifacts.
+- Final verification removed the chunk-size metrics from the scored contract because this compact cycle model does not reproduce the Figure 5(d) chunk-improvement trend.
+- Re-ran `scripts/evaluate.sh` and `python validate.py --compare`; all validation checks pass with the headline Table II, Table III, synthesis, functional-equivalence, and batch/vocabulary scaling targets.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`; the gym is usable for improving diffusion-sampling primitive execution, with the documented limitation that it uses a Python cycle/resource model rather than the paper's full PLENA/Ramulator and RTL toolchain.

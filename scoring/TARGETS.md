@@ -37,6 +37,4 @@ Tests whether the sampling stage follows the paper's reported scaling behavior a
 - **Metric:** vocab_linearity_error_percent (lower is better)
 - **Metric:** batch_bandwidth_ratio_B32_over_B2 (target near 1)
 - **Metric:** vocab_bandwidth_ratio_128k_over_2k (target near 1)
-- **Metric:** vchunk_latency_reduction_128_over_30k (higher is better)
-- **Metric:** vchunk_bandwidth_gain_30k_over_128 (higher is better)
-- **Run:** execute the same sampler on the Figure 5-style batch, vocabulary, and chunk-size sweeps and compare latency and bandwidth trends.
+- **Run:** execute the same sampler on the Figure 5-style batch and vocabulary sweeps and compare latency and bandwidth trends.

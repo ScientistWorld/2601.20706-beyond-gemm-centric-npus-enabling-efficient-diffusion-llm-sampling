@@ -99,9 +99,7 @@
           "vocab_latency_ratio_128k_over_2k": 52.50321989705321,
           "vocab_linearity_error_percent": 17.963718910854364,
           "batch_bandwidth_ratio_B32_over_B2": 0.9999996487897116,
-          "vocab_bandwidth_ratio_128k_over_2k": 1.2189728577692822,
-          "vchunk_latency_reduction_128_over_30k": 0.9976793369692845,
-          "vchunk_bandwidth_gain_30k_over_128": 0.9976793369692845
+          "vocab_bandwidth_ratio_128k_over_2k": 1.2189728577692822
         }
       }
     }

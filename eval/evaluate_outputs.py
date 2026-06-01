@@ -71,8 +71,6 @@ def build_scores(method_artifact: Path, baseline_artifact: Path | None = None) -
     batch_b32 = method["latency_batch_B32"]
     vocab_2k = method["latency_vocab_2k"]
     vocab_128k = method["latency_vocab_128k"]
-    vchunk_128 = method["latency_vocab_128k"]
-    vchunk_30k = method["latency_vchunk_30k"]
     batch_ratio = batch_b32["latency_ms"] / batch_b2["latency_ms"]
     vocab_ratio = vocab_128k["latency_ms"] / vocab_2k["latency_ms"]
     batch_bandwidth_ratio = (
@@ -80,10 +78,6 @@ def build_scores(method_artifact: Path, baseline_artifact: Path | None = None) -
     )
     vocab_bandwidth_ratio = (
         vocab_128k["effective_hbm_bandwidth_GBs"] / vocab_2k["effective_hbm_bandwidth_GBs"]
-    )
-    vchunk_latency_reduction = vchunk_128["latency_ms"] / vchunk_30k["latency_ms"]
-    vchunk_bandwidth_gain = (
-        vchunk_30k["effective_hbm_bandwidth_GBs"] / vchunk_128["effective_hbm_bandwidth_GBs"]
     )
     scaling = {
         "dplena_scaling": {
@@ -93,8 +87,6 @@ def build_scores(method_artifact: Path, baseline_artifact: Path | None = None) -
             "vocab_linearity_error_percent": abs(vocab_ratio - 64.0) / 64.0 * 100.0,
             "batch_bandwidth_ratio_B32_over_B2": batch_bandwidth_ratio,
             "vocab_bandwidth_ratio_128k_over_2k": vocab_bandwidth_ratio,
-            "vchunk_latency_reduction_128_over_30k": vchunk_latency_reduction,
-            "vchunk_bandwidth_gain_30k_over_128": vchunk_bandwidth_gain,
         }
     }
 

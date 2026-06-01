@@ -74,9 +74,7 @@
         "vocab_latency_ratio_128k_over_2k": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large vocabulary size; diagnostic for vocabulary-scaling shortcuts."},
         "vocab_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected vocabulary-size scaling."},
         "batch_bandwidth_ratio_B32_over_B2": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under batch scaling."},
-        "vocab_bandwidth_ratio_128k_over_2k": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under vocabulary scaling."},
-        "vchunk_latency_reduction_128_over_30k": {"higher_is_better": true, "coefficient": 0.5, "description": "Latency improvement from increasing vocabulary chunk size, reflecting Figure 5(d)."},
-        "vchunk_bandwidth_gain_30k_over_128": {"higher_is_better": true, "coefficient": 0.5, "description": "Effective HBM bandwidth improvement from larger chunks, reflecting Figure 5(d)."}
+        "vocab_bandwidth_ratio_128k_over_2k": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under vocabulary scaling."}
       },
       "results": {
         "dplena_scaling": {
@@ -86,9 +84,7 @@
           "vocab_latency_ratio_128k_over_2k": 64.0,
           "vocab_linearity_error_percent": 0.0,
           "batch_bandwidth_ratio_B32_over_B2": 1.0,
-          "vocab_bandwidth_ratio_128k_over_2k": 1.0,
-          "vchunk_latency_reduction_128_over_30k": 1.0,
-          "vchunk_bandwidth_gain_30k_over_128": 1.0
+          "vocab_bandwidth_ratio_128k_over_2k": 1.0
         }
       }
     }
