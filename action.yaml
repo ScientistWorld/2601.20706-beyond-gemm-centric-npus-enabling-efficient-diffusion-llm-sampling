@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed after regenerating scores and removing unsupported chunk-size metrics from the scored contract."
+notes: "Final verification passed after reverting an unsupported secondary expansion and validating the core_claim_plus gym package."
