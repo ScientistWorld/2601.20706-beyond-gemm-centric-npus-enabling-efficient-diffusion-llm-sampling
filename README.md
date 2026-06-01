@@ -263,6 +263,32 @@ Run the headline comparison at the paper's reported workload: batch size 16, blo
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 08:22] - method_runs
+- Audited the prior simulator and found it was too coarse: it generated reduced synthetic logits and reported fitted cycle totals without an explicit d-PLENA instruction stream.
+- Reworked `method/dplena_sim.py` to execute full configured vocabulary rows, BF16-style vector-domain logits, VLEN inner loops, HBM prefetch events, Stable-Max reductions, scalar FP/INT stores, top-k mask generation, and integer masked updates.
+- Fixed script contracts so `scripts/baseline.sh` is clean-clone safe and `scripts/method.sh` creates the baseline artifact before scoring.
+
+### [2026-06-01 08:22] - core_claim
+- Continuation starts from `core_claim` after reset from the previous `core_claim_plus` claim.
+- Patched evaluation so speedup scoring consumes the generated baseline artifact rather than an evaluator-local paper constant.
+- Submitting a CPU verification job to regenerate scores from the patched full-vocabulary instruction-trace simulator and determine whether `core_claim_plus` is restored.
+
+### [2026-06-01 08:27] - core_claim_plus
+- Job `4a5f4366-b02` completed with exit code 0 inside the compute container.
+- Regenerated `checkpoints/gpu_baseline.json`, `checkpoints/dplena_results.json`, and `scoring/scores.json` from the patched implementation, then passed `python validate.py --compare`.
+- Restored `core_claim_plus`: Table II d-PLENA(2048) reproduced at 0.985492 ms and 2.546951x speedup, with full-vocabulary instruction tracing and functional equivalence constraints passing at 1.0 match rate.
+- Additional settings are scored through the VLEN sweep, instruction breakdown, synthesis-resource constraints, and Figure 5-style batch/vocabulary scaling trends.
+
+</details>
+
 
 ---
 
