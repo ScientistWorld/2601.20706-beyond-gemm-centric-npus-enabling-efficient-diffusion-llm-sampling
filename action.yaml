@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke test for the d-PLENA sampling simulator, A6000 baseline artifact, evaluator, and validation pipeline."
+milestone: method_runs
+notes: "Regenerate d-PLENA scores after fixing memory-cycle accounting and Table II SRAM reporting units."

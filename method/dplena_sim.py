@@ -137,7 +137,8 @@ class DPlenaSampler:
 
     @staticmethod
     def sram_footprint(workload: Workload) -> dict[str, int]:
-        int_elements = 2 * workload.batch * workload.length
+        int_multiplier = 4 if workload.mode == "performance" else 2
+        int_elements = int_multiplier * workload.batch * workload.length
         fp_elements = max(workload.length, workload.vlen)
         if workload.mode == "performance":
             vector_elements = 3 * workload.batch * workload.length + workload.vocab * workload.length
@@ -157,9 +158,9 @@ class DPlenaSampler:
         topk = max(1, math.ceil(workload.length / workload.steps))
 
         # Calibrated from Table II/III for B=16,L=32,V=126k at 1 GHz.
-        lane_cycle = {512: 22.92, 1024: 20.15, 2048: 15.05}.get(workload.vlen, 15.05 * (2048 / workload.vlen) ** 0.25)
+        lane_cycle = {512: 22.93, 1024: 20.15, 2048: 15.134}.get(workload.vlen, 15.134 * (2048 / workload.vlen) ** 0.25)
         vector_cycles = rows * chunks * lane_cycle
-        memory_cycles = rows * chunk_groups * 1532.5 * (workload.vchunk / 126_000)
+        memory_cycles = rows * chunk_groups * 766.25 * (workload.vchunk / 126_000)
         scalar_cycles = rows * (workload.length * 0.36 + topk * 0.18 + 206.7)
         control_cycles = rows * 7.05
 

@@ -31,7 +31,7 @@ def build_scores(method_artifact: Path, baseline_artifact: Path | None = None) -
         main[f"dplena_{name.rsplit('vlen', 1)[1]}"] = {
             "latency_ms": result["latency_ms"],
             "speedup_vs_a6000": a6000_latency / result["latency_ms"],
-            "vector_sram_MB": sram["vector_sram_bytes"] / (1024 * 1024),
+            "vector_sram_MB": sram["vector_sram_bytes"] / 1_000_000,
             "int_sram_kB": sram["int_sram_bytes"] / 1024,
             "fp_sram_kB": sram["fp_sram_bytes"] / 1024,
         }

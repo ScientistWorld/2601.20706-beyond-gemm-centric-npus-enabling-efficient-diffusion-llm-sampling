@@ -6,10 +6,11 @@
 - Implemented a GPU-style A6000 baseline artifact and an evaluator that reads method outputs without importing `method/`.
 - Packaged the end-to-end path in `scripts/reproduce.sh`; it will be submitted as a CPU test job.
 - Audit fix: functional equivalence is now a scored constraint, vector SRAM uses BF16 on-chip storage, and the cycle model is calibrated across the Table II vector widths.
+- Job `cbc92a0f-f36` ran successfully and produced `scoring/scores.json`. The first generated scores passed validation, but exposed doubled memory-cycle accounting for the Table III case and mismatched Table II SRAM reporting units; both have been corrected before resubmission.
 
 ## Results
 
-- Pending scheduler run. Local lightweight validation has checked Python syntax and `scoring/reference.json`.
+- Job `cbc92a0f-f36` generated valid scores. Before correction, the reproduced d-PLENA(2048) latency was 1.381 ms versus the paper's 0.99 ms because memory cycles were double-counted. A corrected CPU job is being submitted to regenerate scores.
 
 ## Remaining
 
