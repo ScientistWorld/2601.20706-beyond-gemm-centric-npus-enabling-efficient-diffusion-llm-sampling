@@ -19,14 +19,17 @@
 - Added a Figure 5-style scaling-trend target so the environment scores a secondary claim, not only the headline table.
 - Job `ef2ec92a-6e1` completed with exit code 0 inside the compute container, regenerated `checkpoints/dplena_results.json` and `scoring/scores.json`, and passed `python validate.py --compare`.
 - Figure 5-style scaling score: B=32/B=2 latency ratio is 16.000 with stable bandwidth; V=128k/V=2k latency ratio is 51.690 with bandwidth ratio 1.238, showing the expected increasing-latency/stable-bandwidth trend with fixed-overhead deviation from ideal linearity.
+- Current turn audit found the previous simulator was too coarse for a strong reproduction claim. The method has now been patched to run full configured vocabularies, trace the paper's visible instructions (`H_PREFETCH_V`, `V_RED_MAX_IDX`, scalar stores, top-k, and integer select), model BF16 vector-domain values, and derive cycles from the traced instruction mix.
+- `scripts/baseline.sh` now produces a standalone artifact without failing on a clean clone, and `scripts/method.sh` creates the baseline artifact before scoring when needed.
 
 ## Current Milestone
 
-- `core_claim_plus`: the environment reproduces the paper's main sampling-performance claim, checks correctness/resource constraints, and now scores an additional scaling-trend claim.
+- `method_runs`: after the audit-driven patch, the updated implementation compiles locally but needs a compute-container run to regenerate artifacts and determine whether it reaches `core_claim`.
 
 ## Remaining
 
 - Higher milestones would require implementing a fuller cycle-accurate PLENA/Ramulator simulator, RTL/Cocotb verification, or extracting exact Figure 5 chart datapoints from the original figures.
+- Run the patched full-vocabulary instruction-trace simulator in the compute container and inspect the regenerated `scoring/scores.json`.
 
 ## Issues
 

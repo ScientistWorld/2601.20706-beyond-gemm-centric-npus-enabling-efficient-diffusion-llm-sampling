@@ -19,4 +19,8 @@ cd /home/user
 
 mkdir -p checkpoints
 python baseline/gpu_sampling_model.py --output checkpoints/gpu_baseline.json
-bash scripts/evaluate.sh
+if [ -f checkpoints/dplena_results.json ]; then
+  bash scripts/evaluate.sh
+else
+  echo "wrote baseline artifact; run scripts/method.sh or scripts/reproduce.sh to score against a method artifact"
+fi

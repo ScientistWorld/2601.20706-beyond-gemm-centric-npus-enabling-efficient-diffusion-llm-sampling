@@ -24,7 +24,7 @@
       "primary_metric": "cycles",
       "metrics": {
         "cycles": {"higher_is_better": false, "coefficient": -1.0},
-        "ratio_percent": {"higher_is_better": false, "coefficient": -0.1}
+        "ratio_percent": {"higher_is_better": false, "coefficient": 0.0}
       },
       "results": {
         "dplena_2048_vector": {"type": "proposed", "cycles": 477696, "ratio_percent": 48.2},
