@@ -18,7 +18,8 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+mkdir -p checkpoints scoring
+python baseline/gpu_sampling_model.py --output checkpoints/gpu_baseline.json
+python method/dplena_sim.py --output checkpoints/dplena_results.json
+bash scripts/evaluate.sh
+python validate.py --compare

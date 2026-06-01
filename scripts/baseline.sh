@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+mkdir -p checkpoints
+python baseline/gpu_sampling_model.py --output checkpoints/gpu_baseline.json
+bash scripts/evaluate.sh

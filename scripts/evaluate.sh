@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+python eval/evaluate_outputs.py \
+  --method-artifact "${1:-checkpoints/dplena_results.json}" \
+  --baseline-artifact "${2:-checkpoints/gpu_baseline.json}" \
+  --output scoring/scores.json

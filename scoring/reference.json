@@ -1,0 +1,53 @@
+{
+  "experiments": {
+    "table2_sampling_performance": {
+      "description": "Sampling performance compared with NVIDIA RTX A6000 for T=1, B=16, L=32, V=126k at a 1 GHz equivalent technology node (Table II). SRAM sizes are constraint metrics.",
+      "weight": 0.55,
+      "primary_metric": "speedup_vs_a6000",
+      "metrics": {
+        "latency_ms": {"higher_is_better": false, "coefficient": -1.0},
+        "speedup_vs_a6000": {"higher_is_better": true, "coefficient": 1.0},
+        "vector_sram_MB": {"higher_is_better": false, "coefficient": -0.25},
+        "int_sram_kB": {"higher_is_better": false, "coefficient": -0.1},
+        "fp_sram_kB": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "a6000_gpu": {"type": "baseline", "latency_ms": 2.51, "speedup_vs_a6000": 1.0, "vector_sram_MB": 0.0, "int_sram_kB": 0.0, "fp_sram_kB": 0.0},
+        "dplena_512": {"type": "proposed", "latency_ms": 3.41, "speedup_vs_a6000": 0.73, "vector_sram_MB": 8.0, "int_sram_kB": 8.0, "fp_sram_kB": 1.0},
+        "dplena_1024": {"type": "proposed", "latency_ms": 1.79, "speedup_vs_a6000": 1.40, "vector_sram_MB": 8.0, "int_sram_kB": 8.0, "fp_sram_kB": 2.0},
+        "dplena_2048": {"type": "proposed", "latency_ms": 0.99, "speedup_vs_a6000": 2.53, "vector_sram_MB": 8.0, "int_sram_kB": 8.0, "fp_sram_kB": 4.0}
+      }
+    },
+    "table3_instruction_breakdown": {
+      "description": "Instruction-level cycle breakdown for the largest d-PLENA(2048) Table II case (Table III).",
+      "weight": 0.25,
+      "primary_metric": "cycles",
+      "metrics": {
+        "cycles": {"higher_is_better": false, "coefficient": -1.0},
+        "ratio_percent": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "dplena_2048_vector": {"type": "proposed", "cycles": 477696, "ratio_percent": 48.2},
+        "dplena_2048_memory": {"type": "proposed", "cycles": 392320, "ratio_percent": 39.6},
+        "dplena_2048_scalar": {"type": "proposed", "cycles": 117412, "ratio_percent": 11.8},
+        "dplena_2048_other": {"type": "proposed", "cycles": 3609, "ratio_percent": 0.4},
+        "dplena_2048_total": {"type": "proposed", "cycles": 991038, "ratio_percent": 100.0}
+      }
+    },
+    "table4_synthesis": {
+      "description": "Post-synthesis vector datapath area, scalar area, and total power for VLEN variants (Table IV).",
+      "weight": 0.2,
+      "primary_metric": "vector_area_mm2",
+      "metrics": {
+        "vector_area_mm2": {"higher_is_better": false, "coefficient": -0.5},
+        "scalar_area_um2": {"higher_is_better": false, "coefficient": -0.1},
+        "total_power_mW": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "dplena_512": {"type": "proposed", "vector_area_mm2": 0.731, "scalar_area_um2": 661, "total_power_mW": 381.72},
+        "dplena_1024": {"type": "proposed", "vector_area_mm2": 1.464, "scalar_area_um2": 661, "total_power_mW": 762.65},
+        "dplena_2048": {"type": "proposed", "vector_area_mm2": 2.931, "scalar_area_um2": 661, "total_power_mW": 1524.53}
+      }
+    }
+  }
+}

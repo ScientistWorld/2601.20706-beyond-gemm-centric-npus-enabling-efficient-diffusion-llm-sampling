@@ -10,5 +10,6 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p checkpoints
+python method/dplena_sim.py --output checkpoints/dplena_results.json
+bash scripts/evaluate.sh
