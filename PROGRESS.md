@@ -33,12 +33,14 @@
 
 ## Remaining
 
-- Higher milestones would require implementing a fuller cycle-accurate PLENA/Ramulator simulator, RTL/Cocotb verification, or extracting exact Figure 5 chart datapoints from the original figures.
+- A CPU verification job is being submitted to regenerate artifacts after adding the Figure 5(d)-style chunk-size sweep and restoring `committed_fraction` in `scoring/scores.json`.
+- Higher milestones beyond the current package would require implementing a fuller cycle-accurate PLENA/Ramulator simulator, RTL/Cocotb verification, or extracting exact Figure 5 chart datapoints from the original figures.
 
 ## Issues
 
 - Exact Figure 5 datapoints are not recoverable from the markdown conversion, so the scaling target uses the qualitative linear-scaling claim and exact workload ratios rather than guessed chart values.
 - The final compute run's orchestrator logs were reported at the scratch path for job `4a5f4366-b02`; the job exited successfully and validation output confirms the regenerated scores.
+- Local lightweight validation passed after the scoring-contract patch, but the committed `scores.json` will be refreshed by the submitted compute job.
 
 ## Deviations from Paper
 

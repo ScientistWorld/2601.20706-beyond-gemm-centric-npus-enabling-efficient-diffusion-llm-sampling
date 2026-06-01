@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Packaging audit passed: no external datasets or weights are required, and download/path validation succeeded."
+notes: "CPU verification job to regenerate scores after adding committed_fraction output and Figure 5(d)-style chunk-size scaling metrics."

@@ -301,6 +301,8 @@ def workloads_for_suite() -> list[Workload]:
         Workload("latency_batch_B32", batch=32, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
         Workload("latency_vocab_2k", batch=2, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
         Workload("latency_vocab_128k", batch=2, steps=1, length=64, vocab=128_000, vchunk=128, vlen=64),
+        Workload("latency_vchunk_4k", batch=2, steps=1, length=64, vocab=128_000, vchunk=4_096, vlen=64),
+        Workload("latency_vchunk_30k", batch=2, steps=1, length=64, vocab=128_000, vchunk=30_000, vlen=64),
     ]
 
 

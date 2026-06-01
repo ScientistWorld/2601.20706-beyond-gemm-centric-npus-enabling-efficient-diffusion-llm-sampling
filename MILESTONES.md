@@ -20,5 +20,10 @@
 - Restored `core_claim_plus`: Table II d-PLENA(2048) reproduced at 0.985492 ms and 2.546951x speedup, with full-vocabulary instruction tracing and functional equivalence constraints passing at 1.0 match rate.
 - Additional settings are scored through the VLEN sweep, instruction breakdown, synthesis-resource constraints, and Figure 5-style batch/vocabulary scaling trends.
 
+### [2026-06-01 08:50] - core_claim_plus
+- Patched the evaluator to emit the `committed_fraction` constraint already declared in `reference.json`.
+- Added Figure 5(d)-style chunk-size workloads and scoring metrics for latency reduction and bandwidth gain under larger vocabulary chunks.
+- Submitting a CPU verification job to regenerate method artifacts and decide whether the expanded secondary-claim coverage supports advancing beyond `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
