@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validation passed after split fixes: Table III test guard band capped, functional primary uses stable_max_max_abs_error, Figure 5 primary uses vocab bandwidth retention; core d-PLENA reproduction remains at core_claim_plus."
+notes: "Packaging audit passed: no external datasets or weights are required, and download/path validation succeeded."
