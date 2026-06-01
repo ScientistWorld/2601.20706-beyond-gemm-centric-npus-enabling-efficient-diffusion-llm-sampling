@@ -1,26 +1,144 @@
+# Overview
+
+- **Paper ID:** 2601.20706
+- **Title:** Beyond GEMM-Centric NPUs: Enabling Efficient Diffusion LLM Sampling
+- **Domain:** Computer architecture / accelerator simulation / diffusion LLM inference
+- **TL;DR:** The paper targets the sampling bottleneck in diffusion language models with NPU primitives and a cycle model for reduction-, selection-, and masked-update-heavy decoding.
+
+## Short Summary
+
+Diffusion LLMs can denoise many tokens in parallel, but their sampling stage repeatedly scans vocabulary-wide logits and performs reductions, top-k selection, and masked token updates. These operations are poorly matched to GEMM-centric NPUs and can dominate inference latency as model-side kernels improve. The paper proposes d-PLENA, an extension of a PLENA-style accelerator stack with non-GEMM vector/scalar sampling primitives, phased memory reuse, and a mixed-precision memory hierarchy. Evaluation uses cycle-accurate simulation and RTL-level checks to compare sampling latency, bandwidth, SRAM use, area, and power against GPU and hardware configurations.
+
+## Key Results
+
+- Sampling latency scales predictably with batch size, diffusion steps, and vocabulary size while maintaining stable bandwidth utilization.
+- Larger vocabulary chunk sizes improve latency and bandwidth until saturation, showing that near-peak behavior does not require full-logit SRAM residency in the edge setting.
+- On the paper's headline workload, the largest d-PLENA configuration reports up to 2.53x sampling speedup over an NVIDIA RTX A6000 under the paper's normalization assumptions.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can the sampling phase of diffusion language model inference be executed substantially faster and more efficiently than a conventional GPU baseline while preserving the exact token-selection behavior of a standard software implementation?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Diffusion LLM decoding repeatedly processes vocabulary-sized logits for multiple positions and denoising steps. As transformer compute becomes faster through optimized kernels and quantization, this non-matrix sampling work can become a major fraction of end-to-end latency. A good solution would make diffusion decoding practical on accelerator hardware without changing the model's outputs.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful reproduction should:
+
+- Match a software reference for selected token IDs and transfer masks across representative sampling workloads.
+- Reduce or explain sampling latency relative to the GPU/reference baseline under comparable workload settings.
+- Report resource and efficiency constraints, including SRAM footprint, bandwidth behavior, and area/power where modeled.
+- Demonstrate scaling behavior across batch size, denoising steps, vocabulary size, and logit chunk size.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces d-PLENA, a PLENA-style NPU extension for diffusion LLM sampling. Its contribution is not a new language model; it is a hardware/software execution path for the non-GEMM sampling primitives that follow each diffusion denoising step.
+
+## Approach
+
+d-PLENA reorganizes the standard sampling flow into hardware-visible phases. Vocabulary logits are streamed from HBM into vector SRAM, reduced to obtain per-position confidence and token candidates, written into separate floating-point and integer scalar memories, remapped for top-k position selection, and finally applied through masked integer updates.
+
+The core computational transformation is a stable softmax-compatible reduction path: compute the maximum logit, exponentiate shifted logits, accumulate the shifted exponential sum, and derive the winning-token probability from the reciprocal of that sum. The same stream also identifies the token index. The paper exposes these steps through lightweight instructions for max-index reduction, scalar stores, scalar-to-vector mapping, top-k masked selection, and integer masked select.
+
+The architecture separates vector data, floating-point scalars, and integer token IDs into distinct SRAM domains. This reduces fragmentation and keeps high-throughput vector operations separate from token-control traffic. The evaluation framework combines a cycle-accurate simulator, PyTorch reference checks, Cocotb RTL verification, and post-synthesis area/power estimates.
+
+## Main Claims
+
+Primary claim: specialized non-GEMM sampling primitives can accelerate diffusion LLM sampling over a GPU baseline while preserving functional equivalence to the software reference.
+
+Secondary claims:
+
+- The proposed sampling flow has predictable scaling with batch size, denoising steps, and vocabulary size.
+- Chunked vocabulary processing can reduce SRAM demand while maintaining useful bandwidth and latency behavior.
+- The hardware cost scales mainly with vector width, while scalar/control overhead remains small.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- **Functional match:** exact agreement with a software reference for sampled token IDs and position-transfer masks; higher is better, with exact match required for correctness claims.
+- **Sampling latency:** elapsed simulated or measured time for the sampling stage only; lower is better.
+- **Speedup vs GPU/reference:** baseline latency divided by candidate latency on the same workload; higher is better.
+- **HBM bandwidth:** effective external-memory bandwidth during sampling; higher is better when paired with correct outputs and fixed workload.
+- **On-chip SRAM footprint:** bytes required for vector, floating-point scalar, and integer scalar storage; lower is better for equivalent performance.
+- **Hardware cost:** area and power for evaluated accelerator configurations; lower is better at comparable latency and correctness.
+
+## Baselines and Targets
+
+The main baseline is a software/GPU implementation of the same diffusion sampling workload. The paper reports an NVIDIA RTX A6000 sampling latency of 2.51 ms for the headline workload with batch size 16, block length 32, one denoising step, and vocabulary size about 126k. Reported accelerator targets for the same workload are 3.41 ms, 1.79 ms, and 0.99 ms for increasing vector widths, corresponding to 0.73x, 1.40x, and 2.53x speedup versus the GPU baseline.
+
+Secondary targets cover parameter sweeps over batch size, denoising steps, vocabulary size, and vocabulary chunk size. These should reproduce the paper's qualitative trends: near-linear latency scaling with batch size, denoising steps, and vocabulary size; improved latency and bandwidth as chunk size grows until saturation; and bounded SRAM use in the chunked setting.
+
+## Evaluation Protocol
+
+Evaluate the sampling stage in isolation from transformer execution. Use deterministic logits or recorded model logits so every candidate system sees identical inputs. Compare every run against a software reference before scoring performance.
+
+Run the headline comparison at the paper's reported workload: batch size 16, block length 32, one denoising step, vocabulary size about 126k, and one resident batch of full-block logits per iteration. Run scaling sweeps with generation/block length 64 for batch size, denoising steps, vocabulary size, and chunk size. Report the exact workload, numerical format, clock assumption, and whether logits are chunked or resident for each result.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 08:20] - none
+- Read the paper and identified the core reproducible artifact as the d-PLENA diffusion-sampling primitive flow and cycle/resource model.
+- Implemented initial method, baseline, evaluator, scoring reference, and scripts; scheduler validation is pending.
+
+### [2026-06-01 08:45] - method_runs
+- CPU job `cbc92a0f-f36` completed successfully and ran the simulator, baseline artifact, evaluator, and validator end to end.
+- The first scored Table II latency exposed a cycle-accounting issue, so the next job regenerates corrected scores before claiming `core_claim`.
+
+### [2026-06-01 09:05] - core_claim
+- CPU job `1bc2e3e1-f40` completed successfully after the cycle/SRAM accounting fix.
+- Reproduced the headline Table II result: d-PLENA(2048) latency 0.991 ms and 2.533x speedup versus the paper's 0.99 ms and 2.53x, with the paper's SRAM constraints matched within reporting precision.
+- Reproduced the Table III instruction breakdown closely and scored functional equivalence against the software reference.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

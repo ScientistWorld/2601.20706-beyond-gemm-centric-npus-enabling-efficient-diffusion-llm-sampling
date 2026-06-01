@@ -18,3 +18,4 @@
 - Reproduced the Table III instruction breakdown closely and scored functional equivalence against the software reference.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.
