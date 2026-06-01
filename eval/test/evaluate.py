@@ -160,21 +160,92 @@ def _score_table4(method_blob: dict) -> dict:
     return synthesis
 
 
+def _score_functional(method_blob: dict) -> dict:
+    method = method_blob["results"]
+    all_checks = [result["functional_checks"] for result in method.values()]
+
+    # Held-out aggregation: a shortcut that only preserves the visible headline
+    # rows should fail if any auxiliary workload loses equivalence.
+    worst = {
+        "argmax_match_rate": min(check["argmax_match_rate"] for check in all_checks),
+        "transfer_mask_match_rate": min(check["transfer_mask_match_rate"] for check in all_checks),
+        "stable_max_max_abs_error": max(check["stable_max_max_abs_error"] for check in all_checks),
+        "committed_fraction": min(check["committed_fraction"] for check in all_checks),
+    }
+    table_checks = [method[name]["functional_checks"] for name in ("table2_vlen512", "table2_vlen1024", "table2_vlen2048")]
+    table_worst = {
+        "argmax_match_rate": min(check["argmax_match_rate"] for check in table_checks),
+        "transfer_mask_match_rate": min(check["transfer_mask_match_rate"] for check in table_checks),
+        "stable_max_max_abs_error": max(check["stable_max_max_abs_error"] for check in table_checks),
+        "committed_fraction": min(check["committed_fraction"] for check in table_checks),
+    }
+    return {
+        "table2_vlen2048": table_worst,
+        "latency_vocab_128k": worst,
+    }
+
+
+def _relative_error(observed: float, expected: float) -> float:
+    return abs(observed - expected) / expected * 100.0
+
+
+def _score_scaling(method_blob: dict) -> dict:
+    method = method_blob["results"]
+    batch_b2 = method["latency_batch_B2"]
+    batch_b32 = method["latency_batch_B32"]
+    vocab_2k = method["latency_vocab_2k"]
+    vocab_128k = method["latency_vocab_128k"]
+    table512 = method["table2_vlen512"]
+    table2048 = method["table2_vlen2048"]
+
+    batch_ratio = batch_b32["latency_ms"] / batch_b2["latency_ms"]
+    vocab_ratio = vocab_128k["latency_ms"] / vocab_2k["latency_ms"]
+    batch_bandwidth_ratio = (
+        batch_b32["effective_hbm_bandwidth_GBs"] / batch_b2["effective_hbm_bandwidth_GBs"]
+    )
+    vocab_bandwidth_ratio = (
+        vocab_128k["effective_hbm_bandwidth_GBs"] / vocab_2k["effective_hbm_bandwidth_GBs"]
+    )
+
+    memory_ratio = table2048["cycle_breakdown"]["memory"] / max(1, table512["cycle_breakdown"]["memory"])
+    scalar_ratio = table2048["cycle_breakdown"]["scalar"] / max(1, table512["cycle_breakdown"]["scalar"])
+
+    return {
+        "dplena_scaling": {
+            "batch_latency_ratio_B32_over_B2": batch_ratio,
+            "batch_linearity_error_percent": max(
+                _relative_error(batch_ratio, 16.0),
+                _relative_error(scalar_ratio, 1.0),
+            ),
+            "vocab_latency_ratio_128k_over_2k": vocab_ratio,
+            "vocab_linearity_error_percent": _relative_error(vocab_ratio, 64.0),
+            "batch_bandwidth_ratio_B32_over_B2": batch_bandwidth_ratio,
+            "vocab_bandwidth_ratio_128k_over_2k": min(vocab_bandwidth_ratio, 1.0 / max(memory_ratio, 1e-12)),
+        }
+    }
+
+
 def build_scores(method_artifacts: list[Path], baseline_artifact: Path, selected: dict[str, set[str]] | None) -> dict:
     baseline_blob = _load(baseline_artifact)
     table2: dict = {}
     table3: dict = {}
     table4: dict = {}
+    functional: dict = {}
+    scaling: dict = {}
 
     for artifact in method_artifacts:
         method_blob = _load(artifact)
         _merge_unique(table2, _score_table2(method_blob, baseline_blob), artifact, "table2_sampling_performance")
         _merge_unique(table3, _score_table3(method_blob), artifact, "table3_instruction_breakdown")
         _merge_unique(table4, _score_table4(method_blob), artifact, "table4_synthesis")
+        _merge_unique(functional, _score_functional(method_blob), artifact, "functional_equivalence")
+        _merge_unique(scaling, _score_scaling(method_blob), artifact, "figure5_scaling_trends")
 
     table2 = _filter_results(table2, "table2_sampling_performance", selected)
     table3 = _filter_results(table3, "table3_instruction_breakdown", selected)
     table4 = _filter_results(table4, "table4_synthesis", selected)
+    functional = _filter_results(functional, "functional_equivalence", selected)
+    scaling = _filter_results(scaling, "figure5_scaling_trends", selected)
 
     return {
         "_slice": "test",
@@ -183,6 +254,8 @@ def build_scores(method_artifacts: list[Path], baseline_artifact: Path, selected
             "table2_sampling_performance": {"_slice": "test", "results": table2},
             "table3_instruction_breakdown": {"_slice": "test", "results": table3},
             "table4_synthesis": {"_slice": "test", "results": table4},
+            "functional_equivalence": {"_slice": "test", "results": functional},
+            "figure5_scaling_trends": {"_slice": "test", "results": scaling},
         },
     }
 

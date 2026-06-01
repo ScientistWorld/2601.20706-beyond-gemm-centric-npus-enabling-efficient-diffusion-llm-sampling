@@ -5,11 +5,11 @@
       "weight": 0.45,
       "primary_metric": "speedup_vs_a6000",
       "metrics": {
-        "latency_ms": {"higher_is_better": false, "coefficient": -1.0},
-        "speedup_vs_a6000": {"higher_is_better": true, "coefficient": 1.0},
-        "vector_sram_MB": {"higher_is_better": false, "coefficient": -0.25},
-        "int_sram_kB": {"higher_is_better": false, "coefficient": -0.1},
-        "fp_sram_kB": {"higher_is_better": false, "coefficient": -0.1}
+        "latency_ms": {"higher_is_better": false, "coefficient": -1.0, "description": "Simulated sampling latency for the workload; lower latency is the headline benefit."},
+        "speedup_vs_a6000": {"higher_is_better": true, "coefficient": 1.0, "description": "Machine-independent speedup computed from modeled latency against the A6000 baseline."},
+        "vector_sram_MB": {"higher_is_better": false, "coefficient": -0.25, "description": "Vector SRAM footprint constraint for the accelerator design."},
+        "int_sram_kB": {"higher_is_better": false, "coefficient": -0.1, "description": "Integer SRAM footprint constraint for scalar and control state."},
+        "fp_sram_kB": {"higher_is_better": false, "coefficient": -0.1, "description": "Floating-point SRAM footprint constraint for confidence computation."}
       },
       "results": {
         "a6000_gpu": {"type": "baseline", "latency_ms": 2.51, "speedup_vs_a6000": 1.0, "vector_sram_MB": 0.0, "int_sram_kB": 0.0, "fp_sram_kB": 0.0},
@@ -23,8 +23,8 @@
       "weight": 0.18,
       "primary_metric": "cycles",
       "metrics": {
-        "cycles": {"higher_is_better": false, "coefficient": -1.0},
-        "ratio_percent": {"higher_is_better": false, "coefficient": 0.0}
+        "cycles": {"higher_is_better": false, "coefficient": -1.0, "description": "Modeled instruction-cycle count for each execution category and total."},
+        "ratio_percent": {"higher_is_better": false, "coefficient": 0.0, "description": "Diagnostic share of total modeled cycles, retained to expose implausible cycle-shifting."}
       },
       "results": {
         "dplena_2048_vector": {"type": "proposed", "cycles": 477696, "ratio_percent": 48.2},
@@ -39,9 +39,9 @@
       "weight": 0.12,
       "primary_metric": "vector_area_mm2",
       "metrics": {
-        "vector_area_mm2": {"higher_is_better": false, "coefficient": -0.5},
-        "scalar_area_um2": {"higher_is_better": false, "coefficient": -0.1},
-        "total_power_mW": {"higher_is_better": false, "coefficient": -0.5}
+        "vector_area_mm2": {"higher_is_better": false, "coefficient": -0.5, "description": "Post-synthesis vector datapath area constraint."},
+        "scalar_area_um2": {"higher_is_better": false, "coefficient": -0.1, "description": "Post-synthesis scalar-control area constraint."},
+        "total_power_mW": {"higher_is_better": false, "coefficient": -0.5, "description": "Post-synthesis total power constraint."}
       },
       "results": {
         "dplena_512": {"type": "proposed", "vector_area_mm2": 0.731, "scalar_area_um2": 661, "total_power_mW": 381.72},
@@ -54,13 +54,14 @@
       "weight": 0.15,
       "primary_metric": "argmax_match_rate",
       "metrics": {
-        "argmax_match_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "transfer_mask_match_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "stable_max_max_abs_error": {"higher_is_better": false, "coefficient": -1.0}
+        "argmax_match_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Agreement of hardware-friendly max-index selection with software argmax."},
+        "transfer_mask_match_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Agreement of the transfer-mask selection with the software reference."},
+        "stable_max_max_abs_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Maximum absolute error of stable-max confidence against the software reference."},
+        "committed_fraction": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of positions where the method commits a selected token instead of evading the sampling decision."}
       },
       "results": {
-        "table2_vlen2048": {"type": "proposed", "argmax_match_rate": 1.0, "transfer_mask_match_rate": 1.0, "stable_max_max_abs_error": 0.0},
-        "latency_vocab_128k": {"type": "proposed", "argmax_match_rate": 1.0, "transfer_mask_match_rate": 1.0, "stable_max_max_abs_error": 0.0}
+        "table2_vlen2048": {"type": "proposed", "argmax_match_rate": 1.0, "transfer_mask_match_rate": 1.0, "stable_max_max_abs_error": 0.0, "committed_fraction": 1.0},
+        "latency_vocab_128k": {"type": "proposed", "argmax_match_rate": 1.0, "transfer_mask_match_rate": 1.0, "stable_max_max_abs_error": 0.0, "committed_fraction": 1.0}
       }
     },
     "figure5_scaling_trends": {
@@ -68,12 +69,12 @@
       "weight": 0.10,
       "primary_metric": "batch_linearity_error_percent",
       "metrics": {
-        "batch_latency_ratio_B32_over_B2": {"higher_is_better": false, "coefficient": -0.1},
-        "batch_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0},
-        "vocab_latency_ratio_128k_over_2k": {"higher_is_better": false, "coefficient": -0.1},
-        "vocab_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0},
-        "batch_bandwidth_ratio_B32_over_B2": {"higher_is_better": true, "coefficient": 0.2},
-        "vocab_bandwidth_ratio_128k_over_2k": {"higher_is_better": true, "coefficient": 0.2}
+        "batch_latency_ratio_B32_over_B2": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large batch size; diagnostic for batch-scaling shortcuts."},
+        "batch_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected batch-size scaling."},
+        "vocab_latency_ratio_128k_over_2k": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large vocabulary size; diagnostic for vocabulary-scaling shortcuts."},
+        "vocab_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected vocabulary-size scaling."},
+        "batch_bandwidth_ratio_B32_over_B2": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under batch scaling."},
+        "vocab_bandwidth_ratio_128k_over_2k": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under vocabulary scaling."}
       },
       "results": {
         "dplena_scaling": {

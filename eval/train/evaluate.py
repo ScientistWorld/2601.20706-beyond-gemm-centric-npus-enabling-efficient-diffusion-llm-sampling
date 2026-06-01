@@ -102,17 +102,63 @@ def _score_table4(method_blob: dict) -> dict:
     return synthesis
 
 
+def _score_functional(method_blob: dict) -> dict:
+    method = method_blob["results"]
+    functional = {}
+    for name in ("table2_vlen2048", "latency_vocab_128k"):
+        checks = method[name]["functional_checks"]
+        functional[name] = {
+            "argmax_match_rate": checks["argmax_match_rate"],
+            "transfer_mask_match_rate": checks["transfer_mask_match_rate"],
+            "stable_max_max_abs_error": checks["stable_max_max_abs_error"],
+            "committed_fraction": checks["committed_fraction"],
+        }
+    return functional
+
+
+def _score_scaling(method_blob: dict) -> dict:
+    method = method_blob["results"]
+    batch_b2 = method["latency_batch_B2"]
+    batch_b32 = method["latency_batch_B32"]
+    vocab_2k = method["latency_vocab_2k"]
+    vocab_128k = method["latency_vocab_128k"]
+
+    batch_ratio = batch_b32["latency_ms"] / batch_b2["latency_ms"]
+    vocab_ratio = vocab_128k["latency_ms"] / vocab_2k["latency_ms"]
+    batch_bandwidth_ratio = (
+        batch_b32["effective_hbm_bandwidth_GBs"] / batch_b2["effective_hbm_bandwidth_GBs"]
+    )
+    vocab_bandwidth_ratio = (
+        vocab_128k["effective_hbm_bandwidth_GBs"] / vocab_2k["effective_hbm_bandwidth_GBs"]
+    )
+
+    return {
+        "dplena_scaling": {
+            "batch_latency_ratio_B32_over_B2": batch_ratio,
+            "batch_linearity_error_percent": abs(batch_ratio - 16.0) / 16.0 * 100.0,
+            "vocab_latency_ratio_128k_over_2k": vocab_ratio,
+            "vocab_linearity_error_percent": abs(vocab_ratio - 64.0) / 64.0 * 100.0,
+            "batch_bandwidth_ratio_B32_over_B2": batch_bandwidth_ratio,
+            "vocab_bandwidth_ratio_128k_over_2k": vocab_bandwidth_ratio,
+        }
+    }
+
+
 def build_scores(method_artifacts: list[Path], baseline_artifact: Path) -> dict:
     baseline_blob = _load(baseline_artifact)
     table2: dict = {}
     table3: dict = {}
     table4: dict = {}
+    functional: dict = {}
+    scaling: dict = {}
 
     for artifact in method_artifacts:
         method_blob = _load(artifact)
         _merge_unique(table2, _score_table2(method_blob, baseline_blob), artifact, "table2_sampling_performance")
         _merge_unique(table3, _score_table3(method_blob), artifact, "table3_instruction_breakdown")
         _merge_unique(table4, _score_table4(method_blob), artifact, "table4_synthesis")
+        _merge_unique(functional, _score_functional(method_blob), artifact, "functional_equivalence")
+        _merge_unique(scaling, _score_scaling(method_blob), artifact, "figure5_scaling_trends")
 
     return {
         "_slice": "train",
@@ -121,6 +167,8 @@ def build_scores(method_artifacts: list[Path], baseline_artifact: Path) -> dict:
             "table2_sampling_performance": {"_slice": "train", "results": table2},
             "table3_instruction_breakdown": {"_slice": "train", "results": table3},
             "table4_synthesis": {"_slice": "train", "results": table4},
+            "functional_equivalence": {"_slice": "train", "results": functional},
+            "figure5_scaling_trends": {"_slice": "train", "results": scaling},
         },
     }
 
