@@ -88,6 +88,18 @@
           "stable_max_max_abs_error": 3.725290298461914e-09
         }
       }
+    },
+    "figure5_scaling_trends": {
+      "results": {
+        "dplena_scaling": {
+          "batch_latency_ratio_B32_over_B2": 16.000088489702012,
+          "batch_linearity_error_percent": 0.0005530606375758751,
+          "vocab_latency_ratio_128k_over_2k": 51.68971085989868,
+          "vocab_linearity_error_percent": 19.23482678140831,
+          "batch_bandwidth_ratio_B32_over_B2": 0.9999944694242118,
+          "vocab_bandwidth_ratio_128k_over_2k": 1.2381574385948393
+        }
+      }
     }
   }
 }

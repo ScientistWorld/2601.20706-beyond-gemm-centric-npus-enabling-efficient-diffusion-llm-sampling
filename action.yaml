@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim
-notes: "CPU smoke test for the packaged d-PLENA reproduction: run baseline artifact generation, method simulation, evaluation, and validate.py --compare."
+milestone: core_claim_plus
+notes: "CPU smoke test for the packaged d-PLENA reproduction plus the new Figure 5-style scaling score: run baseline artifact generation, method simulation, evaluation, and validate.py --compare."

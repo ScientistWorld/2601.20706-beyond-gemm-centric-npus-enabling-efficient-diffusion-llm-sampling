@@ -11,3 +11,6 @@ Tests whether the performance result is compatible with the hardware-cost constr
 
 ## functional_equivalence
 Tests whether the candidate sampler produces the same externally visible sampling decisions as the software reference. This experiment exists to ensure any speedup preserves the problem definition rather than changing the sampled sequence.
+
+## figure5_scaling_trends
+Tests whether the sampler exhibits the paper's secondary scaling claim: latency grows approximately linearly with batch size and vocabulary size, while bandwidth utilization stays stable. This gives future agents a scored surface beyond the single headline workload.

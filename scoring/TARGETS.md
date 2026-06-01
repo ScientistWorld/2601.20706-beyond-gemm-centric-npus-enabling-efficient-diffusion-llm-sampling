@@ -28,3 +28,13 @@ Tests whether faster sampling preserves the same externally visible sampling dec
 - **Metric:** transfer_mask_match_rate (higher is better)
 - **Metric:** stable_max_max_abs_error (lower is better)
 - **Run:** compare candidate outputs against the deterministic software reference on representative workloads before interpreting latency or hardware-cost metrics.
+
+## Secondary Claim: figure5_scaling_trends
+Tests whether the sampling stage follows the paper's reported scaling behavior across batch size and vocabulary size.
+- **Metric:** batch_latency_ratio_B32_over_B2 (target near 16)
+- **Metric:** batch_linearity_error_percent (lower is better)
+- **Metric:** vocab_latency_ratio_128k_over_2k (target near 64)
+- **Metric:** vocab_linearity_error_percent (lower is better)
+- **Metric:** batch_bandwidth_ratio_B32_over_B2 (target near 1)
+- **Metric:** vocab_bandwidth_ratio_128k_over_2k (target near 1)
+- **Run:** execute the same sampler on the Figure 5-style batch and vocabulary sweeps and compare latency ratios against ideal linear scaling.

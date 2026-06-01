@@ -16,14 +16,15 @@
 - Table II VLEN sweep: d-PLENA(512) reproduced at 3.410 ms, d-PLENA(1024) at 1.790 ms, and d-PLENA(2048) at 0.991 ms.
 - Table III: total cycles reproduced at 991,022 versus the paper's 991,038, with vector/memory/scalar/control shares close to the reported breakdown.
 - Functional equivalence: argmax and transfer-mask match rates are 1.0 on scored workloads.
+- Added a Figure 5-style scaling-trend target so the environment scores a secondary claim, not only the headline table.
 
 ## Current Milestone
 
-- `core_claim`: the environment reproduces the paper's main sampling-performance claim and checks the relevant correctness/resource constraints.
+- `core_claim_plus`: the environment reproduces the paper's main sampling-performance claim, checks correctness/resource constraints, and now scores an additional scaling-trend claim.
 
 ## Remaining
 
-- Higher milestones would require implementing a fuller cycle-accurate PLENA/Ramulator simulator, RTL/Cocotb verification, or extracting exact Figure 5 chart datapoints from the original figures. The current environment supports the paper's core claim and key tabular comparisons.
+- Higher milestones would require implementing a fuller cycle-accurate PLENA/Ramulator simulator, RTL/Cocotb verification, or extracting exact Figure 5 chart datapoints from the original figures.
 
 ## Issues
 
