@@ -21,4 +21,4 @@
 - Additional settings are scored through the VLEN sweep, instruction breakdown, synthesis-resource constraints, and Figure 5-style batch/vocabulary scaling trends.
 
 ## Stop Justification
-- Stopping at `core_claim_plus` with a validated reusable environment. Higher milestones would require rebuilding unreleased PLENA/Ramulator or RTL/Cocotb infrastructure and extracting exact Figure 5 datapoints that are not recoverable from the markdown conversion.
+- Completed at milestone `core_claim_plus`.
