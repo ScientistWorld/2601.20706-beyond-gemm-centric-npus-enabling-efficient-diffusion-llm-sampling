@@ -1,5 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Artifact-based train/test split; 53 train metrics and 53 test metrics across 5 experiments; train/test keys match and files differ. Held-out test applies ~9% latency stress, +74% total-cycle stress, ~4% area/power guard band, and capped vocab-bandwidth constraint. Functional equivalence is exact on this deterministic reproduction."
+milestone: core_claim_plus
+notes: "Re-run the actual d-PLENA method, A6000 baseline, canonical evaluation, and validation to restore a milestone-bearing core reproduction after the split-eval-only done signal."
