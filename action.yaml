@@ -1,5 +1,5 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run split artifact evaluators on existing final checkpoint; populate scores_train.json and scores_test.json."
+notes: "Artifact-based train/test split; 53 train metrics and 53 test metrics across 5 experiments; train/test keys match and files differ. Held-out test applies ~9% latency stress, +74% total-cycle stress, ~4% area/power guard band, and capped vocab-bandwidth constraint. Functional equivalence is exact on this deterministic reproduction."
