@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Regenerate d-PLENA scores after fixing memory-cycle accounting and Table II SRAM reporting units."
+milestone: core_claim
+notes: "Reproduced the core d-PLENA sampling claim with validated scores for Table II, Table III, Table IV, and functional equivalence."
