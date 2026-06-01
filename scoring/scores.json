@@ -10,24 +10,24 @@
           "fp_sram_kB": 0.0
         },
         "dplena_512": {
-          "latency_ms": 3.801483,
-          "speedup_vs_a6000": 0.6602686372660354,
-          "vector_sram_MB": 7.693359375,
-          "int_sram_kB": 4.0,
+          "latency_ms": 3.410428,
+          "speedup_vs_a6000": 0.7359780062795637,
+          "vector_sram_MB": 8.067072,
+          "int_sram_kB": 8.0,
           "fp_sram_kB": 1.0
         },
         "dplena_1024": {
-          "latency_ms": 2.182211,
-          "speedup_vs_a6000": 1.1502095810166844,
-          "vector_sram_MB": 7.693359375,
-          "int_sram_kB": 4.0,
+          "latency_ms": 1.789891,
+          "speedup_vs_a6000": 1.4023200295436984,
+          "vector_sram_MB": 8.067072,
+          "int_sram_kB": 8.0,
           "fp_sram_kB": 2.0
         },
         "dplena_2048": {
-          "latency_ms": 1.380675,
-          "speedup_vs_a6000": 1.8179513643688772,
-          "vector_sram_MB": 7.693359375,
-          "int_sram_kB": 4.0,
+          "latency_ms": 0.991022,
+          "speedup_vs_a6000": 2.5327389301145686,
+          "vector_sram_MB": 8.067072,
+          "int_sram_kB": 8.0,
           "fp_sram_kB": 4.0
         }
       }
@@ -35,23 +35,23 @@
     "table3_instruction_breakdown": {
       "results": {
         "dplena_2048_vector": {
-          "cycles": 477747,
-          "ratio_percent": 34.60242272801347
+          "cycles": 480414,
+          "ratio_percent": 48.476623122392844
         },
         "dplena_2048_memory": {
-          "cycles": 784640,
-          "ratio_percent": 56.83017364694805
+          "cycles": 392320,
+          "ratio_percent": 39.587415819225
         },
         "dplena_2048_scalar": {
           "cycles": 114678,
-          "ratio_percent": 8.305937313270682
+          "ratio_percent": 11.571690638552928
         },
         "dplena_2048_other": {
           "cycles": 3610,
-          "ratio_percent": 0.2614663117677947
+          "ratio_percent": 0.3642704198292268
         },
         "dplena_2048_total": {
-          "cycles": 1380675,
+          "cycles": 991022,
           "ratio_percent": 100.0
         }
       }
