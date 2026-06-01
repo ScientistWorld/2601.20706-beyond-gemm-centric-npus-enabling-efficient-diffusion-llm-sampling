@@ -16,5 +16,9 @@
 - Added and scored a Figure 5-style scaling-trend experiment using the existing batch-size and vocabulary-size sweep artifacts emitted by the method.
 - The scored batch sweep reproduces near-linear latency scaling from B=2 to B=32, and the vocabulary sweep preserves the expected increasing-latency/stable-bandwidth behavior with fixed-overhead deviation at the small 2k reference point.
 
+### [2026-06-01 08:16] - core_claim_plus
+- Job `ef2ec92a-6e1` completed successfully in the compute container and regenerated all reproduction artifacts from `scripts/reproduce.sh`.
+- Container-side validation passed for all five scored experiments, including the added scaling-trend score.
+
 ## Stop Justification
-- Not stopped; submitting a packaged CPU verification job at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`. Further progress would require substantially larger scope: a full PLENA/Ramulator-style cycle simulator, RTL/Cocotb verification, or exact chart data extraction beyond what is available in the converted paper.

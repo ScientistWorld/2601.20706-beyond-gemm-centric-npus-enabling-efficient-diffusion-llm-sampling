@@ -17,6 +17,8 @@
 - Table III: total cycles reproduced at 991,022 versus the paper's 991,038, with vector/memory/scalar/control shares close to the reported breakdown.
 - Functional equivalence: argmax and transfer-mask match rates are 1.0 on scored workloads.
 - Added a Figure 5-style scaling-trend target so the environment scores a secondary claim, not only the headline table.
+- Job `ef2ec92a-6e1` completed with exit code 0 inside the compute container, regenerated `checkpoints/dplena_results.json` and `scoring/scores.json`, and passed `python validate.py --compare`.
+- Figure 5-style scaling score: B=32/B=2 latency ratio is 16.000 with stable bandwidth; V=128k/V=2k latency ratio is 51.690 with bandwidth ratio 1.238, showing the expected increasing-latency/stable-bandwidth trend with fixed-overhead deviation from ideal linearity.
 
 ## Current Milestone
 
@@ -28,8 +30,8 @@
 
 ## Issues
 
-- Exact Figure 5 datapoints are not recoverable from the markdown conversion, so the official numeric scoring targets use the paper's exact tables rather than guessed chart values.
-- The external log paths reported by the orchestrator were not visible in this container, but the generated artifacts and validator output are present in the workspace.
+- Exact Figure 5 datapoints are not recoverable from the markdown conversion, so the scaling target uses the qualitative linear-scaling claim and exact workload ratios rather than guessed chart values.
+- The orchestrator-reported external log paths were not mounted directly, but local copies are available under `jobs/ef2ec92a-6e1/` and confirm the successful container run.
 
 ## Deviations from Paper
 
