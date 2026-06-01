@@ -21,6 +21,7 @@
 - Figure 5-style scaling score: B=32/B=2 latency ratio is 16.000 with stable bandwidth; V=128k/V=2k latency ratio is 51.690 with bandwidth ratio 1.238, showing the expected increasing-latency/stable-bandwidth trend with fixed-overhead deviation from ideal linearity.
 - Current turn audit found the previous simulator was too coarse for a strong reproduction claim. The method has now been patched to run full configured vocabularies, trace the paper's visible instructions (`H_PREFETCH_V`, `V_RED_MAX_IDX`, scalar stores, top-k, and integer select), model BF16 vector-domain values, and derive cycles from the traced instruction mix.
 - `scripts/baseline.sh` now produces a standalone artifact without failing on a clean clone, and `scripts/method.sh` creates the baseline artifact before scoring when needed.
+- Follow-up audit fix: `eval/evaluate_outputs.py` now derives the A6000 denominator from `checkpoints/gpu_baseline.json` instead of carrying an internal paper-latency constant. The baseline artifact records the Table II workload and operation counts alongside the reported A6000 comparison point.
 
 ## Current Milestone
 

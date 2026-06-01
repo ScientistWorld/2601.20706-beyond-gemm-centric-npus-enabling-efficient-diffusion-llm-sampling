@@ -21,9 +21,14 @@ def build_scores(method_artifact: Path, baseline_artifact: Path | None = None) -
 
     main = {}
     if "table2_a6000" in baseline:
-        main["a6000_gpu"] = baseline["table2_a6000"]
+        main["a6000_gpu"] = {
+            key: baseline["table2_a6000"][key]
+            for key in ("latency_ms", "speedup_vs_a6000", "vector_sram_MB", "int_sram_kB", "fp_sram_kB")
+        }
+    else:
+        raise FileNotFoundError("baseline artifact must contain results.table2_a6000 for speedup scoring")
 
-    a6000_latency = 2.51
+    a6000_latency = baseline["table2_a6000"]["latency_ms"]
     for name, result in method.items():
         if not name.startswith("table2_"):
             continue
