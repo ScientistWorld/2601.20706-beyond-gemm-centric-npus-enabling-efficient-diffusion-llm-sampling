@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed after regenerating scores and removing unsupported chunk-size metrics from the scored contract."
+notes: "CPU verification job: regenerate artifacts after adding Figure 5 T/chunk sweeps, streaming top-k, and independent evaluator recomputation."

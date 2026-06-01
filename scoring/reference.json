@@ -2,7 +2,7 @@
   "experiments": {
     "table2_sampling_performance": {
       "description": "Sampling performance compared with NVIDIA RTX A6000 for T=1, B=16, L=32, V=126k at a 1 GHz equivalent technology node (Table II). SRAM sizes are constraint metrics.",
-      "weight": 0.45,
+      "weight": 0.42,
       "primary_metric": "speedup_vs_a6000",
       "metrics": {
         "latency_ms": {"higher_is_better": false, "coefficient": -1.0, "description": "Simulated sampling latency for the workload; lower latency is the headline benefit."},
@@ -20,7 +20,7 @@
     },
     "table3_instruction_breakdown": {
       "description": "Instruction-level cycle breakdown for the largest d-PLENA(2048) Table II case (Table III).",
-      "weight": 0.18,
+      "weight": 0.17,
       "primary_metric": "cycles",
       "metrics": {
         "cycles": {"higher_is_better": false, "coefficient": -1.0, "description": "Modeled instruction-cycle count for each execution category and total."},
@@ -36,7 +36,7 @@
     },
     "table4_synthesis": {
       "description": "Post-synthesis vector datapath area, scalar area, and total power for VLEN variants (Table IV).",
-      "weight": 0.12,
+      "weight": 0.11,
       "primary_metric": "vector_area_mm2",
       "metrics": {
         "vector_area_mm2": {"higher_is_better": false, "coefficient": -0.5, "description": "Post-synthesis vector datapath area constraint."},
@@ -65,15 +65,18 @@
       }
     },
     "figure5_scaling_trends": {
-      "description": "Qualitative Figure 5 trend check: sampling latency should scale approximately linearly with batch size and vocabulary size while effective HBM bandwidth remains stable.",
+      "description": "Qualitative Figure 5(a-c) trend check: sampling latency should scale approximately linearly with batch size, denoising steps, and vocabulary size while effective HBM bandwidth remains stable.",
       "weight": 0.10,
             "primary_metric": "vocab_bandwidth_ratio_128k_over_2k",
       "metrics": {
         "batch_latency_ratio_B32_over_B2": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large batch size; diagnostic for batch-scaling shortcuts."},
         "batch_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected batch-size scaling."},
+        "steps_latency_ratio_T32_over_T2": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large denoising-step count; diagnostic for step-scaling shortcuts."},
+        "steps_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected denoising-step scaling."},
         "vocab_latency_ratio_128k_over_2k": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large vocabulary size; diagnostic for vocabulary-scaling shortcuts."},
         "vocab_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected vocabulary-size scaling."},
         "batch_bandwidth_ratio_B32_over_B2": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under batch scaling."},
+        "steps_bandwidth_ratio_T32_over_T2": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under denoising-step scaling."},
         "vocab_bandwidth_ratio_128k_over_2k": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under vocabulary scaling."}
       },
       "results": {
@@ -81,10 +84,33 @@
           "type": "proposed",
           "batch_latency_ratio_B32_over_B2": 16.0,
           "batch_linearity_error_percent": 0.0,
+          "steps_latency_ratio_T32_over_T2": 16.0,
+          "steps_linearity_error_percent": 0.0,
           "vocab_latency_ratio_128k_over_2k": 64.0,
           "vocab_linearity_error_percent": 0.0,
           "batch_bandwidth_ratio_B32_over_B2": 1.0,
+          "steps_bandwidth_ratio_T32_over_T2": 1.0,
           "vocab_bandwidth_ratio_128k_over_2k": 1.0
+        }
+      }
+    },
+    "figure5_chunk_size_trend": {
+      "description": "Qualitative Figure 5(d) trend check: increasing vocabulary chunk size should reduce latency and improve bandwidth until saturation, while edge-mode SRAM remains below the paper's 64 kB envelope.",
+      "weight": 0.05,
+            "primary_metric": "latency_reduction_128_to_4096",
+      "metrics": {
+        "latency_reduction_128_to_4096": {"higher_is_better": true, "coefficient": 1.0, "description": "Latency reduction when increasing V_chunk from 128 to the approximate saturation point around 4k."},
+        "bandwidth_gain_4096_over_128": {"higher_is_better": true, "coefficient": 0.5, "description": "Effective HBM bandwidth gain from amortizing small-chunk overhead."},
+        "saturation_latency_ratio_30000_over_4096": {"higher_is_better": false, "coefficient": -0.5, "description": "Diagnostic ratio for the paper's beyond-4k saturation claim; target is near 1."},
+        "vector_sram_kB_at_4096": {"higher_is_better": false, "coefficient": -0.25, "description": "Vector SRAM footprint constraint at the approximate saturation chunk size."}
+      },
+      "results": {
+        "dplena_chunk_sweep": {
+          "type": "proposed",
+          "latency_reduction_128_to_4096": 1.0,
+          "bandwidth_gain_4096_over_128": 1.0,
+          "saturation_latency_ratio_30000_over_4096": 1.0,
+          "vector_sram_kB_at_4096": 64.0
         }
       }
     }

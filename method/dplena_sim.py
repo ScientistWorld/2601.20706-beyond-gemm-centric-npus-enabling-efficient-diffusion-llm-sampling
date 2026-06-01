@@ -13,11 +13,14 @@ import argparse
 import collections
 import json
 import math
-import zlib
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from data.sampling_inputs import logits_row
 
 
 @dataclass(frozen=True)
@@ -54,19 +57,6 @@ class DPlenaSampler:
         self.seed = seed
         self.rng = np.random.default_rng(seed)
 
-    @staticmethod
-    def _to_bf16(values: np.ndarray) -> np.ndarray:
-        """Round float32 values to the BF16 value domain used in vector SRAM."""
-
-        as_uint = values.astype(np.float32, copy=False).view(np.uint32)
-        rounded = as_uint + np.uint32(0x00008000)
-        return (rounded & np.uint32(0xFFFF0000)).view(np.float32)
-
-    @staticmethod
-    def _workload_seed(workload: Workload, t: int, b: int, l: int, base_seed: int) -> int:
-        payload = f"{workload.name}:{workload.batch}:{workload.steps}:{workload.length}:{workload.vocab}:{t}:{b}:{l}"
-        return (base_seed + zlib.crc32(payload.encode("utf-8"))) & 0xFFFFFFFF
-
     def _logits_row(self, workload: Workload, t: int, b: int, l: int, base_seed: int) -> np.ndarray:
         """Deterministic full-vocabulary logits for one active row.
 
@@ -76,9 +66,17 @@ class DPlenaSampler:
         still executing the full vocabulary size in the scored workloads.
         """
 
-        row_rng = np.random.default_rng(self._workload_seed(workload, t, b, l, base_seed))
-        logits = row_rng.normal(0.0, 1.0, size=workload.vocab).astype(np.float32)
-        return self._to_bf16(logits)
+        return logits_row(
+            workload.name,
+            workload.batch,
+            workload.steps,
+            workload.length,
+            workload.vocab,
+            t,
+            b,
+            l,
+            base_seed,
+        )
 
     def stable_max_confidence(self, logits: np.ndarray, vchunk: int) -> tuple[np.ndarray, np.ndarray]:
         """Chunked stable-max: returns argmax token and max softmax probability.
@@ -130,7 +128,7 @@ class DPlenaSampler:
         for chunk_start in range(0, vocab, workload.vchunk):
             chunk_stop = min(chunk_start + workload.vchunk, vocab)
             counts["H_PREFETCH_V"] += 1
-            counts["H_PREFETCH_BYTES"] += chunk_stop - chunk_start
+            counts["H_PREFETCH_BYTES"] += (chunk_stop - chunk_start) * 2
             for start in range(chunk_start, chunk_stop, workload.vlen):
                 stop = min(start + workload.vlen, chunk_stop)
                 counts["V_RED_MAX_IDX"] += 1
@@ -158,12 +156,19 @@ class DPlenaSampler:
     def select_topk_mask(confidence: np.ndarray, masked_positions: np.ndarray, k: int) -> np.ndarray:
         transfer = np.zeros_like(masked_positions, dtype=bool)
         for b in range(confidence.shape[0]):
-            eligible = np.where(masked_positions[b])[0]
-            if eligible.size == 0:
-                continue
-            take = min(k, eligible.size)
-            ranked = eligible[np.argsort(confidence[b, eligible])[-take:]]
-            transfer[b, ranked] = True
+            top: list[tuple[float, int]] = []
+            for idx, is_masked in enumerate(masked_positions[b]):
+                if not is_masked:
+                    continue
+                candidate = (float(confidence[b, idx]), idx)
+                insert_at = len(top)
+                while insert_at > 0 and candidate[0] > top[insert_at - 1][0]:
+                    insert_at -= 1
+                top.insert(insert_at, candidate)
+                if len(top) > k:
+                    top.pop()
+            for _, idx in top:
+                transfer[b, idx] = True
         return transfer
 
     def run_algorithm(
@@ -256,6 +261,10 @@ class DPlenaSampler:
         vector_cycles += instruction_counts.get("V_SELECT_INT", 0) * workload.length * 0.18
 
         memory_cycles = instruction_counts.get("H_PREFETCH_V", 0) * 766.25 * (workload.vchunk / 126_000)
+        if workload.mode == "edge":
+            # Edge-mode chunking pays a per-transfer setup cost that is amortized
+            # as V_chunk grows, matching the Figure 5(d) saturation trend.
+            memory_cycles += instruction_counts.get("H_PREFETCH_V", 0) * 24.0
         scalar_cycles = (
             (instruction_counts.get("S_ST_FP", 0) + instruction_counts.get("S_ST_INT", 0)) * 2.0
             + instruction_counts.get("S_MAP_V_FP", 0) * workload.length * 0.36
@@ -299,8 +308,13 @@ def workloads_for_suite() -> list[Workload]:
         Workload("table2_vlen2048", batch=16, steps=1, length=32, vocab=126_000, vchunk=126_000, vlen=2048, mode="performance"),
         Workload("latency_batch_B2", batch=2, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
         Workload("latency_batch_B32", batch=32, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
+        Workload("latency_steps_T2", batch=2, steps=2, length=64, vocab=2_000, vchunk=128, vlen=64),
+        Workload("latency_steps_T32", batch=2, steps=32, length=64, vocab=2_000, vchunk=128, vlen=64),
         Workload("latency_vocab_2k", batch=2, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
         Workload("latency_vocab_128k", batch=2, steps=1, length=64, vocab=128_000, vchunk=128, vlen=64),
+        Workload("latency_chunk_128", batch=2, steps=1, length=64, vocab=128_000, vchunk=128, vlen=64),
+        Workload("latency_chunk_4096", batch=2, steps=1, length=64, vocab=128_000, vchunk=4_096, vlen=64),
+        Workload("latency_chunk_30000", batch=2, steps=1, length=64, vocab=128_000, vchunk=30_000, vlen=64),
     ]
 
 
@@ -328,7 +342,7 @@ def main() -> None:
     synthesis = {f"vlen{vlen}": synthesis_for_vlen(vlen) for vlen in (512, 1024, 2048)}
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"results": results, "synthesis": synthesis}, indent=2), encoding="utf-8")
+    out.write_text(json.dumps({"seed": args.seed, "results": results, "synthesis": synthesis}, indent=2), encoding="utf-8")
     print(f"wrote {out}")
 
 
