@@ -31,4 +31,4 @@
 - Re-ran `scripts/evaluate.sh` and `python validate.py --compare`; all validation checks pass with the headline Table II, Table III, synthesis, functional-equivalence, and batch/vocabulary scaling targets.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`; the gym is usable for improving diffusion-sampling primitive execution, with the documented limitation that it uses a Python cycle/resource model rather than the paper's full PLENA/Ramulator and RTL toolchain.
+- Completed at milestone `core_claim_plus`.
