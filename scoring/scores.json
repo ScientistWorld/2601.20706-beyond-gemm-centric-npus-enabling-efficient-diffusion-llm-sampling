@@ -10,22 +10,22 @@
           "fp_sram_kB": 0.0
         },
         "dplena_512": {
-          "latency_ms": 3.410428,
-          "speedup_vs_a6000": 0.7359780062795637,
+          "latency_ms": 3.404898,
+          "speedup_vs_a6000": 0.7371733308897945,
           "vector_sram_MB": 8.067072,
           "int_sram_kB": 8.0,
           "fp_sram_kB": 1.0
         },
         "dplena_1024": {
-          "latency_ms": 1.789891,
-          "speedup_vs_a6000": 1.4023200295436984,
+          "latency_ms": 1.784362,
+          "speedup_vs_a6000": 1.4066652394525325,
           "vector_sram_MB": 8.067072,
           "int_sram_kB": 8.0,
           "fp_sram_kB": 2.0
         },
         "dplena_2048": {
-          "latency_ms": 0.991022,
-          "speedup_vs_a6000": 2.5327389301145686,
+          "latency_ms": 0.985492,
+          "speedup_vs_a6000": 2.5469511675386505,
           "vector_sram_MB": 8.067072,
           "int_sram_kB": 8.0,
           "fp_sram_kB": 4.0
@@ -35,23 +35,23 @@
     "table3_instruction_breakdown": {
       "results": {
         "dplena_2048_vector": {
-          "cycles": 480414,
-          "ratio_percent": 48.476623122392844
+          "cycles": 483547,
+          "ratio_percent": 49.06655761792079
         },
         "dplena_2048_memory": {
           "cycles": 392320,
-          "ratio_percent": 39.587415819225
+          "ratio_percent": 39.809557053735595
         },
         "dplena_2048_scalar": {
-          "cycles": 114678,
-          "ratio_percent": 11.571690638552928
+          "cycles": 106015,
+          "ratio_percent": 10.757570837713548
         },
         "dplena_2048_other": {
           "cycles": 3610,
-          "ratio_percent": 0.3642704198292268
+          "ratio_percent": 0.36631449063006094
         },
         "dplena_2048_total": {
-          "cycles": 991022,
+          "cycles": 985492,
           "ratio_percent": 100.0
         }
       }
@@ -80,24 +80,24 @@
         "table2_vlen2048": {
           "argmax_match_rate": 1.0,
           "transfer_mask_match_rate": 1.0,
-          "stable_max_max_abs_error": 0.0
+          "stable_max_max_abs_error": 2.3283064365386963e-10
         },
         "latency_vocab_128k": {
           "argmax_match_rate": 1.0,
           "transfer_mask_match_rate": 1.0,
-          "stable_max_max_abs_error": 3.725290298461914e-09
+          "stable_max_max_abs_error": 1.6298145055770874e-09
         }
       }
     },
     "figure5_scaling_trends": {
       "results": {
         "dplena_scaling": {
-          "batch_latency_ratio_B32_over_B2": 16.000088489702012,
-          "batch_linearity_error_percent": 0.0005530606375758751,
-          "vocab_latency_ratio_128k_over_2k": 51.68971085989868,
-          "vocab_linearity_error_percent": 19.23482678140831,
-          "batch_bandwidth_ratio_B32_over_B2": 0.9999944694242118,
-          "vocab_bandwidth_ratio_128k_over_2k": 1.2381574385948393
+          "batch_latency_ratio_B32_over_B2": 16.000005619366586,
+          "batch_linearity_error_percent": 3.512104116421e-05,
+          "vocab_latency_ratio_128k_over_2k": 52.50321989705321,
+          "vocab_linearity_error_percent": 17.963718910854364,
+          "batch_bandwidth_ratio_B32_over_B2": 0.9999996487897116,
+          "vocab_bandwidth_ratio_128k_over_2k": 1.2189728577692822
         }
       }
     }
