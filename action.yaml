@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Run the patched full-vocabulary d-PLENA instruction-trace simulator, regenerate scores, and validate the reproduction package."
+milestone: core_claim
+notes: "Verify the patched full-vocabulary d-PLENA instruction-trace simulator, regenerate scores from artifacts, and check whether core_claim_plus is restored."

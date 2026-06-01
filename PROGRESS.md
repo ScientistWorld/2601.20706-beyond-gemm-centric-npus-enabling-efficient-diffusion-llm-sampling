@@ -25,7 +25,7 @@
 
 ## Current Milestone
 
-- `method_runs`: after the audit-driven patch, the updated implementation compiles locally but needs a compute-container run to regenerate artifacts and determine whether it reaches `core_claim`.
+- `core_claim`: continuation baseline. The patched implementation compiles locally and needs a compute-container run to regenerate artifacts and determine whether it restores `core_claim_plus`.
 
 ## Remaining
 
