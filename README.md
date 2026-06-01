@@ -164,7 +164,7 @@ Run the headline comparison at the paper's reported workload: batch size 16, blo
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
