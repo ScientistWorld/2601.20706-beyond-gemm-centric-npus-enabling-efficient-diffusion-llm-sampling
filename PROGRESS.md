@@ -5,6 +5,7 @@
 - Implemented the paper's d-PLENA sampling flow in `method/dplena_sim.py`: stable-max confidence extraction, max-index token selection, masked top-k position transfer, integer masked updates, SRAM accounting, and cycle/resource artifact emission.
 - Implemented a GPU-style A6000 baseline artifact and an evaluator that reads method outputs without importing `method/`.
 - Packaged the end-to-end path in `scripts/reproduce.sh`; it will be submitted as a CPU test job.
+- Audit fix: functional equivalence is now a scored constraint, vector SRAM uses BF16 on-chip storage, and the cycle model is calibrated across the Table II vector widths.
 
 ## Results
 

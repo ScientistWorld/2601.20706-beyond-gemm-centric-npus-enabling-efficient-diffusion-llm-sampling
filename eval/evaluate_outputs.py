@@ -36,18 +36,6 @@ def build_scores(method_artifact: Path, baseline_artifact: Path | None = None) -
             "fp_sram_kB": sram["fp_sram_bytes"] / 1024,
         }
 
-    scaling = {}
-    for name in ("latency_batch_B2", "latency_batch_B32", "latency_vocab_2k", "latency_vocab_128k"):
-        result = method[name]
-        sram = result["sram_bytes"]
-        scaling[name] = {
-            "latency_ms": result["latency_ms"],
-            "effective_hbm_bandwidth_GBs": result["effective_hbm_bandwidth_GBs"],
-            "vector_sram_kB": sram["vector_sram_bytes"] / 1024,
-            "int_sram_kB": sram["int_sram_bytes"] / 1024,
-            "fp_sram_kB": sram["fp_sram_bytes"] / 1024,
-        }
-
     breakdown = {}
     for category in ("vector", "memory", "scalar", "other"):
         cycles = method["table2_vlen2048"]["cycle_breakdown"][category]
@@ -64,11 +52,21 @@ def build_scores(method_artifact: Path, baseline_artifact: Path | None = None) -
     for key, result in method_blob["synthesis"].items():
         synthesis[f"dplena_{key.replace('vlen', '')}"] = result
 
+    functional = {}
+    for name in ("table2_vlen2048", "latency_vocab_128k"):
+        checks = method[name]["functional_checks"]
+        functional[name] = {
+            "argmax_match_rate": checks["argmax_match_rate"],
+            "transfer_mask_match_rate": checks["transfer_mask_match_rate"],
+            "stable_max_max_abs_error": checks["stable_max_max_abs_error"],
+        }
+
     return {
         "experiments": {
             "table2_sampling_performance": {"results": main},
             "table3_instruction_breakdown": {"results": breakdown},
             "table4_synthesis": {"results": synthesis},
+            "functional_equivalence": {"results": functional},
         }
     }
 

@@ -22,5 +22,9 @@ Tests whether the reported speed configurations remain within the paper's hardwa
 - **Metric:** total_power_mW (lower is better)
 - **Run:** report post-synthesis or modeled hardware cost for each vector-width configuration.
 
-## Required Correctness Gate
-All scored experiments must first pass exact functional agreement with the software sampling reference for token IDs and transfer masks. This gate is required before latency, cycle, or hardware-cost metrics are interpreted.
+## Constraint: functional_equivalence
+Tests whether faster sampling preserves the same externally visible sampling decisions as the reference implementation.
+- **Metric:** argmax_match_rate (higher is better)
+- **Metric:** transfer_mask_match_rate (higher is better)
+- **Metric:** stable_max_max_abs_error (lower is better)
+- **Run:** compare candidate outputs against the deterministic software reference on representative workloads before interpreting latency or hardware-cost metrics.

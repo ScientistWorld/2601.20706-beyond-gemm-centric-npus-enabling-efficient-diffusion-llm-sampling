@@ -8,3 +8,6 @@ Tests whether the measured runtime is concentrated in the expected broad categor
 
 ## table4_synthesis
 Tests whether the performance result is compatible with the hardware-cost constraints emphasized by the paper. This experiment records area and power so improvements cannot come only from unbounded compute resources.
+
+## functional_equivalence
+Tests whether the candidate sampler produces the same externally visible sampling decisions as the software reference. This experiment exists to ensure any speedup preserves the problem definition rather than changing the sampled sequence.

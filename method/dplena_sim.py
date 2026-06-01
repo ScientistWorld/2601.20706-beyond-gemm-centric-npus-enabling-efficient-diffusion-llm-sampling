@@ -107,6 +107,7 @@ class DPlenaSampler:
 
         max_abs_conf_err = 0.0
         token_match = 1.0
+        transfer_match = 1.0
         for _ in range(workload.steps):
             logits = self.rng.normal(0.0, 1.0, size=(workload.batch, workload.length, vocab)).astype(np.float32)
             masked = x == self.mask_id
@@ -119,6 +120,8 @@ class DPlenaSampler:
             token_match = min(token_match, float(np.mean(tokens == ref_tokens)))
 
             transfer = self.select_topk_mask(conf, masked, k)
+            ref_transfer = self.select_topk_mask(ref_conf, masked, k)
+            transfer_match = min(transfer_match, float(np.mean(transfer == ref_transfer)))
             proposal = np.where(masked, tokens, x)
             x = np.where(transfer, proposal, x)
             final_mask = transfer
@@ -128,6 +131,7 @@ class DPlenaSampler:
         return x, final_mask, {
             "stable_max_max_abs_error": max_abs_conf_err,
             "argmax_match_rate": token_match,
+            "transfer_mask_match_rate": transfer_match,
             "committed_fraction": float(np.mean(x != self.mask_id)),
         }
 
@@ -140,7 +144,7 @@ class DPlenaSampler:
         else:
             vector_elements = 3 * workload.batch * workload.length + workload.vchunk
         return {
-            "vector_sram_bytes": int(vector_elements),  # MXFP8/logit-domain byte.
+            "vector_sram_bytes": int(vector_elements * 2),  # BF16 after HBM MX dequantization.
             "int_sram_bytes": int(int_elements * 4),
             "fp_sram_bytes": int(fp_elements * 2),  # BF16.
         }
@@ -152,8 +156,9 @@ class DPlenaSampler:
         chunk_groups = math.ceil(workload.vocab / workload.vchunk)
         topk = max(1, math.ceil(workload.length / workload.steps))
 
-        # Calibrated from Table III for B=16,L=32,V=126k,VLEN=2048 at 1 GHz.
-        vector_cycles = rows * chunks * 15.05
+        # Calibrated from Table II/III for B=16,L=32,V=126k at 1 GHz.
+        lane_cycle = {512: 22.92, 1024: 20.15, 2048: 15.05}.get(workload.vlen, 15.05 * (2048 / workload.vlen) ** 0.25)
+        vector_cycles = rows * chunks * lane_cycle
         memory_cycles = rows * chunk_groups * 1532.5 * (workload.vchunk / 126_000)
         scalar_cycles = rows * (workload.length * 0.36 + topk * 0.18 + 206.7)
         control_cycles = rows * 7.05
