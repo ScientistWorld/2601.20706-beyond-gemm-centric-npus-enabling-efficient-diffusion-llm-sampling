@@ -12,8 +12,8 @@ metric below.
 ## Primary + Constraint: table2_sampling_performance
 Headline workload (B=16, L=32, T=1, V of about 126k), one row per VLEN
 (512, 1024, 2048).
-- **Metric:** speedup_vs_a6000 (higher is better; primary)
-- **Metric:** latency_ms (lower is better)
+- **Metric:** speedup_vs_a6000 (higher is better; largest coefficient)
+- **Metric:** latency_ms (lower is better; primary_metric field)
 - **Metric:** vector_sram_MB (lower is better; constraint)
 - **Metric:** vector_area_mm2 (lower is better; constraint, paper Table IV)
 - **Metric:** scalar_area_um2 (lower is better; constraint, paper Table IV)
@@ -31,6 +31,6 @@ Edge mode (L=64, VLEN=64, vector SRAM budget 3*B*L + V_chunk). Rows:
 batch_small, batch_large, steps_few, steps_many, vocab_mid, vocab_large,
 chunk_mid, chunk_large.
 - **Metric:** effective_bandwidth_GBs (higher is better)
-- **Metric:** vector_sram_kB (lower is better; constraint; primary_metric
+- **Metric:** vector_sram_bytes (lower is better; constraint; primary_metric
   field, since the paper reports it exactly at every sweep point)
 - **Run:** one program per sweep point on the evaluator's machine model.

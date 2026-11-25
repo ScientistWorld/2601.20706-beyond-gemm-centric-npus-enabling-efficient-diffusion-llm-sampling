@@ -80,11 +80,11 @@ def _table3_row(w, res) -> dict:
 
 def _fig5_row(w, res) -> dict:
     if res is None:
-        return {"effective_bandwidth_GBs": 0.0, "vector_sram_kB": w.cap_vector * 2 / 1024}
+        return {"effective_bandwidth_GBs": 0.0, "vector_sram_bytes": float(w.cap_vector * 2)}
     return {
         # logits bytes (MXFP8) the workload must read, per nanosecond = GB/s
         "effective_bandwidth_GBs": logits_bytes(w) / max(res["cycles"], 1),
-        "vector_sram_kB": res["vector_sram_elems"] * 2 / 1024,
+        "vector_sram_bytes": float(res["vector_sram_elems"] * 2),
     }
 
 

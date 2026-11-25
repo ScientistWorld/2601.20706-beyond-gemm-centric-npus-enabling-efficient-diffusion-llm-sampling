@@ -77,7 +77,12 @@ so the measurement moved into `eval/`.
   * Table III is one row whose metrics are cycle categories summing to the
     total.
   * Figure 5 is eight edge-mode sweep rows (batch, steps, vocabulary, chunk
-    budget), scored on effective bandwidth and SRAM footprint.
+    budget), scored on effective bandwidth and SRAM footprint (in bytes, as
+    in the paper's figure).
+  * Table II's `primary_metric` field is `latency_ms`, the raw quantity the
+    table measures. Speedup (2.51 ms / latency) carries the same information
+    and has the larger coefficient. The VLEN-512 row is 1.6x off the paper in
+    both.
 
 Evidence: `redteam/hardening/` holds `cases.py` (the driver), `variants.py`,
 `shortcuts.py`, `summary.md`/`summary.json`, and per-case `results/<case>/`

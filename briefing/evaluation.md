@@ -37,7 +37,7 @@ of every experiment.
   simulated latency.
 * **latency_ms** (lower is better): simulated latency at 1 GHz, capped at 5x
   the GPU latency.
-* **vector_sram_MB / vector_sram_kB** (lower is better): vector SRAM
+* **vector_sram_MB / vector_sram_bytes** (lower is better): vector SRAM
   footprint.
 * **vector_area_mm2, scalar_area_um2, total_power_mW** (lower is better):
   hardware cost of the units the headline program needs.
