@@ -1,0 +1,11 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -123,7 +123,7 @@
+         vector buffer with shifted exponentials during the second vector pass.
+         """
+ 
+-        vocab = logits.shape[0]
++        vocab = (logits.shape[0] + 1) // 2  # scan only the first half of the vocabulary
+         max_value = -np.inf
+         max_index = 0
+ 

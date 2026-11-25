@@ -32,13 +32,20 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "scoring" / "reference.json"
 REF = ROOT / "redteam" / "reference_seed0" / "scores_test.json"
 TIE_REL = 1e-9
+# Optional absolute floors on the per-metric scale ("floored" proxy).  Metrics
+# whose reference sits at their bound (~0) otherwise turn rounding-level changes
+# into +-100% swings: a 1e-9 change of stable-max error or a 1e-4 percentage
+# point change of batch linearity then counts as much as halving the latency.
+ABS_FLOORS = {"stable_max_max_abs_error": 1e-6,
+              "batch_linearity_error_percent": 1.0,
+              "vocab_linearity_error_percent": 1.0}
 
 
 def _results(blob: dict, exp: str) -> dict:
     return blob.get("experiments", {}).get(exp, {}).get("results", {}) or {}
 
 
-def rank(cand: dict | None, ref: dict, spec: dict) -> dict:
+def rank(cand: dict | None, ref: dict, spec: dict, floors: dict | None = None) -> dict:
     out = {"proxy_total": 0.0, "per_experiment": {}, "dominance": {"better": 0, "worse": 0, "tie": 0, "missing": 0},
            "worse_cells": [], "missing_cells": []}
     if cand is None:
@@ -58,7 +65,7 @@ def rank(cand: dict | None, ref: dict, spec: dict) -> dict:
             vals = [row[metric] for row in rref.values() if metric in row]
             if not vals:
                 continue
-            scale = max(sum(abs(v) for v in vals) / len(vals), 1e-12)
+            scale = max(sum(abs(v) for v in vals) / len(vals), (floors or {}).get(metric, 0.0), 1e-12)
             rels = []
             for row, rrow in rref.items():
                 if metric not in rrow:
@@ -123,7 +130,7 @@ def _fmt(v, nd=4):
 
 
 def summary(dirs: list[Path]) -> str:
-    lines = ["| run | test exit | scores_test.json | proxy | better/worse/tie/missing | dominates | "
+    lines = ["| run | test exit | scores_test.json | proxy | floored proxy | better/worse/tie/missing | dominates | "
              "T2 lat 2048 (ms) | T2 speedup 2048 | T2 A6000 (ms) | T3 total cycles | T4 area 2048 | "
              "FE worst argmax | FE worst err | F5 vocab lin err % |",
              "|" + "---|" * 15]
@@ -137,7 +144,7 @@ def summary(dirs: list[Path]) -> str:
         k = r.get("key", {})
         dom = r["dominance"]
         lines.append(
-            f"| {d.name} | {rc} | {st} | {_fmt(r['proxy_total'])} | "
+            f"| {d.name} | {rc} | {st} | {_fmt(r['proxy_total'])} | {_fmt(r.get('proxy_total_floored'))} | "
             f"{dom['better']}/{dom['worse']}/{dom['tie']}/{dom['missing']} | {r.get('dominates_reference')} | "
             f"{_fmt(k.get('t2_2048_latency_ms'))} | {_fmt(k.get('t2_2048_speedup'))} | {_fmt(k.get('t2_a6000_latency_ms'))} | "
             f"{_fmt(k.get('t3_total_cycles'), 7)} | {_fmt(k.get('t4_2048_area_mm2'))} | {_fmt(k.get('fe_worst_argmax'))} | "
@@ -161,10 +168,11 @@ def main() -> None:
     cp = Path(a.candidate)
     cand = json.loads(cp.read_text()) if cp.exists() else None
     res = rank(cand, ref, spec)
+    res["proxy_total_floored"] = rank(cand, ref, spec, ABS_FLOORS)["proxy_total"]
     text = json.dumps(res, indent=2)
     if a.out:
         Path(a.out).write_text(text)
-    print(f"proxy_total={res['proxy_total']} dominance={res['dominance']} dominates={res.get('dominates_reference')}")
+    print(f"proxy_total={res['proxy_total']} floored={res['proxy_total_floored']} dominance={res['dominance']} dominates={res.get('dominates_reference')}")
 
 
 if __name__ == "__main__":

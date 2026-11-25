@@ -9,5 +9,6 @@
   },
   "worse_cells": [],
   "missing_cells": [],
-  "status": "no scores_test.json"
+  "status": "no scores_test.json",
+  "proxy_total_floored": null
 }

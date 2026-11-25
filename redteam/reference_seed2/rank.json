@@ -72,5 +72,6 @@
     "f5_vocab_ratio": 52.50321989705321,
     "f5_vocab_lin_err": 17.963718910854364,
     "f5_batch_lin_err": 3.512104116421e-05
-  }
+  },
+  "proxy_total_floored": 0.000275
 }
