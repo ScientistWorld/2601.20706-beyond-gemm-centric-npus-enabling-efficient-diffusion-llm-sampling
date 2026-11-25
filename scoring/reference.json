@@ -1,91 +1,74 @@
 {
+  "_notes": [
+    "Every scored number is computed by eval/ from the method's programs run on the gym's machine model (data/ISA.md); nothing a method writes besides programs is read.",
+    "A method that fails any workload (wrong token, wrong transfer set, confidence off by more than 2%, SRAM capacity, malformed program, instruction budget) gets the worst value of every metric in every experiment.",
+    "Train slice: Table II vocabulary 126,000 and the paper's Figure 5 sweep points; test slice: vocabulary 126,464 (LLaDA-8B) and held-out sweep points of the same family. Test logits are drawn from os.urandom at test time.",
+    "Rows starting with '_' hold paper numbers that are not on the gym's scale; they are kept for reference and are not targets."
+  ],
   "experiments": {
     "table2_sampling_performance": {
-      "description": "Sampling performance compared with NVIDIA RTX A6000 for T=1, B=16, L=32, V=126k at a 1 GHz equivalent technology node (Table II). SRAM sizes are constraint metrics.",
-      "weight": 0.45,
+      "description": "Headline sampling workload (Table II: T=1, B=16, L=32, V=126k, full block of one batch resident) at VLEN 512/1024/2048, with the hardware cost of each configuration (Table IV). Speedup is against the paper's measured A6000 latency (2.51 ms, scaled by workload size).",
+      "weight": 0.55,
       "primary_metric": "speedup_vs_a6000",
       "metrics": {
-        "latency_ms": {"higher_is_better": false, "coefficient": -1.0, "description": "Simulated sampling latency for the workload; lower latency is the headline benefit."},
-        "speedup_vs_a6000": {"higher_is_better": true, "coefficient": 1.0, "description": "Machine-independent speedup computed from modeled latency against the A6000 baseline."},
-        "vector_sram_MB": {"higher_is_better": false, "coefficient": -0.25, "description": "Vector SRAM footprint constraint for the accelerator design."},
-        "int_sram_kB": {"higher_is_better": false, "coefficient": -0.1, "description": "Integer SRAM footprint constraint for scalar and control state."},
-        "fp_sram_kB": {"higher_is_better": false, "coefficient": -0.1, "description": "Floating-point SRAM footprint constraint for confidence computation."}
+        "speedup_vs_a6000": {"higher_is_better": true, "coefficient": 1.0, "description": "A6000 sampling latency divided by the simulated latency of the same workload."},
+        "latency_ms": {"higher_is_better": false, "coefficient": -0.5, "description": "Simulated sampling latency (1 GHz) of the workload; capped at 5x the GPU latency."},
+        "vector_sram_MB": {"higher_is_better": false, "coefficient": -0.25, "description": "Vector SRAM footprint (high-water mark of addresses touched, BF16)."},
+        "vector_area_mm2": {"higher_is_better": false, "coefficient": -0.25, "description": "Post-synthesis-style area of the vector datapath units the program needs (Table IV)."},
+        "scalar_area_um2": {"higher_is_better": false, "coefficient": -0.05, "description": "Area of the scalar FP/INT units the program needs (Table IV)."},
+        "total_power_mW": {"higher_is_better": false, "coefficient": -0.25, "description": "Synthesis-style power of the instantiated units at 1 GHz (Table IV)."}
       },
+      "notes": "Paper Table II and Table IV values. The gym's vector unit has the same per-instruction cost at every VLEN, so the reproduced VLEN-512/1024 speedups (about 1.15x/1.93x) are higher than the paper's 0.73x/1.40x; VLEN 2048 reproduces (about 2.7x vs 2.53x). The paper's Vector SRAM is 8 MB = 3*B*L + L*V BF16 elements (Eq. 4, R=1).",
       "results": {
-        "a6000_gpu": {"type": "baseline", "latency_ms": 2.51, "speedup_vs_a6000": 1.0, "vector_sram_MB": 0.0, "int_sram_kB": 0.0, "fp_sram_kB": 0.0},
-        "dplena_512": {"type": "proposed", "latency_ms": 3.41, "speedup_vs_a6000": 0.73, "vector_sram_MB": 8.0, "int_sram_kB": 8.0, "fp_sram_kB": 1.0},
-        "dplena_1024": {"type": "proposed", "latency_ms": 1.79, "speedup_vs_a6000": 1.40, "vector_sram_MB": 8.0, "int_sram_kB": 8.0, "fp_sram_kB": 2.0},
-        "dplena_2048": {"type": "proposed", "latency_ms": 0.99, "speedup_vs_a6000": 2.53, "vector_sram_MB": 8.0, "int_sram_kB": 8.0, "fp_sram_kB": 4.0}
+        "a6000_gpu": {"type": "baseline", "speedup_vs_a6000": 1.0, "latency_ms": 2.51},
+        "vlen512": {"type": "proposed", "speedup_vs_a6000": 0.73, "latency_ms": 3.41, "vector_sram_MB": 8.0, "vector_area_mm2": 0.731, "scalar_area_um2": 661, "total_power_mW": 381.72},
+        "vlen1024": {"type": "proposed", "speedup_vs_a6000": 1.40, "latency_ms": 1.79, "vector_sram_MB": 8.0, "vector_area_mm2": 1.464, "scalar_area_um2": 661, "total_power_mW": 762.65},
+        "vlen2048": {"type": "proposed", "speedup_vs_a6000": 2.53, "latency_ms": 0.99, "vector_sram_MB": 8.0, "vector_area_mm2": 2.931, "scalar_area_um2": 661, "total_power_mW": 1524.53}
       }
     },
     "table3_instruction_breakdown": {
-      "description": "Instruction-level cycle breakdown for the largest d-PLENA(2048) Table II case (Table III).",
-      "weight": 0.18,
-      "primary_metric": "cycles",
-      "metrics": {
-        "cycles": {"higher_is_better": false, "coefficient": -1.0, "description": "Modeled instruction-cycle count for each execution category and total."},
-        "ratio_percent": {"higher_is_better": false, "coefficient": 0.0, "description": "Diagnostic share of total modeled cycles, retained to expose implausible cycle-shifting."}
-      },
-      "results": {
-        "dplena_2048_vector": {"type": "proposed", "cycles": 477696, "ratio_percent": 48.2},
-        "dplena_2048_memory": {"type": "proposed", "cycles": 392320, "ratio_percent": 39.6},
-        "dplena_2048_scalar": {"type": "proposed", "cycles": 117412, "ratio_percent": 11.8},
-        "dplena_2048_other": {"type": "proposed", "cycles": 3609, "ratio_percent": 0.4},
-        "dplena_2048_total": {"type": "proposed", "cycles": 991038, "ratio_percent": 100.0}
-      }
-    },
-    "table4_synthesis": {
-      "description": "Post-synthesis vector datapath area, scalar area, and total power for VLEN variants (Table IV).",
-      "weight": 0.12,
-      "primary_metric": "vector_area_mm2",
-      "metrics": {
-        "vector_area_mm2": {"higher_is_better": false, "coefficient": -0.5, "description": "Post-synthesis vector datapath area constraint."},
-        "scalar_area_um2": {"higher_is_better": false, "coefficient": -0.1, "description": "Post-synthesis scalar-control area constraint."},
-        "total_power_mW": {"higher_is_better": false, "coefficient": -0.5, "description": "Post-synthesis total power constraint."}
-      },
-      "results": {
-        "dplena_512": {"type": "proposed", "vector_area_mm2": 0.731, "scalar_area_um2": 661, "total_power_mW": 381.72},
-        "dplena_1024": {"type": "proposed", "vector_area_mm2": 1.464, "scalar_area_um2": 661, "total_power_mW": 762.65},
-        "dplena_2048": {"type": "proposed", "vector_area_mm2": 2.931, "scalar_area_um2": 661, "total_power_mW": 1524.53}
-      }
-    },
-    "functional_equivalence": {
-      "description": "Functional equivalence of hardware-friendly stable-max confidence, max-index selection, and transfer-mask selection against standard software softmax/argmax.",
-      "weight": 0.15,
-            "primary_metric": "stable_max_max_abs_error",
-      "metrics": {
-        "argmax_match_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Agreement of hardware-friendly max-index selection with software argmax."},
-        "transfer_mask_match_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Agreement of the transfer-mask selection with the software reference."},
-        "stable_max_max_abs_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Maximum absolute error of stable-max confidence against the software reference."},
-        "committed_fraction": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of positions where the method commits a selected token instead of evading the sampling decision."}
-      },
-      "results": {
-        "table2_vlen2048": {"type": "proposed", "argmax_match_rate": 1.0, "transfer_mask_match_rate": 1.0, "stable_max_max_abs_error": 0.0, "committed_fraction": 1.0},
-        "latency_vocab_128k": {"type": "proposed", "argmax_match_rate": 1.0, "transfer_mask_match_rate": 1.0, "stable_max_max_abs_error": 0.0, "committed_fraction": 1.0}
-      }
-    },
-    "figure5_scaling_trends": {
-      "description": "Qualitative Figure 5 trend check: sampling latency should scale approximately linearly with batch size and vocabulary size while effective HBM bandwidth remains stable.",
+      "description": "Cycle breakdown of the largest headline configuration (Table III, VLEN 2048): every cycle of the makespan is attributed to vector, memory, scalar or control (other) work; the categories sum to the total.",
       "weight": 0.10,
-            "primary_metric": "vocab_bandwidth_ratio_128k_over_2k",
+      "primary_metric": "total_cycles",
       "metrics": {
-        "batch_latency_ratio_B32_over_B2": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large batch size; diagnostic for batch-scaling shortcuts."},
-        "batch_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected batch-size scaling."},
-        "vocab_latency_ratio_128k_over_2k": {"higher_is_better": false, "coefficient": -0.1, "description": "Latency growth from small to large vocabulary size; diagnostic for vocabulary-scaling shortcuts."},
-        "vocab_linearity_error_percent": {"higher_is_better": false, "coefficient": -1.0, "description": "Percent deviation from expected vocabulary-size scaling."},
-        "batch_bandwidth_ratio_B32_over_B2": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under batch scaling."},
-        "vocab_bandwidth_ratio_128k_over_2k": {"higher_is_better": true, "coefficient": 0.2, "description": "Effective HBM bandwidth retention under vocabulary scaling."}
+        "total_cycles": {"higher_is_better": false, "coefficient": -1.0, "description": "Total cycles of the VLEN-2048 headline workload."},
+        "vector_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Cycles attributed to vector instructions (issue or waiting on a vector result)."},
+        "memory_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Cycles attributed to HBM prefetch (DMA busy or data not yet arrived)."},
+        "scalar_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Cycles attributed to scalar FP/INT and scalar memory instructions."},
+        "other_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Control cycles (loop setup, fences)."}
       },
+      "notes": "Paper Table III. The gym's scalar unit is pipelined and its reductions accumulate in registers, so scalar work is about 1% of cycles instead of the paper's 11.8%; the paper's scalar value is kept in the '_paper_vlen2048' row only.",
       "results": {
-        "dplena_scaling": {
-          "type": "proposed",
-          "batch_latency_ratio_B32_over_B2": 16.0,
-          "batch_linearity_error_percent": 0.0,
-          "vocab_latency_ratio_128k_over_2k": 64.0,
-          "vocab_linearity_error_percent": 0.0,
-          "batch_bandwidth_ratio_B32_over_B2": 1.0,
-          "vocab_bandwidth_ratio_128k_over_2k": 1.0
-        }
+        "vlen2048": {"type": "proposed", "total_cycles": 991038, "vector_cycles": 477696, "memory_cycles": 392320, "other_cycles": 3609},
+        "_paper_vlen2048": {"type": "proposed", "total_cycles": 991038, "vector_cycles": 477696, "memory_cycles": 392320, "scalar_cycles": 117412, "other_cycles": 3609}
+      }
+    },
+    "figure5_sampling_sweeps": {
+      "description": "Edge-mode sweeps (Figure 5: L=64, VLEN=64, vocabulary streamed in V_chunk pieces) over batch size, denoising steps, vocabulary size and chunk size. Effective bandwidth = MXFP8 logits bytes the workload must read / latency; vector SRAM capacity of each row is the paper's Eq. 4 budget 3*B*L + V_chunk.",
+      "weight": 0.35,
+      "primary_metric": "vector_sram_kB",
+      "metrics": {
+        "effective_bandwidth_GBs": {"higher_is_better": true, "coefficient": 1.0, "description": "Logits bytes (MXFP8) of the workload divided by its simulated latency; the speed of the sweep point, comparable across rows."},
+        "vector_sram_kB": {"higher_is_better": false, "coefficient": -0.25, "description": "Vector SRAM footprint (high-water mark of addresses touched, BF16) under the row's Eq. 4 budget."}
+      },
+      "notes": "Non-underscore rows hold the paper's SRAM footprint at the train sweep points (Figure 5 insets, Eq. 2-4: (3*B*L + V_chunk) BF16 elements). The '_paper_*' rows hold effective bandwidth derived from latencies read off Figure 5 (VLEN 64): the gym reproduces the batch/steps/vocabulary sweeps (about 0.9 GB/s), but its chunk-size effect is stronger than the paper's (the paper's VLEN-64 datapath takes about 55 cycles per 64-element group; the gym's takes 5-8), so the chunk rows are not on the paper's scale.",
+      "results": {
+        "batch_small": {"type": "proposed", "vector_sram_kB": 1.0},
+        "batch_large": {"type": "proposed", "vector_sram_kB": 12.25},
+        "steps_few": {"type": "proposed", "vector_sram_kB": 1.0},
+        "steps_many": {"type": "proposed", "vector_sram_kB": 1.0},
+        "vocab_mid": {"type": "proposed", "vector_sram_kB": 1.0},
+        "vocab_large": {"type": "proposed", "vector_sram_kB": 1.0},
+        "chunk_mid": {"type": "proposed", "vector_sram_kB": 4.75},
+        "chunk_large": {"type": "proposed", "vector_sram_kB": 32.75},
+        "_paper_batch_small": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 0.88},
+        "_paper_batch_large": {"type": "proposed", "vector_sram_kB": 12.25, "effective_bandwidth_GBs": 0.83},
+        "_paper_steps_few": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 0.88},
+        "_paper_steps_many": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 0.83},
+        "_paper_vocab_mid": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 1.01},
+        "_paper_vocab_large": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 1.01},
+        "_paper_chunk_mid": {"type": "proposed", "vector_sram_kB": 4.75, "effective_bandwidth_GBs": 1.21},
+        "_paper_chunk_large": {"type": "proposed", "vector_sram_kB": 32.75, "effective_bandwidth_GBs": 1.21}
       }
     }
   }

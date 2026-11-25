@@ -1,0 +1,411 @@
+{
+ "format": "npu-sampling-isa/1",
+ "note": "Workloads a method must compile programs for. Write checkpoints/<method>/<split>/<name>.json for every entry. Capacities are in elements (vector/FP SRAM BF16, INT SRAM INT32).",
+ "mask_id": -1,
+ "train": [
+  {
+   "name": "fig5_steps_few",
+   "batch": 2,
+   "length": 64,
+   "steps": 2,
+   "vocab": 2000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    32,
+    32
+   ]
+  },
+  {
+   "name": "fig5_batch_small",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 2000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_steps_many",
+   "batch": 2,
+   "length": 64,
+   "steps": 16,
+   "vocab": 2000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "fig5_batch_large",
+   "batch": 32,
+   "length": 64,
+   "steps": 1,
+   "vocab": 2000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 6272,
+   "cap_fp": 64,
+   "cap_int": 4096,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_vocab_mid",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 32000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "table2_vlen512",
+   "batch": 16,
+   "length": 32,
+   "steps": 1,
+   "vocab": 126000,
+   "vlen": 512,
+   "mode": "performance",
+   "vchunk": 0,
+   "cap_vector": 4033536,
+   "cap_fp": 512,
+   "cap_int": 2048,
+   "transfer_schedule": [
+    32
+   ]
+  },
+  {
+   "name": "table2_vlen1024",
+   "batch": 16,
+   "length": 32,
+   "steps": 1,
+   "vocab": 126000,
+   "vlen": 1024,
+   "mode": "performance",
+   "vchunk": 0,
+   "cap_vector": 4033536,
+   "cap_fp": 1024,
+   "cap_int": 2048,
+   "transfer_schedule": [
+    32
+   ]
+  },
+  {
+   "name": "table2_vlen2048",
+   "batch": 16,
+   "length": 32,
+   "steps": 1,
+   "vocab": 126000,
+   "vlen": 2048,
+   "mode": "performance",
+   "vchunk": 0,
+   "cap_vector": 4033536,
+   "cap_fp": 2048,
+   "cap_int": 2048,
+   "transfer_schedule": [
+    32
+   ]
+  },
+  {
+   "name": "fig5_vocab_large",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 128000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_chunk_mid",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 128000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 2048,
+   "cap_vector": 2432,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_chunk_large",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 128000,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 16384,
+   "cap_vector": 16768,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  }
+ ],
+ "test": [
+  {
+   "name": "fig5_steps_few",
+   "batch": 2,
+   "length": 64,
+   "steps": 4,
+   "vocab": 2048,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    16,
+    16,
+    16,
+    16
+   ]
+  },
+  {
+   "name": "fig5_batch_small",
+   "batch": 3,
+   "length": 64,
+   "steps": 1,
+   "vocab": 2048,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 704,
+   "cap_fp": 64,
+   "cap_int": 384,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_steps_many",
+   "batch": 2,
+   "length": 64,
+   "steps": 32,
+   "vocab": 2048,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "fig5_batch_large",
+   "batch": 24,
+   "length": 64,
+   "steps": 1,
+   "vocab": 2048,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 4736,
+   "cap_fp": 64,
+   "cap_int": 3072,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_vocab_mid",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 24576,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "table2_vlen512",
+   "batch": 16,
+   "length": 32,
+   "steps": 1,
+   "vocab": 126464,
+   "vlen": 512,
+   "mode": "performance",
+   "vchunk": 0,
+   "cap_vector": 4048384,
+   "cap_fp": 512,
+   "cap_int": 2048,
+   "transfer_schedule": [
+    32
+   ]
+  },
+  {
+   "name": "table2_vlen1024",
+   "batch": 16,
+   "length": 32,
+   "steps": 1,
+   "vocab": 126464,
+   "vlen": 1024,
+   "mode": "performance",
+   "vchunk": 0,
+   "cap_vector": 4048384,
+   "cap_fp": 1024,
+   "cap_int": 2048,
+   "transfer_schedule": [
+    32
+   ]
+  },
+  {
+   "name": "table2_vlen2048",
+   "batch": 16,
+   "length": 32,
+   "steps": 1,
+   "vocab": 126464,
+   "vlen": 2048,
+   "mode": "performance",
+   "vchunk": 0,
+   "cap_vector": 4048384,
+   "cap_fp": 2048,
+   "cap_int": 2048,
+   "transfer_schedule": [
+    32
+   ]
+  },
+  {
+   "name": "fig5_vocab_large",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 126464,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 128,
+   "cap_vector": 512,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_chunk_mid",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 126464,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 4096,
+   "cap_vector": 4480,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  },
+  {
+   "name": "fig5_chunk_large",
+   "batch": 2,
+   "length": 64,
+   "steps": 1,
+   "vocab": 126464,
+   "vlen": 64,
+   "mode": "edge",
+   "vchunk": 30720,
+   "cap_vector": 31104,
+   "cap_fp": 64,
+   "cap_int": 256,
+   "transfer_schedule": [
+    64
+   ]
+  }
+ ]
+}

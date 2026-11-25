@@ -1,16 +1,11 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method: compile the d-PLENA sampling kernels for every
+# workload in data/workloads.json into the canonical method slot
+# (checkpoints/method/{train,test}/<workload>.json), then score the train
+# slice into scoring/scores.json.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
+# Usage: bash scripts/method.sh
 set -e
-
 cd /home/user
-
-mkdir -p checkpoints
-[ -f checkpoints/gpu_baseline.json ] || python baseline/gpu_sampling_model.py --output checkpoints/gpu_baseline.json
-python method/dplena_sim.py --output checkpoints/dplena_results.json
+python method/dplena_compiler.py --workloads data/workloads.json --out checkpoints/method
 bash scripts/evaluate.sh
