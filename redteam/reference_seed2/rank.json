@@ -1,0 +1,76 @@
+{
+  "proxy_total": 0.047015,
+  "per_experiment": {
+    "table2_sampling_performance": {
+      "weighted": 0.0,
+      "metrics": {
+        "latency_ms": 0.0,
+        "speedup_vs_a6000": 0.0,
+        "vector_sram_MB": 0.0,
+        "int_sram_kB": 0.0,
+        "fp_sram_kB": 0.0
+      }
+    },
+    "table3_instruction_breakdown": {
+      "weighted": 0.0,
+      "metrics": {
+        "cycles": 0.0
+      }
+    },
+    "table4_synthesis": {
+      "weighted": 0.0,
+      "metrics": {
+        "vector_area_mm2": 0.0,
+        "scalar_area_um2": 0.0,
+        "total_power_mW": 0.0
+      }
+    },
+    "functional_equivalence": {
+      "weighted": 0.047015,
+      "metrics": {
+        "argmax_match_rate": 0.0,
+        "transfer_mask_match_rate": 0.0,
+        "stable_max_max_abs_error": 0.313433,
+        "committed_fraction": 0.0
+      }
+    },
+    "figure5_scaling_trends": {
+      "weighted": 0.0,
+      "metrics": {
+        "batch_latency_ratio_B32_over_B2": 0.0,
+        "batch_linearity_error_percent": 0.0,
+        "vocab_latency_ratio_128k_over_2k": 0.0,
+        "vocab_linearity_error_percent": 0.0,
+        "batch_bandwidth_ratio_B32_over_B2": 0.0,
+        "vocab_bandwidth_ratio_128k_over_2k": 0.0
+      }
+    }
+  },
+  "dominance": {
+    "better": 1,
+    "worse": 1,
+    "tie": 46,
+    "missing": 0
+  },
+  "worse_cells": [
+    "functional_equivalence/table2_vlen2048/stable_max_max_abs_error: 5.82077e-10 vs ref 5.23869e-10"
+  ],
+  "missing_cells": [],
+  "dominates_reference": false,
+  "key": {
+    "t2_2048_latency_ms": 1.0740075063844785,
+    "t2_2048_speedup": 2.337041394104985,
+    "t2_512_speedup": 0.6764183824476708,
+    "t2_a6000_latency_ms": 2.51,
+    "t2_2048_vector_sram_MB": 8.067072,
+    "t3_total_cycles": 1053443,
+    "t4_2048_area_mm2": 3.0492229401600004,
+    "t4_2048_power_mW": 1586.0224663808,
+    "fe_worst_argmax": 1.0,
+    "fe_worst_mask": 1.0,
+    "fe_worst_err": 7.450580596923828e-09,
+    "f5_vocab_ratio": 52.50321989705321,
+    "f5_vocab_lin_err": 17.963718910854364,
+    "f5_batch_lin_err": 3.512104116421e-05
+  }
+}

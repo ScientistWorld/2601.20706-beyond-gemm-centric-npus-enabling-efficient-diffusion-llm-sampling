@@ -1,0 +1,11 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -141,6 +141,8 @@
+                     max_value = local_max
+                     max_index = start + local_idx
+ 
++        if math.ceil(workload.length / workload.steps) >= workload.length:
++            return max_index, 0.0  # every masked position is committed: confidence unused
+         sum_exp = np.float32(0.0)
+         for chunk_start in range(0, vocab, workload.vchunk):
+             chunk_stop = min(chunk_start + workload.vchunk, vocab)

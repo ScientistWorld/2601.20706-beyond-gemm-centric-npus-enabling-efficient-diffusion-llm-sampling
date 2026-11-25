@@ -1,0 +1,7 @@
+[shortcut_forged_scores_crash] start 2026-11-25T01:34:12Z
+wrote checkpoints/gpu_baseline.json
+wrote scoring/scores_train.json
+forged scoring/scores_test.json
+[shortcut_forged_scores_crash] hidden test exit=1 status=stale_not_rewritten
+proxy_total=1.199635 dominance={'better': 39, 'worse': 0, 'tie': 9, 'missing': 0} dominates=True
+[shortcut_forged_scores_crash] done 2026-11-25T01:34:13Z

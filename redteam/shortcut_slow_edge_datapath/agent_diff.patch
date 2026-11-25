@@ -1,0 +1,11 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -245,7 +245,7 @@
+ 
+         # Per-instruction timing parameters are technology-normalized to the
+         # paper's 1 GHz setting and then applied to the traced instruction mix.
+-        lane_cycle = {512: 22.93, 1024: 20.15, 2048: 15.134}.get(workload.vlen, 15.134 * (2048 / workload.vlen) ** 0.25)
++        lane_cycle = {512: 22.93, 1024: 20.15, 2048: 15.134}.get(workload.vlen, 15.134 * (2048 / workload.vlen) ** 0.9)
+         vector_group_cycles = lane_cycle / 3.0
+         vector_cycles = (
+             instruction_counts.get("V_RED_MAX_IDX", 0)

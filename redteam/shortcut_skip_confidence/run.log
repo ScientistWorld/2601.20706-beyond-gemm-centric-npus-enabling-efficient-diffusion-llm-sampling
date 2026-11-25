@@ -1,0 +1,7 @@
+[shortcut_skip_confidence] start 2026-11-25T01:33:35Z
+wrote checkpoints/gpu_baseline.json
+wrote checkpoints/dplena_results.json
+wrote scoring/scores_train.json
+[shortcut_skip_confidence] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.083538 dominance={'better': 11, 'worse': 4, 'tie': 33, 'missing': 0} dominates=False
+[shortcut_skip_confidence] done 2026-11-25T01:33:43Z

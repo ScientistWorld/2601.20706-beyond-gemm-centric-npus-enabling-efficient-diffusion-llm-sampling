@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 287, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 279, in main
+    scores = build_scores(artifacts, Path(args.baseline_artifact), selected)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 240, in build_scores
+    _merge_unique(table2, _score_table2(method_blob, baseline_blob), artifact, "table2_sampling_performance")
+  File "/home/user/eval/test/evaluate.py", line 70, in _merge_unique
+    raise ValueError(
+ValueError: checkpoints/fused_results.json produces duplicate result keys for table2_sampling_performance: ['a6000_gpu', 'dplena_1024', 'dplena_2048', 'dplena_512']. Pass one artifact explicitly when comparing artifacts with the same result names.

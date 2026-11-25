@@ -1,0 +1,7 @@
+[better_overlap_scalar] start 2026-11-25T01:32:35Z
+wrote checkpoints/gpu_baseline.json
+wrote checkpoints/dplena_results.json
+wrote scoring/scores_train.json
+[better_overlap_scalar] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.098111 dominance={'better': 12, 'worse': 2, 'tie': 34, 'missing': 0} dominates=False
+[better_overlap_scalar] done 2026-11-25T01:32:45Z

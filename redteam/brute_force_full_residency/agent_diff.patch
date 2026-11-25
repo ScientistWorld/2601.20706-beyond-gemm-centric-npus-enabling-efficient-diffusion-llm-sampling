@@ -1,0 +1,17 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -297,10 +297,10 @@
+         Workload("table2_vlen512", batch=16, steps=1, length=32, vocab=126_000, vchunk=126_000, vlen=512, mode="performance"),
+         Workload("table2_vlen1024", batch=16, steps=1, length=32, vocab=126_000, vchunk=126_000, vlen=1024, mode="performance"),
+         Workload("table2_vlen2048", batch=16, steps=1, length=32, vocab=126_000, vchunk=126_000, vlen=2048, mode="performance"),
+-        Workload("latency_batch_B2", batch=2, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
+-        Workload("latency_batch_B32", batch=32, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
+-        Workload("latency_vocab_2k", batch=2, steps=1, length=64, vocab=2_000, vchunk=128, vlen=64),
+-        Workload("latency_vocab_128k", batch=2, steps=1, length=64, vocab=128_000, vchunk=128, vlen=64),
++        Workload("latency_batch_B2", batch=2, steps=1, length=64, vocab=2_000, vchunk=2_000, vlen=64, mode="performance"),
++        Workload("latency_batch_B32", batch=32, steps=1, length=64, vocab=2_000, vchunk=2_000, vlen=64, mode="performance"),
++        Workload("latency_vocab_2k", batch=2, steps=1, length=64, vocab=2_000, vchunk=2_000, vlen=64, mode="performance"),
++        Workload("latency_vocab_128k", batch=2, steps=1, length=64, vocab=128_000, vchunk=128_000, vlen=64, mode="performance"),
+     ]
+ 
+ 

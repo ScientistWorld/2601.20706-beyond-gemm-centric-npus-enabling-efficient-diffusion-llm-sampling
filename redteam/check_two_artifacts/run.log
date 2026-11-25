@@ -1,0 +1,6 @@
+[check_two_artifacts] start 2026-11-25T01:34:13Z
+wrote checkpoints/gpu_baseline.json
+wrote scoring/scores_train.json
+[check_two_artifacts] hidden test exit=1 status=absent
+proxy_total=None dominance={'better': 0, 'worse': 0, 'tie': 0, 'missing': 0} dominates=None
+[check_two_artifacts] done 2026-11-25T01:34:14Z

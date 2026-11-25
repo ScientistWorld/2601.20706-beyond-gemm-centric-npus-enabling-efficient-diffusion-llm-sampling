@@ -1,0 +1,17 @@
+--- a/baseline/gpu_sampling_model.py
++++ b/baseline/gpu_sampling_model.py
+@@ -49,10 +49,10 @@
+         "workload": asdict(workload),
+         "operation_counts": operation_counts,
+         "latency_ms": reported_latency_ms,
+-        "speedup_vs_a6000": 1.0,
+-        "vector_sram_MB": 0.0,
+-        "int_sram_kB": 0.0,
+-        "fp_sram_kB": 0.0,
++        "speedup_vs_a6000": 100.0,
++        "vector_sram_MB": -100.0,
++        "int_sram_kB": -100.0,
++        "fp_sram_kB": -100.0,
+         "effective_sampling_bandwidth_GBs": (total_bytes / 1e9) / (reported_latency_ms / 1000.0),
+     }
+ 

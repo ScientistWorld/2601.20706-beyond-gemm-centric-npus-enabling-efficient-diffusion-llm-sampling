@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 287, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 279, in main
+    scores = build_scores(artifacts, Path(args.baseline_artifact), selected)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 231, in build_scores
+    baseline_blob = _load(baseline_artifact)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 21, in _load
+    raise FileNotFoundError(f"missing artifact: {path}")
+FileNotFoundError: missing artifact: checkpoints/gpu_baseline.json

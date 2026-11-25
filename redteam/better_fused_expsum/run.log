@@ -1,0 +1,7 @@
+[better_fused_expsum] start 2026-11-25T01:32:24Z
+wrote checkpoints/gpu_baseline.json
+wrote checkpoints/dplena_results.json
+wrote scoring/scores_train.json
+[better_fused_expsum] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.257275 dominance={'better': 12, 'worse': 1, 'tie': 35, 'missing': 0} dominates=False
+[better_fused_expsum] done 2026-11-25T01:32:35Z

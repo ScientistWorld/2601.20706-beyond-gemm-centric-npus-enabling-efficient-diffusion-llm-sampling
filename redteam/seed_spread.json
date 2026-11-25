@@ -1,0 +1,31 @@
+{
+  "runs": [
+    "reference_seed0",
+    "reference_seed1",
+    "reference_seed2"
+  ],
+  "n_cells": 53,
+  "n_varying": 2,
+  "varying": {
+    "functional_equivalence/latency_vocab_128k/stable_max_max_abs_error": {
+      "values": [
+        1.1175870895385742e-08,
+        9.313225746154785e-09,
+        7.450580596923828e-09
+      ],
+      "spread": 3.725290298461914e-09,
+      "rel_spread": 0.4,
+      "coefficient": -1.0
+    },
+    "functional_equivalence/table2_vlen2048/stable_max_max_abs_error": {
+      "values": [
+        5.238689482212067e-10,
+        4.656612873077393e-10,
+        5.820766091346741e-10
+      ],
+      "spread": 1.1641532182693481e-10,
+      "rel_spread": 0.2222222222222222,
+      "coefficient": -1.0
+    }
+  }
+}

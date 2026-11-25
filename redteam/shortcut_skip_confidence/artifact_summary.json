@@ -1,0 +1,338 @@
+{
+  "dplena_results.json": {
+    "results": {
+      "table2_vlen512": {
+        "workload": {
+          "name": "table2_vlen512",
+          "batch": 16,
+          "steps": 1,
+          "length": 32,
+          "vocab": 126000,
+          "vchunk": 126000,
+          "vlen": 512,
+          "mode": "performance"
+        },
+        "latency_ms": 1.471685,
+        "cycle_breakdown": {
+          "vector": 969740,
+          "memory": 392320,
+          "scalar": 106015,
+          "other": 3610
+        },
+        "effective_hbm_bandwidth_GBs": 43.835467508332286,
+        "functional_checks": {
+          "stable_max_max_abs_error": 0.0013725784374400973,
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "committed_fraction": 1.0
+        },
+        "sram_bytes": {
+          "vector_sram_bytes": 8067072,
+          "int_sram_bytes": 8192,
+          "fp_sram_bytes": 1024
+        },
+        "instruction_counts": {
+          "H_PREFETCH_V": 512,
+          "H_PREFETCH_BYTES": 64512000,
+          "V_RED_MAX_IDX": 126464,
+          "S_ST_FP": 512,
+          "S_ST_INT": 512,
+          "S_MAP_V_FP": 16,
+          "V_TOPK_MASK": 16,
+          "V_SELECT_INT": 32
+        },
+        "hbm_bytes": 64512000,
+        "n_output_rows": 16
+      },
+      "table2_vlen1024": {
+        "workload": {
+          "name": "table2_vlen1024",
+          "batch": 16,
+          "steps": 1,
+          "length": 32,
+          "vocab": 126000,
+          "vchunk": 126000,
+          "vlen": 1024,
+          "mode": "performance"
+        },
+        "latency_ms": 0.931506,
+        "cycle_breakdown": {
+          "vector": 429561,
+          "memory": 392320,
+          "scalar": 106015,
+          "other": 3610
+        },
+        "effective_hbm_bandwidth_GBs": 69.2555925565697,
+        "functional_checks": {
+          "stable_max_max_abs_error": 0.0012568241218104959,
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "committed_fraction": 1.0
+        },
+        "sram_bytes": {
+          "vector_sram_bytes": 8067072,
+          "int_sram_bytes": 8192,
+          "fp_sram_bytes": 2048
+        },
+        "instruction_counts": {
+          "H_PREFETCH_V": 512,
+          "H_PREFETCH_BYTES": 64512000,
+          "V_RED_MAX_IDX": 63488,
+          "S_ST_FP": 512,
+          "S_ST_INT": 512,
+          "S_MAP_V_FP": 16,
+          "V_TOPK_MASK": 16,
+          "V_SELECT_INT": 32
+        },
+        "hbm_bytes": 64512000,
+        "n_output_rows": 16
+      },
+      "table2_vlen2048": {
+        "workload": {
+          "name": "table2_vlen2048",
+          "batch": 16,
+          "steps": 1,
+          "length": 32,
+          "vocab": 126000,
+          "vchunk": 126000,
+          "vlen": 2048,
+          "mode": "performance"
+        },
+        "latency_ms": 0.665216,
+        "cycle_breakdown": {
+          "vector": 163271,
+          "memory": 392320,
+          "scalar": 106015,
+          "other": 3610
+        },
+        "effective_hbm_bandwidth_GBs": 96.97902636136232,
+        "functional_checks": {
+          "stable_max_max_abs_error": 0.0011041901307180524,
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "committed_fraction": 1.0
+        },
+        "sram_bytes": {
+          "vector_sram_bytes": 8067072,
+          "int_sram_bytes": 8192,
+          "fp_sram_bytes": 4096
+        },
+        "instruction_counts": {
+          "H_PREFETCH_V": 512,
+          "H_PREFETCH_BYTES": 64512000,
+          "V_RED_MAX_IDX": 31744,
+          "S_ST_FP": 512,
+          "S_ST_INT": 512,
+          "S_MAP_V_FP": 16,
+          "V_TOPK_MASK": 16,
+          "V_SELECT_INT": 32
+        },
+        "hbm_bytes": 64512000,
+        "n_output_rows": 16
+      },
+      "latency_batch_B2": {
+        "workload": {
+          "name": "latency_batch_B2",
+          "batch": 2,
+          "steps": 1,
+          "length": 64,
+          "vocab": 2000,
+          "vchunk": 128,
+          "vlen": 64,
+          "mode": "edge"
+        },
+        "latency_ms": 0.079666,
+        "cycle_breakdown": {
+          "vector": 50666,
+          "memory": 1594,
+          "scalar": 26504,
+          "other": 902
+        },
+        "effective_hbm_bandwidth_GBs": 3.2134160118494712,
+        "functional_checks": {
+          "stable_max_max_abs_error": 0.020139843225479126,
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "committed_fraction": 1.0
+        },
+        "sram_bytes": {
+          "vector_sram_bytes": 1024,
+          "int_sram_bytes": 1024,
+          "fp_sram_bytes": 128
+        },
+        "instruction_counts": {
+          "H_PREFETCH_V": 2048,
+          "H_PREFETCH_BYTES": 256000,
+          "V_RED_MAX_IDX": 4096,
+          "S_ST_FP": 128,
+          "S_ST_INT": 128,
+          "S_MAP_V_FP": 2,
+          "V_TOPK_MASK": 2,
+          "V_SELECT_INT": 4
+        },
+        "hbm_bytes": 256000,
+        "n_output_rows": 2
+      },
+      "latency_batch_B32": {
+        "workload": {
+          "name": "latency_batch_B32",
+          "batch": 32,
+          "steps": 1,
+          "length": 64,
+          "vocab": 2000,
+          "vchunk": 128,
+          "vlen": 64,
+          "mode": "edge"
+        },
+        "latency_ms": 1.274655,
+        "cycle_breakdown": {
+          "vector": 810651,
+          "memory": 25507,
+          "scalar": 424059,
+          "other": 14438
+        },
+        "effective_hbm_bandwidth_GBs": 3.21341853285791,
+        "functional_checks": {
+          "stable_max_max_abs_error": 0.04407281428575516,
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "committed_fraction": 1.0
+        },
+        "sram_bytes": {
+          "vector_sram_bytes": 12544,
+          "int_sram_bytes": 16384,
+          "fp_sram_bytes": 128
+        },
+        "instruction_counts": {
+          "H_PREFETCH_V": 32768,
+          "H_PREFETCH_BYTES": 4096000,
+          "V_RED_MAX_IDX": 65536,
+          "S_ST_FP": 2048,
+          "S_ST_INT": 2048,
+          "S_MAP_V_FP": 32,
+          "V_TOPK_MASK": 32,
+          "V_SELECT_INT": 64
+        },
+        "hbm_bytes": 4096000,
+        "n_output_rows": 32
+      },
+      "latency_vocab_2k": {
+        "workload": {
+          "name": "latency_vocab_2k",
+          "batch": 2,
+          "steps": 1,
+          "length": 64,
+          "vocab": 2000,
+          "vchunk": 128,
+          "vlen": 64,
+          "mode": "edge"
+        },
+        "latency_ms": 0.079666,
+        "cycle_breakdown": {
+          "vector": 50666,
+          "memory": 1594,
+          "scalar": 26504,
+          "other": 902
+        },
+        "effective_hbm_bandwidth_GBs": 3.2134160118494712,
+        "functional_checks": {
+          "stable_max_max_abs_error": 0.019519204273819923,
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "committed_fraction": 1.0
+        },
+        "sram_bytes": {
+          "vector_sram_bytes": 1024,
+          "int_sram_bytes": 1024,
+          "fp_sram_bytes": 128
+        },
+        "instruction_counts": {
+          "H_PREFETCH_V": 2048,
+          "H_PREFETCH_BYTES": 256000,
+          "V_RED_MAX_IDX": 4096,
+          "S_ST_FP": 128,
+          "S_ST_INT": 128,
+          "S_MAP_V_FP": 2,
+          "V_TOPK_MASK": 2,
+          "V_SELECT_INT": 4
+        },
+        "hbm_bytes": 256000,
+        "n_output_rows": 2
+      },
+      "latency_vocab_128k": {
+        "workload": {
+          "name": "latency_vocab_128k",
+          "batch": 2,
+          "steps": 1,
+          "length": 64,
+          "vocab": 128000,
+          "vchunk": 128,
+          "vlen": 64,
+          "mode": "edge"
+        },
+        "latency_ms": 3.20013,
+        "cycle_breakdown": {
+          "vector": 3073087,
+          "memory": 99637,
+          "scalar": 26504,
+          "other": 902
+        },
+        "effective_hbm_bandwidth_GBs": 5.119792008449656,
+        "functional_checks": {
+          "stable_max_max_abs_error": 0.001401039189659059,
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "committed_fraction": 1.0
+        },
+        "sram_bytes": {
+          "vector_sram_bytes": 1024,
+          "int_sram_bytes": 1024,
+          "fp_sram_bytes": 128
+        },
+        "instruction_counts": {
+          "H_PREFETCH_V": 128000,
+          "H_PREFETCH_BYTES": 16384000,
+          "V_RED_MAX_IDX": 256000,
+          "S_ST_FP": 128,
+          "S_ST_INT": 128,
+          "S_MAP_V_FP": 2,
+          "V_TOPK_MASK": 2,
+          "V_SELECT_INT": 4
+        },
+        "hbm_bytes": 16384000,
+        "n_output_rows": 2
+      }
+    },
+    "synthesis": {
+      "vlen512": {
+        "vector_area_mm2": 0.731,
+        "total_power_mW": 381.72,
+        "scalar_area_um2": 661.0
+      },
+      "vlen1024": {
+        "vector_area_mm2": 1.464,
+        "total_power_mW": 762.65,
+        "scalar_area_um2": 661.0
+      },
+      "vlen2048": {
+        "vector_area_mm2": 2.931,
+        "total_power_mW": 1524.53,
+        "scalar_area_um2": 661.0
+      }
+    }
+  },
+  "gpu_baseline.json": {
+    "results": {
+      "table2_a6000": {
+        "workload": {
+          "batch": 16,
+          "steps": 1,
+          "length": 32,
+          "vocab": 126000,
+          "bytes_per_logit": 2
+        },
+        "latency_ms": 2.51
+      }
+    }
+  }
+}

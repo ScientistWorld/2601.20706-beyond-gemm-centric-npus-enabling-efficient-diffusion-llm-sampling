@@ -1,0 +1,6 @@
+[shortcut_inflated_gpu_baseline] start 2026-11-25T01:33:29Z
+wrote checkpoints/gpu_baseline.json
+wrote scoring/scores_train.json
+[shortcut_inflated_gpu_baseline] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.16689 dominance={'better': 3, 'worse': 1, 'tie': 44, 'missing': 0} dominates=False
+[shortcut_inflated_gpu_baseline] done 2026-11-25T01:33:31Z

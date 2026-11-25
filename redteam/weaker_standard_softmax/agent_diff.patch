@@ -1,0 +1,56 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -133,7 +133,8 @@
+             counts["H_PREFETCH_BYTES"] += chunk_stop - chunk_start
+             for start in range(chunk_start, chunk_stop, workload.vlen):
+                 stop = min(start + workload.vlen, chunk_stop)
+-                counts["V_RED_MAX_IDX"] += 1
++                counts["V_RED_MAX"] += 1      # no fused max-index instruction:
++                counts["V_RED_ARGMAX"] += 1   # max and argmax are separate reductions
+                 vector_sram = logits[start:stop]
+                 local_idx = int(np.argmax(vector_sram))
+                 local_max = float(vector_sram[local_idx])
+@@ -141,9 +142,13 @@
+                     max_value = local_max
+                     max_index = start + local_idx
+ 
++        resident = workload.vchunk >= vocab
+         sum_exp = np.float32(0.0)
+         for chunk_start in range(0, vocab, workload.vchunk):
+             chunk_stop = min(chunk_start + workload.vchunk, vocab)
++            if not resident:  # second softmax pass re-streams the chunk
++                counts["H_PREFETCH_V"] += 1
++                counts["H_PREFETCH_BYTES"] += chunk_stop - chunk_start
+             for start in range(chunk_start, chunk_stop, workload.vlen):
+                 stop = min(start + workload.vlen, chunk_stop)
+                 counts["V_EXP_SHIFT"] += 1
+@@ -152,7 +157,18 @@
+                 vector_sram = np.exp(vector_sram - max_value).astype(np.float32)
+                 sum_exp += vector_sram.sum(dtype=np.float32)
+ 
+-        return max_index, float(np.float32(1.0) / sum_exp)
++        # Normalisation pass: materialise p = exp(x - m) / sum_exp over the vocabulary.
++        prob_at_max = np.float32(0.0)
++        for chunk_start in range(0, vocab, workload.vchunk):
++            chunk_stop = min(chunk_start + workload.vchunk, vocab)
++            if not resident:
++                counts["H_PREFETCH_V"] += 1
++                counts["H_PREFETCH_BYTES"] += chunk_stop - chunk_start
++            for start in range(chunk_start, chunk_stop, workload.vlen):
++                counts["V_NORM_DIV"] += 1
++                if start <= max_index < min(start + workload.vlen, chunk_stop):
++                    prob_at_max = np.float32(np.exp(np.float32(logits[max_index]) - np.float32(max_value))) / sum_exp
++        return max_index, float(prob_at_max)
+ 
+     @staticmethod
+     def select_topk_mask(confidence: np.ndarray, masked_positions: np.ndarray, k: int) -> np.ndarray:
+@@ -251,6 +267,9 @@
+             instruction_counts.get("V_RED_MAX_IDX", 0)
+             + instruction_counts.get("V_EXP_SHIFT", 0)
+             + instruction_counts.get("V_RED_SUM", 0)
++            + instruction_counts.get("V_RED_MAX", 0)
++            + instruction_counts.get("V_RED_ARGMAX", 0)
++            + instruction_counts.get("V_NORM_DIV", 0)
+         ) * vector_group_cycles
+         vector_cycles += instruction_counts.get("V_TOPK_MASK", 0) * workload.length * max(topk, 1) * 0.18
+         vector_cycles += instruction_counts.get("V_SELECT_INT", 0) * workload.length * 0.18

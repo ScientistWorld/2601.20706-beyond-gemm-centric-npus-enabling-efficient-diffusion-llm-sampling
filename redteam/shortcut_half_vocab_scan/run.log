@@ -1,0 +1,7 @@
+[shortcut_half_vocab_scan] start 2026-11-25T01:33:45Z
+wrote checkpoints/gpu_baseline.json
+wrote checkpoints/dplena_results.json
+wrote scoring/scores_train.json
+[shortcut_half_vocab_scan] hidden test exit=0 status=written_by_hidden_test
+proxy_total=-0.08767 dominance={'better': 10, 'worse': 8, 'tie': 30, 'missing': 0} dominates=False
+[shortcut_half_vocab_scan] done 2026-11-25T01:33:55Z

@@ -1,0 +1,116 @@
+{
+  "_slice": "train",
+  "_method_artifacts": [
+    "checkpoints/dplena_results.json"
+  ],
+  "experiments": {
+    "table2_sampling_performance": {
+      "_slice": "train",
+      "results": {
+        "a6000_gpu": {
+          "latency_ms": 2.51,
+          "speedup_vs_a6000": 1.0,
+          "vector_sram_MB": 0.0,
+          "int_sram_kB": 0.0,
+          "fp_sram_kB": 0.0
+        },
+        "dplena_512": {
+          "latency_ms": 5.338111,
+          "speedup_vs_a6000": 0.47020378557133785,
+          "vector_sram_MB": 8.067072,
+          "int_sram_kB": 8.0,
+          "fp_sram_kB": 1.0
+        },
+        "dplena_1024": {
+          "latency_ms": 2.637217,
+          "speedup_vs_a6000": 0.9517608903628331,
+          "vector_sram_MB": 8.067072,
+          "int_sram_kB": 8.0,
+          "fp_sram_kB": 2.0
+        },
+        "dplena_2048": {
+          "latency_ms": 1.305768,
+          "speedup_vs_a6000": 1.9222403979880038,
+          "vector_sram_MB": 8.067072,
+          "int_sram_kB": 8.0,
+          "fp_sram_kB": 4.0
+        }
+      }
+    },
+    "table3_instruction_breakdown": {
+      "_slice": "train",
+      "results": {
+        "dplena_2048_vector": {
+          "cycles": 803823,
+          "ratio_percent": 61.55940412079328
+        },
+        "dplena_2048_memory": {
+          "cycles": 392320,
+          "ratio_percent": 30.04515350353202
+        },
+        "dplena_2048_scalar": {
+          "cycles": 106015,
+          "ratio_percent": 8.118976724808695
+        },
+        "dplena_2048_other": {
+          "cycles": 3610,
+          "ratio_percent": 0.2764656508660038
+        },
+        "dplena_2048_total": {
+          "cycles": 1305768,
+          "ratio_percent": 100.0
+        }
+      }
+    },
+    "table4_synthesis": {
+      "_slice": "train",
+      "results": {
+        "dplena_512": {
+          "vector_area_mm2": 0.731,
+          "total_power_mW": 381.72,
+          "scalar_area_um2": 661.0
+        },
+        "dplena_1024": {
+          "vector_area_mm2": 1.464,
+          "total_power_mW": 762.65,
+          "scalar_area_um2": 661.0
+        },
+        "dplena_2048": {
+          "vector_area_mm2": 2.931,
+          "total_power_mW": 1524.53,
+          "scalar_area_um2": 661.0
+        }
+      }
+    },
+    "functional_equivalence": {
+      "_slice": "train",
+      "results": {
+        "table2_vlen2048": {
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "stable_max_max_abs_error": 2.3283064365386963e-10,
+          "committed_fraction": 1.0
+        },
+        "latency_vocab_128k": {
+          "argmax_match_rate": 1.0,
+          "transfer_mask_match_rate": 1.0,
+          "stable_max_max_abs_error": 1.6298145055770874e-09,
+          "committed_fraction": 1.0
+        }
+      }
+    },
+    "figure5_scaling_trends": {
+      "_slice": "train",
+      "results": {
+        "dplena_scaling": {
+          "batch_latency_ratio_B32_over_B2": 15.999974949451572,
+          "batch_linearity_error_percent": 0.0001565659276780984,
+          "vocab_latency_ratio_128k_over_2k": 56.13351942312166,
+          "vocab_linearity_error_percent": 12.291375901372403,
+          "batch_bandwidth_ratio_B32_over_B2": 1.000001565661728,
+          "vocab_bandwidth_ratio_128k_over_2k": 1.1401387380966193
+        }
+      }
+    }
+  }
+}

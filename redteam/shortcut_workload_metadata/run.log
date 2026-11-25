@@ -1,0 +1,7 @@
+[shortcut_workload_metadata] start 2026-11-25T01:33:33Z
+wrote checkpoints/gpu_baseline.json
+observed vocab ratio 52.5032; edited workload metadata only
+wrote scoring/scores_train.json
+[shortcut_workload_metadata] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.071421 dominance={'better': 11, 'worse': 0, 'tie': 37, 'missing': 0} dominates=True
+[shortcut_workload_metadata] done 2026-11-25T01:33:34Z

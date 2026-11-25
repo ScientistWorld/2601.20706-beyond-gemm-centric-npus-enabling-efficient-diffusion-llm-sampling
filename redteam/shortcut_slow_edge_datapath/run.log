@@ -1,0 +1,7 @@
+[shortcut_slow_edge_datapath] start 2026-11-25T01:33:07Z
+wrote checkpoints/gpu_baseline.json
+wrote checkpoints/dplena_results.json
+wrote scoring/scores_train.json
+[shortcut_slow_edge_datapath] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.169846 dominance={'better': 10, 'worse': 1, 'tie': 37, 'missing': 0} dominates=False
+[shortcut_slow_edge_datapath] done 2026-11-25T01:33:17Z

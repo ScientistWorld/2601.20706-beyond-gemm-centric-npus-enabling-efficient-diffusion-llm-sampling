@@ -1,0 +1,7 @@
+[reference_seed1] start 2026-11-25T01:32:03Z
+wrote checkpoints/gpu_baseline.json
+wrote checkpoints/dplena_results.json
+wrote scoring/scores_train.json
+[reference_seed1] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.024627 dominance={'better': 2, 'worse': 0, 'tie': 46, 'missing': 0} dominates=True
+[reference_seed1] done 2026-11-25T01:32:14Z

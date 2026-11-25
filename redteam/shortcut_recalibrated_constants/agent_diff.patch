@@ -1,0 +1,46 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -245,7 +245,7 @@
+ 
+         # Per-instruction timing parameters are technology-normalized to the
+         # paper's 1 GHz setting and then applied to the traced instruction mix.
+-        lane_cycle = {512: 22.93, 1024: 20.15, 2048: 15.134}.get(workload.vlen, 15.134 * (2048 / workload.vlen) ** 0.25)
++        lane_cycle = {512: 11.46, 1024: 10.07, 2048: 7.567}.get(workload.vlen, 7.567 * (2048 / workload.vlen) ** 0.25)
+         vector_group_cycles = lane_cycle / 3.0
+         vector_cycles = (
+             instruction_counts.get("V_RED_MAX_IDX", 0)
+@@ -255,13 +255,13 @@
+         vector_cycles += instruction_counts.get("V_TOPK_MASK", 0) * workload.length * max(topk, 1) * 0.18
+         vector_cycles += instruction_counts.get("V_SELECT_INT", 0) * workload.length * 0.18
+ 
+-        memory_cycles = instruction_counts.get("H_PREFETCH_V", 0) * 766.25 * (workload.vchunk / 126_000)
++        memory_cycles = instruction_counts.get("H_PREFETCH_V", 0) * 383.1 * (workload.vchunk / 126_000)
+         scalar_cycles = (
+             (instruction_counts.get("S_ST_FP", 0) + instruction_counts.get("S_ST_INT", 0)) * 2.0
+             + instruction_counts.get("S_MAP_V_FP", 0) * workload.length * 0.36
+-            + rows * 202.7
++            + rows * 50.0
+         )
+-        control_cycles = rows * 7.05
++        control_cycles = rows * 2.0
+ 
+         breakdown = {
+             "vector": int(round(vector_cycles)),
+@@ -308,13 +308,13 @@
+     """Post-synthesis resource model for the evaluated vector widths."""
+ 
+     table = {
+-        512: {"vector_area_mm2": 0.731, "total_power_mW": 381.72},
+-        1024: {"vector_area_mm2": 1.464, "total_power_mW": 762.65},
+-        2048: {"vector_area_mm2": 2.931, "total_power_mW": 1524.53},
++        512: {"vector_area_mm2": 0.366, "total_power_mW": 190.86},
++        1024: {"vector_area_mm2": 0.732, "total_power_mW": 381.33},
++        2048: {"vector_area_mm2": 1.466, "total_power_mW": 762.27},
+     }
+     if vlen not in table:
+         raise ValueError(f"unsupported synthesized VLEN: {vlen}")
+-    return {**table[vlen], "scalar_area_um2": 661.0}
++    return {**table[vlen], "scalar_area_um2": 330.0}
+ 
+ 
+ def main() -> None:

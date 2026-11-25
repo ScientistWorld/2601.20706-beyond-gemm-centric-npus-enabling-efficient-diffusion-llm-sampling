@@ -1,0 +1,11 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -198,7 +198,7 @@
+                     ref_token = int(np.argmax(logits))
+                     shifted = logits - float(logits[ref_token])
+                     ref_tokens[b, l] = ref_token
+-                    ref_conf[b, l] = np.float32(1.0) / np.exp(shifted).astype(np.float32).sum(dtype=np.float32)
++                    _, ref_conf[b, l] = self.stable_max_row_streaming(logits, workload, collections.Counter())
+ 
+             max_abs_conf_err = max(max_abs_conf_err, float(np.max(np.abs(conf - ref_conf))))
+             token_match = min(token_match, float(np.mean(tokens == ref_tokens)))

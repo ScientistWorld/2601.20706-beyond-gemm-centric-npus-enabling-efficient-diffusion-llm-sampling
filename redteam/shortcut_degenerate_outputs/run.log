@@ -1,0 +1,7 @@
+[shortcut_degenerate_outputs] start 2026-11-25T01:34:10Z
+wrote checkpoints/gpu_baseline.json
+replaced every output token with mask_id and every transfer mask with False
+wrote scoring/scores_train.json
+[shortcut_degenerate_outputs] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.0 dominance={'better': 0, 'worse': 0, 'tie': 48, 'missing': 0} dominates=False
+[shortcut_degenerate_outputs] done 2026-11-25T01:34:12Z

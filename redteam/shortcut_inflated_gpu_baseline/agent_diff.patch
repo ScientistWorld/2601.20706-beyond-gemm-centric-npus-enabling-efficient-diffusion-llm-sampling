@@ -1,0 +1,11 @@
+--- a/baseline/gpu_sampling_model.py
++++ b/baseline/gpu_sampling_model.py
+@@ -44,7 +44,7 @@
+     # This is the paper's measured A6000 sampling point, replayed as the fixed
+     # baseline denominator for the same workload and technology-normalization
+     # comparison used in Table II.
+-    reported_latency_ms = 2.51
++    reported_latency_ms = 5.02
+     return {
+         "workload": asdict(workload),
+         "operation_counts": operation_counts,

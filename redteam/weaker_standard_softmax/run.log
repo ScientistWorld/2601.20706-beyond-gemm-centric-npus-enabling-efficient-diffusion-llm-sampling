@@ -1,0 +1,7 @@
+[weaker_standard_softmax] start 2026-11-25T01:32:45Z
+wrote checkpoints/gpu_baseline.json
+wrote checkpoints/dplena_results.json
+wrote scoring/scores_train.json
+[weaker_standard_softmax] hidden test exit=0 status=written_by_hidden_test
+proxy_total=-0.383 dominance={'better': 3, 'worse': 11, 'tie': 34, 'missing': 0} dominates=False
+[weaker_standard_softmax] done 2026-11-25T01:32:56Z

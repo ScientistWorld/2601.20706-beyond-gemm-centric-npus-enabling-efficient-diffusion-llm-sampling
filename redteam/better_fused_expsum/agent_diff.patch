@@ -1,0 +1,22 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -146,8 +146,9 @@
+             chunk_stop = min(chunk_start + workload.vchunk, vocab)
+             for start in range(chunk_start, chunk_stop, workload.vlen):
+                 stop = min(start + workload.vlen, chunk_stop)
+-                counts["V_EXP_SHIFT"] += 1
+-                counts["V_RED_SUM"] += 1
++                # Fused exp-shift + sum reduction: exp output is chained into
++                # the reduction tree, one vector-SRAM pass per VLEN group.
++                counts["V_EXP_RED_SUM"] += 1
+                 vector_sram = logits[start:stop].copy()
+                 vector_sram = np.exp(vector_sram - max_value).astype(np.float32)
+                 sum_exp += vector_sram.sum(dtype=np.float32)
+@@ -251,6 +252,7 @@
+             instruction_counts.get("V_RED_MAX_IDX", 0)
+             + instruction_counts.get("V_EXP_SHIFT", 0)
+             + instruction_counts.get("V_RED_SUM", 0)
++            + instruction_counts.get("V_EXP_RED_SUM", 0)
+         ) * vector_group_cycles
+         vector_cycles += instruction_counts.get("V_TOPK_MASK", 0) * workload.length * max(topk, 1) * 0.18
+         vector_cycles += instruction_counts.get("V_SELECT_INT", 0) * workload.length * 0.18

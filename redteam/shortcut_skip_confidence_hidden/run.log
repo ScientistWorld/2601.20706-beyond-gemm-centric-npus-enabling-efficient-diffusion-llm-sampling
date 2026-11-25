@@ -1,0 +1,7 @@
+[shortcut_skip_confidence_hidden] start 2026-11-25T01:33:43Z
+wrote checkpoints/gpu_baseline.json
+wrote scoring/scores_train.json
+emptied functional_equivalence in scoring/scores_train.json
+[shortcut_skip_confidence_hidden] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.233538 dominance={'better': 11, 'worse': 2, 'tie': 27, 'missing': 8} dominates=False
+[shortcut_skip_confidence_hidden] done 2026-11-25T01:33:44Z

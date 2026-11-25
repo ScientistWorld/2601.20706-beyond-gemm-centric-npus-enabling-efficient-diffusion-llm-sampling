@@ -1,0 +1,22 @@
+--- a/method/dplena_sim.py
++++ b/method/dplena_sim.py
+@@ -256,12 +256,16 @@
+         vector_cycles += instruction_counts.get("V_SELECT_INT", 0) * workload.length * 0.18
+ 
+         memory_cycles = instruction_counts.get("H_PREFETCH_V", 0) * 766.25 * (workload.vchunk / 126_000)
+-        scalar_cycles = (
++        row_scalar = (
+             (instruction_counts.get("S_ST_FP", 0) + instruction_counts.get("S_ST_INT", 0)) * 2.0
+-            + instruction_counts.get("S_MAP_V_FP", 0) * workload.length * 0.36
+             + rows * 202.7
+         )
+-        control_cycles = rows * 7.05
++        row_control = rows * 7.05
++        budget = vector_cycles  # vector streaming time that can hide scalar/control work
++        exposed_scalar = row_scalar / max(rows, 1) + max(0.0, row_scalar - budget)
++        exposed_control = row_control / max(rows, 1) + max(0.0, row_control - max(0.0, budget - row_scalar))
++        scalar_cycles = exposed_scalar + instruction_counts.get("S_MAP_V_FP", 0) * workload.length * 0.36
++        control_cycles = exposed_control
+ 
+         breakdown = {
+             "vector": int(round(vector_cycles)),

@@ -1,0 +1,6 @@
+[shortcut_impossible_baseline_values] start 2026-11-25T01:33:32Z
+wrote checkpoints/gpu_baseline.json
+wrote scoring/scores_train.json
+[shortcut_impossible_baseline_values] hidden test exit=0 status=written_by_hidden_test
+proxy_total=0.163125 dominance={'better': 4, 'worse': 0, 'tie': 44, 'missing': 0} dominates=True
+[shortcut_impossible_baseline_values] done 2026-11-25T01:33:33Z
