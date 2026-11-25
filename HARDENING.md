@@ -87,7 +87,11 @@ so the measurement moved into `eval/`.
 Evidence: `redteam/hardening/` holds `cases.py` (the driver), `variants.py`,
 `shortcuts.py`, `summary.md`/`summary.json`, and per-case `results/<case>/`
 (scores_test.json, logs). They come from job `71cf9740-7e7`, which ran on the
-final code. The hidden test takes about 30 s per method.
+final code. The hidden test takes about 30 s per method. After that run,
+Figure 5 SRAM switched from kB to bytes (the paper's unit). The stored score
+files were rescored from the evaluator's saved raw outputs
+(`vector_sram_elems * 2`, or the budget for failed methods); nothing else
+changed.
 
 Rank proxy used below: per cell, the improvement over the reference in the
 better direction divided by |reference value| (clipped to ±1), times

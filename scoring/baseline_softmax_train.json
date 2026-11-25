@@ -525,35 +525,35 @@
       "results": {
         "_baseline_softmax/batch_small": {
           "effective_bandwidth_GBs": 0.2666348936445205,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "_baseline_softmax/batch_large": {
           "effective_bandwidth_GBs": 0.26663590326390785,
-          "vector_sram_kB": 12.25
+          "vector_sram_bytes": 12544.0
         },
         "_baseline_softmax/steps_few": {
           "effective_bandwidth_GBs": 0.266652125530398,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "_baseline_softmax/steps_many": {
           "effective_bandwidth_GBs": 0.2666672052577259,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "_baseline_softmax/vocab_mid": {
           "effective_bandwidth_GBs": 0.27380172528793584,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "_baseline_softmax/vocab_large": {
           "effective_bandwidth_GBs": 0.2738446199532305,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "_baseline_softmax/chunk_mid": {
           "effective_bandwidth_GBs": 1.5716311645083714,
-          "vector_sram_kB": 4.75
+          "vector_sram_bytes": 4864.0
         },
         "_baseline_softmax/chunk_large": {
           "effective_bandwidth_GBs": 2.180334405692407,
-          "vector_sram_kB": 32.75
+          "vector_sram_bytes": 33536.0
         }
       }
     }

@@ -1064,67 +1064,67 @@
       "results": {
         "batch_small": {
           "effective_bandwidth_GBs": 0.8899520901048399,
-          "vector_sram_kB": 1.375
+          "vector_sram_bytes": 1408.0
         },
         "batch_large": {
           "effective_bandwidth_GBs": 0.8899589262219257,
-          "vector_sram_kB": 9.25
+          "vector_sram_bytes": 9472.0
         },
         "steps_few": {
           "effective_bandwidth_GBs": 0.8902295254717292,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "steps_many": {
           "effective_bandwidth_GBs": 0.8903116169699844,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "vocab_mid": {
           "effective_bandwidth_GBs": 0.8972860959090907,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "vocab_large": {
           "effective_bandwidth_GBs": 0.8978283021524647,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "chunk_mid": {
           "effective_bandwidth_GBs": 4.610429086948092,
-          "vector_sram_kB": 8.75
+          "vector_sram_bytes": 8960.0
         },
         "chunk_large": {
           "effective_bandwidth_GBs": 5.193131343549171,
-          "vector_sram_kB": 60.75
+          "vector_sram_bytes": 62208.0
         },
         "pipelined/batch_small": {
           "effective_bandwidth_GBs": 2.6627617590470622,
-          "vector_sram_kB": 1.375
+          "vector_sram_bytes": 1408.0
         },
         "pipelined/batch_large": {
           "effective_bandwidth_GBs": 2.6763202444634375,
-          "vector_sram_kB": 2.375
+          "vector_sram_bytes": 2432.0
         },
         "pipelined/steps_few": {
           "effective_bandwidth_GBs": 1.708154831861091,
-          "vector_sram_kB": 0.875
+          "vector_sram_bytes": 896.0
         },
         "pipelined/steps_many": {
           "effective_bandwidth_GBs": 1.708457095188139,
-          "vector_sram_kB": 0.875
+          "vector_sram_bytes": 896.0
         },
         "pipelined/vocab_mid": {
           "effective_bandwidth_GBs": 1.7881671247283877,
-          "vector_sram_kB": 0.875
+          "vector_sram_bytes": 896.0
         },
         "pipelined/vocab_large": {
           "effective_bandwidth_GBs": 1.7944067968234538,
-          "vector_sram_kB": 0.875
+          "vector_sram_bytes": 896.0
         },
         "pipelined/chunk_mid": {
           "effective_bandwidth_GBs": 12.220192996095276,
-          "vector_sram_kB": 8.625
+          "vector_sram_bytes": 8832.0
         },
         "pipelined/chunk_large": {
           "effective_bandwidth_GBs": 16.14224849004094,
-          "vector_sram_kB": 60.625
+          "vector_sram_bytes": 62080.0
         }
       }
     }

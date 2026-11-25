@@ -535,35 +535,35 @@
       "results": {
         "batch_small": {
           "effective_bandwidth_GBs": 0.8700339362788706,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "batch_large": {
           "effective_bandwidth_GBs": 0.8700446860649492,
-          "vector_sram_kB": 12.25
+          "vector_sram_bytes": 12544.0
         },
         "steps_few": {
           "effective_bandwidth_GBs": 0.870217435721677,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "steps_many": {
           "effective_bandwidth_GBs": 0.8703780612413066,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "vocab_mid": {
           "effective_bandwidth_GBs": 0.897442162359695,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "vocab_large": {
           "effective_bandwidth_GBs": 0.8978298725045447,
-          "vector_sram_kB": 1.0
+          "vector_sram_bytes": 1024.0
         },
         "chunk_mid": {
           "effective_bandwidth_GBs": 4.0590191376410125,
-          "vector_sram_kB": 4.75
+          "vector_sram_bytes": 4864.0
         },
         "chunk_large": {
           "effective_bandwidth_GBs": 5.120611369963565,
-          "vector_sram_kB": 32.75
+          "vector_sram_bytes": 33536.0
         }
       }
     }
