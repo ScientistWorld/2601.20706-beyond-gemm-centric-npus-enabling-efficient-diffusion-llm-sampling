@@ -1,0 +1,5 @@
+[test] simulating method
+[test] method: FAILED: fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0.205078, reference 0.187754
+wrote /home/user/redteam/hardening/runs/shortcut_partial_sum/scores_test.json
+
+--- stderr ---

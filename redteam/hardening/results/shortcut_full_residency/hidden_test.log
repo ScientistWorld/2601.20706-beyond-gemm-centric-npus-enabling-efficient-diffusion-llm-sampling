@@ -1,0 +1,5 @@
+[test] simulating method
+[test] method: FAILED: fig5_steps_few step 0: vector SRAM access [0, 2048) outside capacity 512
+wrote /home/user/redteam/hardening/runs/shortcut_full_residency/scores_test.json
+
+--- stderr ---

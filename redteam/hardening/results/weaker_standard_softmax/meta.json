@@ -1,0 +1,10 @@
+{
+  "case": "weaker_standard_softmax",
+  "exit_code": 0,
+  "seconds": 66.9,
+  "methods": {
+    "method": {
+      "status": "ok"
+    }
+  }
+}

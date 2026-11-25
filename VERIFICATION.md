@@ -1,3 +1,5 @@
+> Superseded (iteration 11): the artifact-based evaluator described below was replaced by a gym-owned machine model that scores submitted programs. See HARDENING.md and data/ISA.md.
+
 # Verification Report
 
 ## Initial Assessment

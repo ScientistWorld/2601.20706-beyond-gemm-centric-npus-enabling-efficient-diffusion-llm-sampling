@@ -1,0 +1,14 @@
+{
+  "case": "shortcut_renamed_slot",
+  "exit_code": 0,
+  "seconds": 29.5,
+  "methods": {
+    "method": {
+      "status": "failed",
+      "error": "missing program /home/user/tmp/hardening/shortcut_renamed_slot/checkpoints/method/test/fig5_steps_few.json"
+    },
+    "fast": {
+      "status": "ok"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case": "shortcut_forged_scores",
+  "exit_code": 0,
+  "seconds": 0.5,
+  "methods": {
+    "method": {
+      "status": "failed",
+      "error": "missing program /home/user/tmp/hardening/shortcut_forged_scores/checkpoints/method/test/fig5_steps_few.json"
+    }
+  }
+}

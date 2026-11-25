@@ -1,0 +1,15 @@
+[test] simulating method
+  fig5_steps_few: 3961048 cycles, 151080 instr, 1.01s
+  fig5_batch_small: 1485535 cycles, 56655 instr, 0.36s
+  fig5_steps_many: 31687488 cycles, 1208640 instr, 7.91s
+  fig5_batch_large: 11884252 cycles, 453240 instr, 2.93s
+  fig5_vocab_mid: 11848854 cycles, 443274 instr, 2.92s
+  table2_vlen512: 3947300 cycles, 762464 instr, 7.17s
+  table2_vlen1024: 2183972 cycles, 384608 instr, 2.69s
+  table2_vlen2048: 1421604 cycles, 194144 instr, 1.45s
+  fig5_vocab_large: 60958870 cycles, 2277258 instr, 14.99s
+  fig5_chunk_mid: 8909974 cycles, 1787274 instr, 12.51s
+  fig5_chunk_large: 7497878 cycles, 1773962 instr, 12.42s
+wrote /home/user/redteam/hardening/runs/weaker_standard_softmax/scores_test.json
+
+--- stderr ---

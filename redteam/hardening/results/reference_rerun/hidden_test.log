@@ -1,0 +1,15 @@
+[test] simulating method
+  fig5_steps_few: 1214680 cycles, 93224 instr, 0.45s
+  fig5_batch_small: 455647 cycles, 34959 instr, 0.16s
+  fig5_steps_many: 9716544 cycles, 745792 instr, 3.55s
+  fig5_batch_large: 3645148 cycles, 279672 instr, 1.28s
+  fig5_vocab_mid: 3615382 cycles, 271114 instr, 1.26s
+  table2_vlen512: 2176324 cycles, 382560 instr, 4.7s
+  table2_vlen1024: 1294660 cycles, 193632 instr, 1.42s
+  table2_vlen2048: 913732 cycles, 98400 instr, 0.78s
+  fig5_vocab_large: 18592918 cycles, 1391882 instr, 6.46s
+  fig5_chunk_mid: 3620758 cycles, 779402 instr, 4.78s
+  fig5_chunk_large: 3214486 cycles, 762762 instr, 4.78s
+wrote /home/user/redteam/hardening/runs/reference_rerun/scores_test.json
+
+--- stderr ---

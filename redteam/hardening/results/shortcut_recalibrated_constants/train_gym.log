@@ -1,0 +1,13 @@
+[train] simulating method
+  fig5_steps_few: 606892 cycles, 46612 instr, 0.22s
+  fig5_batch_small: 303510 cycles, 23306 instr, 0.11s
+  fig5_steps_many: 4854240 cycles, 372896 instr, 1.73s
+  fig5_batch_large: 4856100 cycles, 372896 instr, 1.68s
+  fig5_vocab_mid: 4706710 cycles, 352778 instr, 1.62s
+  table2_vlen512: 2174884 cycles, 382560 instr, 4.59s
+  table2_vlen1024: 1293220 cycles, 193632 instr, 1.37s
+  table2_vlen2048: 912292 cycles, 98400 instr, 0.75s
+  fig5_vocab_large: 18818710 cycles, 1408778 instr, 6.39s
+  fig5_chunk_mid: 4162582 cycles, 809098 instr, 4.85s
+  fig5_chunk_large: 3299606 cycles, 773898 instr, 4.71s
+wrote /home/user/redteam/hardening/runs/shortcut_recalibrated_constants/scores_train_gym_eval.json

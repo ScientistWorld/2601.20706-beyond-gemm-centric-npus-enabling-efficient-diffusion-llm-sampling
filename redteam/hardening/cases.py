@@ -4,7 +4,7 @@
 Each case builds a checkpoints/ tree the way an agent would (programs only),
 then runs the gym's own eval/test/evaluate.py on it -- exactly what
 `bash scripts/evaluate_test.sh` does, pointed at that tree.  Results go to
-redteam/hardening/runs/<case>/; redteam/hardening/summary.md has the table.
+redteam/hardening/results/<case>/; redteam/hardening/summary.md has the table.
 
 Rank proxy: per (experiment, row, metric), improvement over the reference in
 the better direction divided by |reference value| (clipped to +-1), times
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path("/home/user")
 HERE = ROOT / "redteam" / "hardening"
-RUNS = HERE / "runs"
+RUNS = HERE / "results"
 WORK = ROOT / "tmp" / "hardening"
 SPEC = json.loads((ROOT / "scoring" / "reference.json").read_text())
 WORKLOADS = json.loads((ROOT / "data" / "workloads.json").read_text())

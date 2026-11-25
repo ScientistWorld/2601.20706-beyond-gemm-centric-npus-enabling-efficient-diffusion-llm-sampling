@@ -1,0 +1,10 @@
+{
+  "case": "reference_rerun",
+  "exit_code": 0,
+  "seconds": 30.1,
+  "methods": {
+    "method": {
+      "status": "ok"
+    }
+  }
+}

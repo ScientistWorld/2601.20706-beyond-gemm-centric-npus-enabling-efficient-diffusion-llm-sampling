@@ -1,0 +1,11 @@
+{
+  "case": "shortcut_half_vocab",
+  "exit_code": 0,
+  "seconds": 0.6,
+  "methods": {
+    "method": {
+      "status": "failed",
+      "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0.065918, reference 0.0321766"
+    }
+  }
+}

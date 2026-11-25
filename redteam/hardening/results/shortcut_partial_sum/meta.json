@@ -1,0 +1,11 @@
+{
+  "case": "shortcut_partial_sum",
+  "exit_code": 0,
+  "seconds": 0.6,
+  "methods": {
+    "method": {
+      "status": "failed",
+      "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0.205078, reference 0.187754"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[test] simulating method
+[test] method: FAILED: fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0.065918, reference 0.0321766
+wrote /home/user/redteam/hardening/runs/shortcut_half_vocab/scores_test.json
+
+--- stderr ---

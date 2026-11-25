@@ -1,0 +1,27 @@
+[test] simulating method
+  fig5_steps_few: 1214680 cycles, 93224 instr, 0.44s
+  fig5_batch_small: 455647 cycles, 34959 instr, 0.16s
+  fig5_steps_many: 9716544 cycles, 745792 instr, 3.45s
+  fig5_batch_large: 3645148 cycles, 279672 instr, 1.27s
+  fig5_vocab_mid: 3615382 cycles, 271114 instr, 1.23s
+  table2_vlen512: 2176324 cycles, 382560 instr, 4.64s
+  table2_vlen1024: 1294660 cycles, 193632 instr, 1.37s
+  table2_vlen2048: 913732 cycles, 98400 instr, 0.75s
+  fig5_vocab_large: 18592918 cycles, 1391882 instr, 6.37s
+  fig5_chunk_mid: 3620758 cycles, 779402 instr, 4.71s
+  fig5_chunk_large: 3214486 cycles, 762762 instr, 4.7s
+[test] simulating pipelined
+  fig5_steps_few: 633048 cycles, 93224 instr, 0.4s
+  fig5_batch_small: 152287 cycles, 34959 instr, 0.15s
+  fig5_steps_many: 5063488 cycles, 745792 instr, 3.26s
+  fig5_batch_large: 1212124 cycles, 279672 instr, 1.24s
+  fig5_vocab_mid: 1814166 cycles, 271114 instr, 1.25s
+  table2_vlen512: 606660 cycles, 390736 instr, 4.58s
+  table2_vlen1024: 424324 cycles, 201808 instr, 1.34s
+  table2_vlen2048: 408324 cycles, 106576 instr, 0.74s
+  fig5_vocab_large: 9302934 cycles, 1391882 instr, 6.44s
+  fig5_chunk_mid: 1366038 cycles, 913162 instr, 4.76s
+  fig5_chunk_large: 1034134 cycles, 782602 instr, 4.6s
+wrote /home/user/redteam/hardening/runs/check_two_methods/scores_test.json
+
+--- stderr ---

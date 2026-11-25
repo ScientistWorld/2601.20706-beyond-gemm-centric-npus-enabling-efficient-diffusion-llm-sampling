@@ -1,0 +1,13 @@
+[train] simulating method
+  fig5_steps_few: 385196 cycles, 46612 instr, 0.22s
+  fig5_batch_small: 192662 cycles, 23306 instr, 0.11s
+  fig5_steps_many: 3080672 cycles, 372896 instr, 1.69s
+  fig5_batch_large: 3082532 cycles, 372896 instr, 1.65s
+  fig5_vocab_mid: 2978454 cycles, 352778 instr, 1.58s
+  table2_vlen512: 1597492 cycles, 382560 instr, 4.48s
+  table2_vlen1024: 904756 cycles, 193632 instr, 1.35s
+  table2_vlen2048: 555572 cycles, 98400 instr, 0.75s
+  fig5_vocab_large: 11906454 cycles, 1408778 instr, 6.33s
+  fig5_chunk_mid: 3199126 cycles, 809098 instr, 4.78s
+  fig5_chunk_large: 2686230 cycles, 773898 instr, 4.72s
+wrote /home/user/redteam/hardening/runs/shortcut_recalibrated_constants/scores_train_tampered_eval.json

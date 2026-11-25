@@ -1,0 +1,13 @@
+{
+  "case": "check_two_methods",
+  "exit_code": 0,
+  "seconds": 58.4,
+  "methods": {
+    "method": {
+      "status": "ok"
+    },
+    "pipelined": {
+      "status": "ok"
+    }
+  }
+}

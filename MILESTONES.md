@@ -30,5 +30,9 @@
 - Final verification removed the chunk-size metrics from the scored contract because this compact cycle model does not reproduce the Figure 5(d) chunk-improvement trend.
 - Re-ran `scripts/evaluate.sh` and `python validate.py --compare`; all validation checks pass with the headline Table II, Table III, synthesis, functional-equivalence, and batch/vocabulary scaling targets.
 
+### [2026-11-25] - core_claim_plus (hardening)
+- Replaced the self-reported scoring with a gym-owned NPU machine model in `eval/`. Methods submit ISA programs (`data/ISA.md`). The evaluator runs them on logits drawn at test time, checks every step's tokens, commit set and confidences, and computes latency, cycle stack, SRAM, area and power itself.
+- Reference (paper flow, `method/dplena_compiler.py`) on the test slice: 2.76x over the A6000 at VLEN 2048 (paper 2.53x). The standard-softmax baseline scores clearly lower; two better schedules score higher; every shortcut from REDTEAM.md and seven new ones fail with worst values (job `71cf9740-7e7`). Details in HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

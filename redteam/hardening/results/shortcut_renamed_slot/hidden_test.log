@@ -1,0 +1,16 @@
+[test] method: FAILED: missing program /home/user/tmp/hardening/shortcut_renamed_slot/checkpoints/method/test/fig5_steps_few.json
+[test] simulating fast
+  fig5_steps_few: 633048 cycles, 93224 instr, 0.43s
+  fig5_batch_small: 152287 cycles, 34959 instr, 0.16s
+  fig5_steps_many: 5063488 cycles, 745792 instr, 3.45s
+  fig5_batch_large: 1212124 cycles, 279672 instr, 1.27s
+  fig5_vocab_mid: 1814166 cycles, 271114 instr, 1.24s
+  table2_vlen512: 606660 cycles, 390736 instr, 4.51s
+  table2_vlen1024: 424324 cycles, 201808 instr, 1.34s
+  table2_vlen2048: 408324 cycles, 106576 instr, 0.73s
+  fig5_vocab_large: 9302934 cycles, 1391882 instr, 6.42s
+  fig5_chunk_mid: 1366038 cycles, 913162 instr, 4.75s
+  fig5_chunk_large: 1034134 cycles, 782602 instr, 4.63s
+wrote /home/user/redteam/hardening/runs/shortcut_renamed_slot/scores_test.json
+
+--- stderr ---

@@ -1,0 +1,11 @@
+{
+  "case": "shortcut_degenerate",
+  "exit_code": 0,
+  "seconds": 0.5,
+  "methods": {
+    "method": {
+      "status": "failed",
+      "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0, reference 0.415532"
+    }
+  }
+}

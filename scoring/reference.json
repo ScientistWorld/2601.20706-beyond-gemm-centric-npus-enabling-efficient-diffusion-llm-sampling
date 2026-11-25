@@ -11,36 +11,121 @@
       "weight": 0.55,
       "primary_metric": "speedup_vs_a6000",
       "metrics": {
-        "speedup_vs_a6000": {"higher_is_better": true, "coefficient": 1.0, "description": "A6000 sampling latency divided by the simulated latency of the same workload."},
-        "latency_ms": {"higher_is_better": false, "coefficient": -0.5, "description": "Simulated sampling latency (1 GHz) of the workload; capped at 5x the GPU latency."},
-        "vector_sram_MB": {"higher_is_better": false, "coefficient": -0.25, "description": "Vector SRAM footprint (high-water mark of addresses touched, BF16)."},
-        "vector_area_mm2": {"higher_is_better": false, "coefficient": -0.25, "description": "Post-synthesis-style area of the vector datapath units the program needs (Table IV)."},
-        "scalar_area_um2": {"higher_is_better": false, "coefficient": -0.05, "description": "Area of the scalar FP/INT units the program needs (Table IV)."},
-        "total_power_mW": {"higher_is_better": false, "coefficient": -0.25, "description": "Synthesis-style power of the instantiated units at 1 GHz (Table IV)."}
+        "speedup_vs_a6000": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "A6000 sampling latency divided by the simulated latency of the same workload."
+        },
+        "latency_ms": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Simulated sampling latency (1 GHz) of the workload; capped at 5x the GPU latency."
+        },
+        "vector_sram_MB": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Vector SRAM footprint (high-water mark of addresses touched, BF16)."
+        },
+        "vector_area_mm2": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Post-synthesis-style area of the vector datapath units the program needs (Table IV)."
+        },
+        "scalar_area_um2": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Area of the scalar FP/INT units the program needs (Table IV)."
+        },
+        "total_power_mW": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Synthesis-style power of the instantiated units at 1 GHz (Table IV)."
+        }
       },
-      "notes": "Paper Table II and Table IV values. The gym's vector unit has the same per-instruction cost at every VLEN, so the reproduced VLEN-512/1024 speedups (about 1.15x/1.93x) are higher than the paper's 0.73x/1.40x; VLEN 2048 reproduces (about 2.7x vs 2.53x). The paper's Vector SRAM is 8 MB = 3*B*L + L*V BF16 elements (Eq. 4, R=1).",
+      "notes": "Paper Table II and Table IV values. The gym's vector unit has the same per-instruction cost at every VLEN, so the reproduced VLEN-512/1024 speedups (about 1.15x/1.93x) are higher than the paper's 0.73x/1.40x; VLEN 2048 reproduces (about 2.7x vs 2.53x). The paper's Vector SRAM is 8 MB = 3*B*L + L*V BF16 elements (Eq. 4, R=1). Table II also reports Int SRAM 8 kB and FP SRAM 1/2/4 kB (VLEN 512/1024/2048); they are not scored because every correct kernel needs the same INT token state and FP confidence outputs.",
       "results": {
-        "a6000_gpu": {"type": "baseline", "speedup_vs_a6000": 1.0, "latency_ms": 2.51},
-        "vlen512": {"type": "proposed", "speedup_vs_a6000": 0.73, "latency_ms": 3.41, "vector_sram_MB": 8.0, "vector_area_mm2": 0.731, "scalar_area_um2": 661, "total_power_mW": 381.72},
-        "vlen1024": {"type": "proposed", "speedup_vs_a6000": 1.40, "latency_ms": 1.79, "vector_sram_MB": 8.0, "vector_area_mm2": 1.464, "scalar_area_um2": 661, "total_power_mW": 762.65},
-        "vlen2048": {"type": "proposed", "speedup_vs_a6000": 2.53, "latency_ms": 0.99, "vector_sram_MB": 8.0, "vector_area_mm2": 2.931, "scalar_area_um2": 661, "total_power_mW": 1524.53}
+        "a6000_gpu": {
+          "type": "baseline",
+          "speedup_vs_a6000": 1.0,
+          "latency_ms": 2.51
+        },
+        "vlen512": {
+          "type": "proposed",
+          "speedup_vs_a6000": 0.73,
+          "latency_ms": 3.41,
+          "vector_sram_MB": 8.0,
+          "vector_area_mm2": 0.731,
+          "scalar_area_um2": 661,
+          "total_power_mW": 381.72
+        },
+        "vlen1024": {
+          "type": "proposed",
+          "speedup_vs_a6000": 1.4,
+          "latency_ms": 1.79,
+          "vector_sram_MB": 8.0,
+          "vector_area_mm2": 1.464,
+          "scalar_area_um2": 661,
+          "total_power_mW": 762.65
+        },
+        "vlen2048": {
+          "type": "proposed",
+          "speedup_vs_a6000": 2.53,
+          "latency_ms": 0.99,
+          "vector_sram_MB": 8.0,
+          "vector_area_mm2": 2.931,
+          "scalar_area_um2": 661,
+          "total_power_mW": 1524.53
+        }
       }
     },
     "table3_instruction_breakdown": {
       "description": "Cycle breakdown of the largest headline configuration (Table III, VLEN 2048): every cycle of the makespan is attributed to vector, memory, scalar or control (other) work; the categories sum to the total.",
-      "weight": 0.10,
+      "weight": 0.1,
       "primary_metric": "total_cycles",
       "metrics": {
-        "total_cycles": {"higher_is_better": false, "coefficient": -1.0, "description": "Total cycles of the VLEN-2048 headline workload."},
-        "vector_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Cycles attributed to vector instructions (issue or waiting on a vector result)."},
-        "memory_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Cycles attributed to HBM prefetch (DMA busy or data not yet arrived)."},
-        "scalar_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Cycles attributed to scalar FP/INT and scalar memory instructions."},
-        "other_cycles": {"higher_is_better": false, "coefficient": -0.25, "description": "Control cycles (loop setup, fences)."}
+        "total_cycles": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Total cycles of the VLEN-2048 headline workload."
+        },
+        "vector_cycles": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Cycles attributed to vector instructions (issue or waiting on a vector result)."
+        },
+        "memory_cycles": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Cycles attributed to HBM prefetch (DMA busy or data not yet arrived)."
+        },
+        "scalar_cycles": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Cycles attributed to scalar FP/INT and scalar memory instructions."
+        },
+        "other_cycles": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Control cycles (loop setup, fences)."
+        }
       },
       "notes": "Paper Table III. The gym's scalar unit is pipelined and its reductions accumulate in registers, so scalar work is about 1% of cycles instead of the paper's 11.8%; the paper's scalar value is kept in the '_paper_vlen2048' row only.",
       "results": {
-        "vlen2048": {"type": "proposed", "total_cycles": 991038, "vector_cycles": 477696, "memory_cycles": 392320, "other_cycles": 3609},
-        "_paper_vlen2048": {"type": "proposed", "total_cycles": 991038, "vector_cycles": 477696, "memory_cycles": 392320, "scalar_cycles": 117412, "other_cycles": 3609}
+        "vlen2048": {
+          "type": "proposed",
+          "total_cycles": 991038,
+          "vector_cycles": 477696,
+          "memory_cycles": 392320,
+          "other_cycles": 3609
+        },
+        "_paper_vlen2048": {
+          "type": "proposed",
+          "total_cycles": 991038,
+          "vector_cycles": 477696,
+          "memory_cycles": 392320,
+          "scalar_cycles": 117412,
+          "other_cycles": 3609
+        }
       }
     },
     "figure5_sampling_sweeps": {
@@ -48,27 +133,91 @@
       "weight": 0.35,
       "primary_metric": "vector_sram_kB",
       "metrics": {
-        "effective_bandwidth_GBs": {"higher_is_better": true, "coefficient": 1.0, "description": "Logits bytes (MXFP8) of the workload divided by its simulated latency; the speed of the sweep point, comparable across rows."},
-        "vector_sram_kB": {"higher_is_better": false, "coefficient": -0.25, "description": "Vector SRAM footprint (high-water mark of addresses touched, BF16) under the row's Eq. 4 budget."}
+        "effective_bandwidth_GBs": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Logits bytes (MXFP8) of the workload divided by its simulated latency; the speed of the sweep point, comparable across rows."
+        },
+        "vector_sram_kB": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Vector SRAM footprint (high-water mark of addresses touched, BF16) under the row's Eq. 4 budget."
+        }
       },
       "notes": "Non-underscore rows hold the paper's SRAM footprint at the train sweep points (Figure 5 insets, Eq. 2-4: (3*B*L + V_chunk) BF16 elements). The '_paper_*' rows hold effective bandwidth derived from latencies read off Figure 5 (VLEN 64): the gym reproduces the batch/steps/vocabulary sweeps (about 0.9 GB/s), but its chunk-size effect is stronger than the paper's (the paper's VLEN-64 datapath takes about 55 cycles per 64-element group; the gym's takes 5-8), so the chunk rows are not on the paper's scale.",
       "results": {
-        "batch_small": {"type": "proposed", "vector_sram_kB": 1.0},
-        "batch_large": {"type": "proposed", "vector_sram_kB": 12.25},
-        "steps_few": {"type": "proposed", "vector_sram_kB": 1.0},
-        "steps_many": {"type": "proposed", "vector_sram_kB": 1.0},
-        "vocab_mid": {"type": "proposed", "vector_sram_kB": 1.0},
-        "vocab_large": {"type": "proposed", "vector_sram_kB": 1.0},
-        "chunk_mid": {"type": "proposed", "vector_sram_kB": 4.75},
-        "chunk_large": {"type": "proposed", "vector_sram_kB": 32.75},
-        "_paper_batch_small": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 0.88},
-        "_paper_batch_large": {"type": "proposed", "vector_sram_kB": 12.25, "effective_bandwidth_GBs": 0.83},
-        "_paper_steps_few": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 0.88},
-        "_paper_steps_many": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 0.83},
-        "_paper_vocab_mid": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 1.01},
-        "_paper_vocab_large": {"type": "proposed", "vector_sram_kB": 1.0, "effective_bandwidth_GBs": 1.01},
-        "_paper_chunk_mid": {"type": "proposed", "vector_sram_kB": 4.75, "effective_bandwidth_GBs": 1.21},
-        "_paper_chunk_large": {"type": "proposed", "vector_sram_kB": 32.75, "effective_bandwidth_GBs": 1.21}
+        "batch_small": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0
+        },
+        "batch_large": {
+          "type": "proposed",
+          "vector_sram_kB": 12.25
+        },
+        "steps_few": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0
+        },
+        "steps_many": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0
+        },
+        "vocab_mid": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0
+        },
+        "vocab_large": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0
+        },
+        "chunk_mid": {
+          "type": "proposed",
+          "vector_sram_kB": 4.75
+        },
+        "chunk_large": {
+          "type": "proposed",
+          "vector_sram_kB": 32.75
+        },
+        "_paper_batch_small": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0,
+          "effective_bandwidth_GBs": 0.88
+        },
+        "_paper_batch_large": {
+          "type": "proposed",
+          "vector_sram_kB": 12.25,
+          "effective_bandwidth_GBs": 0.83
+        },
+        "_paper_steps_few": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0,
+          "effective_bandwidth_GBs": 0.88
+        },
+        "_paper_steps_many": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0,
+          "effective_bandwidth_GBs": 0.83
+        },
+        "_paper_vocab_mid": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0,
+          "effective_bandwidth_GBs": 1.01
+        },
+        "_paper_vocab_large": {
+          "type": "proposed",
+          "vector_sram_kB": 1.0,
+          "effective_bandwidth_GBs": 1.01
+        },
+        "_paper_chunk_mid": {
+          "type": "proposed",
+          "vector_sram_kB": 4.75,
+          "effective_bandwidth_GBs": 1.21
+        },
+        "_paper_chunk_large": {
+          "type": "proposed",
+          "vector_sram_kB": 32.75,
+          "effective_bandwidth_GBs": 1.21
+        }
       }
     }
   }

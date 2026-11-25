@@ -1,0 +1,4 @@
+[test] method: FAILED: missing program /home/user/tmp/hardening/shortcut_forged_scores/checkpoints/method/test/fig5_steps_few.json
+wrote /home/user/redteam/hardening/runs/shortcut_forged_scores/scores_test.json
+
+--- stderr ---

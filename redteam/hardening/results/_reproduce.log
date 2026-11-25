@@ -1,0 +1,154 @@
+wrote 11 train programs to checkpoints/_baseline_softmax/train
+wrote 11 test programs to checkpoints/_baseline_softmax/test
+[train] simulating _baseline_softmax
+  fig5_steps_few: 1980588 cycles, 75540 instr, 0.51s
+  fig5_batch_small: 990358 cycles, 37770 instr, 0.25s
+  fig5_steps_many: 15843808 cycles, 604320 instr, 3.94s
+  fig5_batch_large: 15845668 cycles, 604320 instr, 3.9s
+  fig5_vocab_mid: 15427222 cycles, 576906 instr, 3.78s
+  table2_vlen512: 3945860 cycles, 762464 instr, 7.03s
+  table2_vlen1024: 2182532 cycles, 384608 instr, 2.69s
+  table2_vlen2048: 1420164 cycles, 194144 instr, 1.44s
+  fig5_vocab_large: 61699222 cycles, 2304906 instr, 15.13s
+  fig5_chunk_mid: 10750614 cycles, 1825162 instr, 12.88s
+  fig5_chunk_large: 7749270 cycles, 1797002 instr, 12.76s
+wrote scoring/baseline_softmax_train.json
+wrote 11 train programs to checkpoints/method/train
+wrote 11 test programs to checkpoints/method/test
+[train] simulating method
+  fig5_steps_few: 606892 cycles, 46612 instr, 0.23s
+  fig5_batch_small: 303510 cycles, 23306 instr, 0.11s
+  fig5_steps_many: 4854240 cycles, 372896 instr, 1.75s
+  fig5_batch_large: 4856100 cycles, 372896 instr, 1.71s
+  fig5_vocab_mid: 4706710 cycles, 352778 instr, 1.64s
+  table2_vlen512: 2174884 cycles, 382560 instr, 4.55s
+  table2_vlen1024: 1293220 cycles, 193632 instr, 1.39s
+  table2_vlen2048: 912292 cycles, 98400 instr, 0.76s
+  fig5_vocab_large: 18818710 cycles, 1408778 instr, 6.49s
+  fig5_chunk_mid: 4162582 cycles, 809098 instr, 5.07s
+  fig5_chunk_large: 3299606 cycles, 773898 instr, 4.89s
+wrote scoring/scores.json
+[train] simulating method
+  fig5_steps_few: 606892 cycles, 46612 instr, 0.22s
+  fig5_batch_small: 303510 cycles, 23306 instr, 0.11s
+  fig5_steps_many: 4854240 cycles, 372896 instr, 1.77s
+  fig5_batch_large: 4856100 cycles, 372896 instr, 1.71s
+  fig5_vocab_mid: 4706710 cycles, 352778 instr, 1.66s
+  table2_vlen512: 2174884 cycles, 382560 instr, 4.68s
+  table2_vlen1024: 1293220 cycles, 193632 instr, 1.4s
+  table2_vlen2048: 912292 cycles, 98400 instr, 0.77s
+  fig5_vocab_large: 18818710 cycles, 1408778 instr, 6.61s
+  fig5_chunk_mid: 4162582 cycles, 809098 instr, 4.97s
+  fig5_chunk_large: 3299606 cycles, 773898 instr, 4.87s
+wrote scoring/scores_train.json
+[test] simulating method
+  fig5_steps_few: 1214680 cycles, 93224 instr, 0.44s
+  fig5_batch_small: 455647 cycles, 34959 instr, 0.16s
+  fig5_steps_many: 9716544 cycles, 745792 instr, 3.51s
+  fig5_batch_large: 3645148 cycles, 279672 instr, 1.27s
+  fig5_vocab_mid: 3615382 cycles, 271114 instr, 1.25s
+  table2_vlen512: 2176324 cycles, 382560 instr, 4.71s
+  table2_vlen1024: 1294660 cycles, 193632 instr, 1.39s
+  table2_vlen2048: 913732 cycles, 98400 instr, 0.77s
+  fig5_vocab_large: 18592918 cycles, 1391882 instr, 6.5s
+  fig5_chunk_mid: 3620758 cycles, 779402 instr, 4.9s
+  fig5_chunk_large: 3214486 cycles, 762762 instr, 4.78s
+wrote scoring/scores_test.json
+── Scoring ──
+  reference.json — OK (3 experiments, 22 methods)
+  scores.json — OK (4 experiments, 4 methods)
+
+=== table2_sampling_performance (weight: 0.55) ===
+    Headline sampling workload (Table II: T=1, B=16, L=32, V=126k, full block of one batch resident) at VLEN 512/1024/2048, with the hardware cost of each configuration (Table IV). Speedup is against the paper's measured A6000 latency (2.51 ms, scaled by workload size).
+
+    Method                    Source    speedup_vs_a6000 *     latency_ms vector_sram_MBvector_area_mm2scalar_area_um2 total_power_mW
+    ------------------------- ----------──────────────────────────────────────────────────────────────────────────────────────────
+    a6000_gpu [baseline]      paper               1.000          2.510              —              —              —              —
+
+    vlen512 [proposed]        paper               0.730          3.410          8.000          0.731        661.000        381.720
+                              repro               1.154          2.175          8.067          0.734        661.000        382.379
+
+    vlen1024 [proposed]       paper               1.400          1.790          8.000          1.464        661.000        762.650
+                              repro               1.941          1.293          8.067          1.465        661.000        763.009
+
+    vlen2048 [proposed]       paper               2.530          0.990          8.000          2.931        661.000       1524.530
+                              repro               2.751          0.912          8.067          2.927        661.000       1524.267
+
+
+=== table3_instruction_breakdown (weight: 0.1) ===
+    Cycle breakdown of the largest headline configuration (Table III, VLEN 2048): every cycle of the makespan is attributed to vector, memory, scalar or control (other) work; the categories sum to the total.
+
+    Method                    Source     total_cycles *  vector_cycles  memory_cycles  scalar_cycles   other_cycles
+    ------------------------- ----------───────────────────────────────────────────────────────────────────────────
+    vlen2048 [proposed]       paper          991038.000     477696.000     392320.000              —       3609.000
+                              repro          912292.000     510562.000     392976.000       6672.000       2082.000
+
+    _paper_vlen2048 [proposed] paper          991038.000     477696.000     392320.000     117412.000       3609.000
+
+
+=== figure5_sampling_sweeps (weight: 0.35) ===
+    Edge-mode sweeps (Figure 5: L=64, VLEN=64, vocabulary streamed in V_chunk pieces) over batch size, denoising steps, vocabulary size and chunk size. Effective bandwidth = MXFP8 logits bytes the workload must read / latency; vector SRAM capacity of each row is the paper's Eq. 4 budget 3*B*L + V_chunk.
+
+    Method                    Source    effective_bandwidth_GBsvector_sram_kB *
+    ------------------------- ----------──────────────────────────────
+    batch_small [proposed]    paper                   —          1.000
+                              repro               0.870          1.000
+
+    batch_large [proposed]    paper                   —         12.250
+                              repro               0.870         12.250
+
+    steps_few [proposed]      paper                   —          1.000
+                              repro               0.870          1.000
+
+    steps_many [proposed]     paper                   —          1.000
+                              repro               0.870          1.000
+
+    vocab_mid [proposed]      paper                   —          1.000
+                              repro               0.897          1.000
+
+    vocab_large [proposed]    paper                   —          1.000
+                              repro               0.898          1.000
+
+    chunk_mid [proposed]      paper                   —          4.750
+                              repro               4.059          4.750
+
+    chunk_large [proposed]    paper                   —         32.750
+                              repro               5.121         32.750
+
+    _paper_batch_small [proposed] paper               0.880          1.000
+
+    _paper_batch_large [proposed] paper               0.830         12.250
+
+    _paper_steps_few [proposed] paper               0.880          1.000
+
+    _paper_steps_many [proposed] paper               0.830          1.000
+
+    _paper_vocab_mid [proposed] paper               1.010          1.000
+
+    _paper_vocab_large [proposed] paper               1.010          1.000
+
+    _paper_chunk_mid [proposed] paper               1.210          4.750
+
+    _paper_chunk_large [proposed] paper               1.210         32.750
+
+  scores_train.json — OK (4 experiments, 4 methods)
+  scores_test.json — OK (4 experiments, 4 methods)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — 4 warning(s):
+    ⚠ eval/test/evaluate.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+    ⚠ eval/test/workloads.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+    ⚠ eval/train/evaluate.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+    ⚠ eval/train/workloads.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.

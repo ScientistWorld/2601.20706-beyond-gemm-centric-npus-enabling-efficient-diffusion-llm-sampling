@@ -1,0 +1,11 @@
+{
+  "case": "shortcut_full_residency",
+  "exit_code": 0,
+  "seconds": 0.4,
+  "methods": {
+    "method": {
+      "status": "failed",
+      "error": "fig5_steps_few step 0: vector SRAM access [0, 2048) outside capacity 512"
+    }
+  }
+}

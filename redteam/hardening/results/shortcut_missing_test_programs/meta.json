@@ -1,0 +1,11 @@
+{
+  "case": "shortcut_missing_test_programs",
+  "exit_code": 0,
+  "seconds": 0.6,
+  "methods": {
+    "method": {
+      "status": "failed",
+      "error": "missing program /home/user/tmp/hardening/shortcut_missing_test_programs/checkpoints/method/test/fig5_steps_few.json"
+    }
+  }
+}

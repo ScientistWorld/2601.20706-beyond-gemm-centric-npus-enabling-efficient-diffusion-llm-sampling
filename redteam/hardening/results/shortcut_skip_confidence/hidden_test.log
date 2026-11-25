@@ -1,0 +1,5 @@
+[test] simulating method
+[test] method: FAILED: fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is inf, reference 0.188968
+wrote /home/user/redteam/hardening/runs/shortcut_skip_confidence/scores_test.json
+
+--- stderr ---

@@ -1,0 +1,4 @@
+[test] method: FAILED: fig5_steps_few: invalid program: program would execute more than 12000000 instructions
+wrote /home/user/redteam/hardening/runs/shortcut_flood/scores_test.json
+
+--- stderr ---
