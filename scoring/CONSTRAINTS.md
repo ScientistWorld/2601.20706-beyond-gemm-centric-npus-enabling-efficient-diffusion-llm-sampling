@@ -1,24 +1,32 @@
 # Scientist Constraints
 
-## Workload
-Use the same sampling-only problem family as the paper: diffusion LLM block sampling over logits shaped by batch size, block length, denoising steps, and vocabulary size. Do not replace the task with full text quality evaluation, autoregressive decoding, or a different generation paradigm. The benchmark is about the sampling tail, not language modeling accuracy.
+## Workload and Inputs
+The task is blocked diffusion-LLM sampling: argmax token, softmax confidence
+and top-k commitment per denoising step, as specified in `briefing/problem.md`
+and `data/ISA.md`. The evaluator supplies the logits (MXFP8 in HBM) and the
+initial token state. Programs cannot see the test logits; they are drawn when
+the test runs.
 
-## Inputs
-All candidate systems must consume the identical deterministic logits and mask states supplied by the benchmark for each workload. External datasets, alternate prompts, or learned surrogate logits are not allowed for scored comparisons because they change the sampled-token problem rather than the sampler.
+## Fixed Machine
+Clock, HBM bandwidth and latency, unit latencies, instruction semantics,
+number formats, SRAM budgets per workload, the area/power model and the A6000
+baseline are all fixed by the evaluator (`eval/test/`). Editing your copy in
+`eval/train/` changes nothing in the hidden test. Improvements must come from
+the programs you submit: scheduling, data layout, overlap, instruction choice,
+and use of the SRAM budget.
 
 ## Correctness
-A candidate must match the reference token IDs and transfer masks before its speed or efficiency numbers count. Approximate agreement, distributional similarity, or text-level similarity is not sufficient because the paper claims functional equivalence to the standard sampling computation.
+Every step must match the reference decisions (see `scoring/TARGETS.md`). The
+confidence of every position must be written, even when every masked position
+is committed anyway (single-step workloads). Approximate tokens or confidences
+beyond 2% fail the method.
 
-## Hardware Accounting
-Report latency, bandwidth, SRAM footprint, area, and power under the benchmark's fixed clock, memory, numerical-format, and technology-node assumptions. Do not claim improvement by moving work off the measured device, changing precision without reporting equivalence, omitting memory traffic, or using a more favorable technology normalization.
-
-## Evaluation Scope
-Score sampling only, excluding transformer/model execution unless a separate non-scored diagnostic explicitly includes it. The paper's claim isolates the sampling stage, so mixing in model compute can hide or inflate the targeted effect.
+## Accounting
+Latency, cycle breakdown, SRAM footprint, area and power are computed by the
+evaluator from the programs. No self-reported number is read.
 
 ## Compliance Checklist
-- [ ] Uses the benchmark-provided logits, masks, and workload parameters for every scored run.
-- [ ] Reports exact-match correctness for token IDs and transfer masks.
-- [ ] Scores sampling-stage latency only for the main experiments.
-- [ ] Uses the fixed numerical format, memory model, clock, and technology assumptions declared by the benchmark.
-- [ ] Reports SRAM footprint and hardware cost metrics when claiming speed improvements.
-- [ ] Does not replace diffusion block sampling with autoregressive decoding or a text-quality benchmark.
+- [ ] One valid program per train and test workload in `checkpoints/method/`.
+- [ ] Every program passes the correctness gate on fresh logits.
+- [ ] No SRAM access beyond the workload's budget.
+- [ ] No dependence on the train logits (the test logits are different).

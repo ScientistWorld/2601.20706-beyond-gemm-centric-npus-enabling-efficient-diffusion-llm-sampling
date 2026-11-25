@@ -14,3 +14,9 @@ Diffusion LLMs can denoise many tokens in parallel, but their sampling stage rep
 - Sampling latency scales predictably with batch size, diffusion steps, and vocabulary size while maintaining stable bandwidth utilization.
 - Larger vocabulary chunk sizes improve latency and bandwidth until saturation, showing that near-peak behavior does not require full-logit SRAM residency in the edge setting.
 - On the paper's headline workload, the largest d-PLENA configuration reports up to 2.53x sampling speedup over an NVIDIA RTX A6000 under the paper's normalization assumptions.
+
+## This Benchmark
+
+Methods submit programs for a fixed NPU model (`data/ISA.md`). The evaluator
+runs them on logits it generates and checks every sampling decision. It
+computes latency, cycle breakdown, SRAM footprint, area and power itself.

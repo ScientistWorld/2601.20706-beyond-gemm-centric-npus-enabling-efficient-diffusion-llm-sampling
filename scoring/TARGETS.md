@@ -1,40 +1,36 @@
 # Evaluation Targets
 
+## Gate (all experiments): functional equivalence
+Every step of every workload must reproduce the software reference: exact
+argmax tokens (first index on ties), exactly `k_t` committed masked positions
+per batch row chosen as the most confident ones, and every position's
+confidence within 2% of the reference softmax probability. SRAM accesses must
+stay within the workload's budget, and programs must be well formed and
+execute at most 12M instructions. Any failure gives the worst value in every
+metric below.
+
 ## Primary + Constraint: table2_sampling_performance
-Tests the central performance claim on the paper's main sampling workload while tracking the storage constraint.
+Headline workload (B=16, L=32, T=1, V of about 126k), one row per VLEN
+(512, 1024, 2048).
+- **Metric:** speedup_vs_a6000 (higher is better; primary)
 - **Metric:** latency_ms (lower is better)
-- **Metric:** speedup_vs_a6000 (higher is better)
-- **Metric:** vector_sram_MB (lower is better)
-- **Metric:** int_sram_kB (lower is better)
-- **Metric:** fp_sram_kB (lower is better)
-- **Run:** execute the headline sampling-only benchmark and report SRAM footprint for every compared configuration.
+- **Metric:** vector_sram_MB (lower is better; constraint)
+- **Metric:** vector_area_mm2 (lower is better; constraint, paper Table IV)
+- **Metric:** scalar_area_um2 (lower is better; constraint, paper Table IV)
+- **Metric:** total_power_mW (lower is better; constraint, paper Table IV)
+- **Run:** the headline program for each VLEN on the evaluator's machine model.
 
-## Ablation: table3_instruction_breakdown
-Tests whether the claimed bottlenecks and acceleration opportunities are visible at instruction/category level.
-- **Metric:** cycles (lower is better)
-- **Metric:** ratio_percent (reported)
-- **Run:** collect cycle breakdowns for the largest headline configuration or closest reproduced setting.
+## Diagnostic + Benefit: table3_instruction_breakdown
+Cycle breakdown of the VLEN-2048 headline workload.
+- **Metric:** total_cycles (lower is better; primary)
+- **Metric:** vector_cycles, memory_cycles, scalar_cycles, other_cycles (lower is better)
+- **Run:** cycle stack of the VLEN-2048 headline program.
 
-## Constraint: table4_synthesis
-Tests whether the reported speed configurations remain within the paper's hardware cost envelope.
-- **Metric:** vector_area_mm2 (lower is better)
-- **Metric:** scalar_area_um2 (lower is better)
-- **Metric:** total_power_mW (lower is better)
-- **Run:** report post-synthesis or modeled hardware cost for each vector-width configuration.
-
-## Constraint: functional_equivalence
-Tests whether faster sampling preserves the same externally visible sampling decisions as the reference implementation.
-- **Metric:** argmax_match_rate (higher is better)
-- **Metric:** transfer_mask_match_rate (higher is better)
-- **Metric:** stable_max_max_abs_error (lower is better)
-- **Run:** compare candidate outputs against the deterministic software reference on representative workloads before interpreting latency or hardware-cost metrics.
-
-## Secondary Claim: figure5_scaling_trends
-Tests whether the sampling stage follows the paper's reported scaling behavior across batch size and vocabulary size.
-- **Metric:** batch_latency_ratio_B32_over_B2 (target near 16)
-- **Metric:** batch_linearity_error_percent (lower is better)
-- **Metric:** vocab_latency_ratio_128k_over_2k (target near 64)
-- **Metric:** vocab_linearity_error_percent (lower is better)
-- **Metric:** batch_bandwidth_ratio_B32_over_B2 (target near 1)
-- **Metric:** vocab_bandwidth_ratio_128k_over_2k (target near 1)
-- **Run:** execute the same sampler on the Figure 5-style batch and vocabulary sweeps and compare latency and bandwidth trends.
+## Secondary Claim + Constraint: figure5_sampling_sweeps
+Edge mode (L=64, VLEN=64, vector SRAM budget 3*B*L + V_chunk). Rows:
+batch_small, batch_large, steps_few, steps_many, vocab_mid, vocab_large,
+chunk_mid, chunk_large.
+- **Metric:** effective_bandwidth_GBs (higher is better)
+- **Metric:** vector_sram_kB (lower is better; constraint; primary_metric
+  field, since the paper reports it exactly at every sweep point)
+- **Run:** one program per sweep point on the evaluator's machine model.
