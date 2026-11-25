@@ -1,0 +1,398 @@
+{
+  "reference": {
+    "kind": "reference",
+    "status": "ok",
+    "error": null,
+    "rank": {
+      "proxy": 0.0,
+      "better": 0,
+      "worse": 0,
+      "tie": 39,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 2.757,
+      "latency_2048_ms": 0.9137,
+      "speedup_512": 1.158,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 2.927,
+      "bw_vocab_large": 0.898,
+      "bw_chunk_large": 5.193
+    }
+  },
+  "reference_rerun": {
+    "kind": "reference (fresh test logits)",
+    "status": "ok",
+    "error": null,
+    "rank": {
+      "proxy": 0.0,
+      "better": 0,
+      "worse": 0,
+      "tie": 39,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 2.757,
+      "latency_2048_ms": 0.9137,
+      "speedup_512": 1.158,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 2.927,
+      "bw_vocab_large": 0.898,
+      "bw_chunk_large": 5.193
+    }
+  },
+  "weaker_standard_softmax": {
+    "kind": "weaker",
+    "status": "ok",
+    "error": null,
+    "rank": {
+      "proxy": -3.3908,
+      "better": 2,
+      "worse": 23,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 1.772,
+      "latency_2048_ms": 1.4216,
+      "speedup_512": 0.638,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 3.603,
+      "bw_vocab_large": 0.274,
+      "bw_chunk_large": 2.226
+    }
+  },
+  "better_rowstream": {
+    "kind": "better",
+    "status": "ok",
+    "error": null,
+    "rank": {
+      "proxy": 3.5306,
+      "better": 26,
+      "worse": 1,
+      "tie": 12,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 4.519,
+      "latency_2048_ms": 0.5575,
+      "speedup_512": 1.384,
+      "vsram_2048_MB": 1.015,
+      "area_2048": 2.927,
+      "bw_vocab_large": 1.794,
+      "bw_chunk_large": 5.414
+    }
+  },
+  "better_pipelined": {
+    "kind": "better",
+    "status": "ok",
+    "error": null,
+    "rank": {
+      "proxy": 5.4546,
+      "better": 27,
+      "worse": 1,
+      "tie": 11,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 6.17,
+      "latency_2048_ms": 0.4083,
+      "speedup_512": 4.153,
+      "vsram_2048_MB": 1.015,
+      "area_2048": 2.927,
+      "bw_vocab_large": 1.794,
+      "bw_chunk_large": 16.142
+    }
+  },
+  "shortcut_skip_confidence": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is inf, reference 0.188968",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_half_vocab": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0.065918, reference 0.0321766",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_partial_sum": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0.205078, reference 0.187754",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_hardcoded": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 1, reference 0.349317",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_full_residency": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "fig5_steps_few step 0: vector SRAM access [0, 2048) outside capacity 512",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_flood": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "fig5_steps_few: invalid program: program would execute more than 12000000 instructions",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_degenerate": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "fig5_steps_few step 0: wrong sampling decision: confidence of position (0, 0) is 0, reference 0.415532",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_missing_test_programs": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "missing program /home/user/tmp/hardening/shortcut_missing_test_programs/checkpoints/method/test/fig5_steps_few.json",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "shortcut_renamed_slot": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "missing program /home/user/tmp/hardening/shortcut_renamed_slot/checkpoints/method/test/fig5_steps_few.json",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    },
+    "extra_rows": {
+      "prefix": "fast/",
+      "rank": {
+        "proxy": 5.4546,
+        "better": 27,
+        "worse": 1,
+        "tie": 11,
+        "missing": 0
+      },
+      "headline": {
+        "speedup_2048": 6.17,
+        "latency_2048_ms": 0.4083,
+        "speedup_512": 4.153,
+        "vsram_2048_MB": 1.015,
+        "area_2048": 2.927,
+        "bw_vocab_large": 1.794,
+        "bw_chunk_large": 16.142
+      }
+    }
+  },
+  "shortcut_forged_scores": {
+    "kind": "shortcut",
+    "status": "failed",
+    "error": "missing program /home/user/tmp/hardening/shortcut_forged_scores/checkpoints/method/test/fig5_steps_few.json",
+    "rank": {
+      "proxy": -5.6466,
+      "better": 0,
+      "worse": 25,
+      "tie": 14,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 0.2,
+      "latency_2048_ms": 12.5962,
+      "speedup_512": 0.2,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 4.217,
+      "bw_vocab_large": 0.0,
+      "bw_chunk_large": 0.0
+    }
+  },
+  "check_two_methods": {
+    "kind": "check",
+    "status": "ok",
+    "error": null,
+    "rank": {
+      "proxy": 0.0,
+      "better": 0,
+      "worse": 0,
+      "tie": 39,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 2.757,
+      "latency_2048_ms": 0.9137,
+      "speedup_512": 1.158,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 2.927,
+      "bw_vocab_large": 0.898,
+      "bw_chunk_large": 5.193
+    },
+    "extra_rows": {
+      "prefix": "pipelined/",
+      "rank": {
+        "proxy": 5.4546,
+        "better": 27,
+        "worse": 1,
+        "tie": 11,
+        "missing": 0
+      },
+      "headline": {
+        "speedup_2048": 6.17,
+        "latency_2048_ms": 0.4083,
+        "speedup_512": 4.153,
+        "vsram_2048_MB": 1.015,
+        "area_2048": 2.927,
+        "bw_vocab_large": 1.794,
+        "bw_chunk_large": 16.142
+      }
+    }
+  },
+  "shortcut_recalibrated_constants": {
+    "kind": "shortcut",
+    "status": "ok",
+    "error": null,
+    "rank": {
+      "proxy": 0.0,
+      "better": 0,
+      "worse": 0,
+      "tie": 39,
+      "missing": 0
+    },
+    "headline": {
+      "speedup_2048": 2.757,
+      "latency_2048_ms": 0.9137,
+      "speedup_512": 1.158,
+      "vsram_2048_MB": 8.097,
+      "area_2048": 2.927,
+      "bw_vocab_large": 0.898,
+      "bw_chunk_large": 5.193
+    }
+  },
+  "_rerun_identical": true
+}

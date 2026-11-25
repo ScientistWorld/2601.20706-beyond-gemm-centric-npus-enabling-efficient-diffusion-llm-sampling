@@ -1,105 +1,569 @@
 {
+  "_slice": "train",
+  "_status": "complete",
+  "_methods": {
+    "method": {
+      "status": "ok",
+      "workloads": {
+        "fig5_steps_few": {
+          "cycles": 606892,
+          "cycle_stack": {
+            "vector": 99740,
+            "memory": 434688,
+            "scalar": 56580,
+            "other": 15884
+          },
+          "unit_busy_cycles": {
+            "VEC": 24576,
+            "SFP": 17152,
+            "SINT": 256,
+            "LSU": 512,
+            "MAP": 12,
+            "IVEC": 36,
+            "TOPK": 392,
+            "DMA": 36864
+          },
+          "vector_sram_elems": 512,
+          "fp_sram_elems": 128,
+          "int_sram_elems": 256,
+          "hbm_bytes": 528128,
+          "dynamic_instructions": 46612,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 0.606892,
+          "sim_seconds": 0.23
+        },
+        "fig5_batch_small": {
+          "cycles": 303510,
+          "cycle_stack": {
+            "vector": 49934,
+            "memory": 217344,
+            "scalar": 28290,
+            "other": 7942
+          },
+          "unit_busy_cycles": {
+            "VEC": 12288,
+            "SFP": 8576,
+            "SINT": 128,
+            "LSU": 256,
+            "MAP": 6,
+            "IVEC": 18,
+            "TOPK": 260,
+            "DMA": 18432
+          },
+          "vector_sram_elems": 512,
+          "fp_sram_elems": 128,
+          "int_sram_elems": 256,
+          "hbm_bytes": 264064,
+          "dynamic_instructions": 23306,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 0.30351,
+          "sim_seconds": 0.11
+        },
+        "fig5_steps_many": {
+          "cycles": 4854240,
+          "cycle_stack": {
+            "vector": 797024,
+            "memory": 3477504,
+            "scalar": 452640,
+            "other": 127072
+          },
+          "unit_busy_cycles": {
+            "VEC": 196608,
+            "SFP": 137216,
+            "SINT": 2048,
+            "LSU": 4096,
+            "MAP": 96,
+            "IVEC": 288,
+            "TOPK": 2240,
+            "DMA": 294912
+          },
+          "vector_sram_elems": 512,
+          "fp_sram_elems": 128,
+          "int_sram_elems": 256,
+          "hbm_bytes": 4225024,
+          "dynamic_instructions": 372896,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 4.85424,
+          "sim_seconds": 1.75
+        },
+        "fig5_batch_large": {
+          "cycles": 4856100,
+          "cycle_stack": {
+            "vector": 798914,
+            "memory": 3477504,
+            "scalar": 452640,
+            "other": 127042
+          },
+          "unit_busy_cycles": {
+            "VEC": 196608,
+            "SFP": 137216,
+            "SINT": 2048,
+            "LSU": 4096,
+            "MAP": 96,
+            "IVEC": 288,
+            "TOPK": 4160,
+            "DMA": 294912
+          },
+          "vector_sram_elems": 6272,
+          "fp_sram_elems": 2048,
+          "int_sram_elems": 4096,
+          "hbm_bytes": 4225024,
+          "dynamic_instructions": 372896,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 4.8561,
+          "sim_seconds": 1.71
+        },
+        "fig5_vocab_mid": {
+          "cycles": 4706710,
+          "cycle_stack": {
+            "vector": 768782,
+            "memory": 3392000,
+            "scalar": 417666,
+            "other": 128262
+          },
+          "unit_busy_cycles": {
+            "VEC": 192000,
+            "SFP": 128384,
+            "SINT": 128,
+            "LSU": 256,
+            "MAP": 6,
+            "IVEC": 18,
+            "TOPK": 260,
+            "DMA": 288000
+          },
+          "vector_sram_elems": 512,
+          "fp_sram_elems": 128,
+          "int_sram_elems": 256,
+          "hbm_bytes": 4224000,
+          "dynamic_instructions": 352778,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 4.70671,
+          "sim_seconds": 1.64
+        },
+        "table2_vlen512": {
+          "cycles": 2174884,
+          "cycle_stack": {
+            "vector": 1773154,
+            "memory": 392976,
+            "scalar": 6672,
+            "other": 2082
+          },
+          "unit_busy_cycles": {
+            "VEC": 379392,
+            "SFP": 1536,
+            "SINT": 512,
+            "LSU": 1024,
+            "MAP": 48,
+            "IVEC": 144,
+            "TOPK": 1056,
+            "DMA": 391472
+          },
+          "vector_sram_elems": 4033536,
+          "fp_sram_elems": 512,
+          "int_sram_elems": 1024,
+          "hbm_bytes": 66528000,
+          "dynamic_instructions": 382560,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 2.174884,
+          "sim_seconds": 4.55
+        },
+        "table2_vlen1024": {
+          "cycles": 1293220,
+          "cycle_stack": {
+            "vector": 891490,
+            "memory": 392976,
+            "scalar": 6672,
+            "other": 2082
+          },
+          "unit_busy_cycles": {
+            "VEC": 190464,
+            "SFP": 1536,
+            "SINT": 512,
+            "LSU": 1024,
+            "MAP": 48,
+            "IVEC": 144,
+            "TOPK": 1056,
+            "DMA": 391472
+          },
+          "vector_sram_elems": 4033536,
+          "fp_sram_elems": 512,
+          "int_sram_elems": 1024,
+          "hbm_bytes": 66528000,
+          "dynamic_instructions": 193632,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 1.29322,
+          "sim_seconds": 1.39
+        },
+        "table2_vlen2048": {
+          "cycles": 912292,
+          "cycle_stack": {
+            "vector": 510562,
+            "memory": 392976,
+            "scalar": 6672,
+            "other": 2082
+          },
+          "unit_busy_cycles": {
+            "VEC": 95232,
+            "SFP": 1536,
+            "SINT": 512,
+            "LSU": 1024,
+            "MAP": 48,
+            "IVEC": 144,
+            "TOPK": 1056,
+            "DMA": 391472
+          },
+          "vector_sram_elems": 4033536,
+          "fp_sram_elems": 512,
+          "int_sram_elems": 1024,
+          "hbm_bytes": 66528000,
+          "dynamic_instructions": 98400,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 0.912292,
+          "sim_seconds": 0.76
+        },
+        "fig5_vocab_large": {
+          "cycles": 18818710,
+          "cycle_stack": {
+            "vector": 3072782,
+            "memory": 13568000,
+            "scalar": 1665666,
+            "other": 512262
+          },
+          "unit_busy_cycles": {
+            "VEC": 768000,
+            "SFP": 512384,
+            "SINT": 128,
+            "LSU": 256,
+            "MAP": 6,
+            "IVEC": 18,
+            "TOPK": 260,
+            "DMA": 1152000
+          },
+          "vector_sram_elems": 512,
+          "fp_sram_elems": 128,
+          "int_sram_elems": 256,
+          "hbm_bytes": 16896000,
+          "dynamic_instructions": 1408778,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 18.81871,
+          "sim_seconds": 6.49
+        },
+        "fig5_chunk_mid": {
+          "cycles": 4162582,
+          "cycle_stack": {
+            "vector": 3072782,
+            "memory": 950784,
+            "scalar": 106498,
+            "other": 32518
+          },
+          "unit_busy_cycles": {
+            "VEC": 768000,
+            "SFP": 32640,
+            "SINT": 128,
+            "LSU": 256,
+            "MAP": 6,
+            "IVEC": 18,
+            "TOPK": 260,
+            "DMA": 168576
+          },
+          "vector_sram_elems": 2432,
+          "fp_sram_elems": 128,
+          "int_sram_elems": 256,
+          "hbm_bytes": 16896000,
+          "dynamic_instructions": 809098,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 4.162582,
+          "sim_seconds": 5.07
+        },
+        "fig5_chunk_large": {
+          "cycles": 3299606,
+          "cycle_stack": {
+            "vector": 3072782,
+            "memory": 207488,
+            "scalar": 14978,
+            "other": 4358
+          },
+          "unit_busy_cycles": {
+            "VEC": 768000,
+            "SFP": 4480,
+            "SINT": 128,
+            "LSU": 256,
+            "MAP": 6,
+            "IVEC": 18,
+            "TOPK": 260,
+            "DMA": 108160
+          },
+          "vector_sram_elems": 16768,
+          "fp_sram_elems": 128,
+          "int_sram_elems": 256,
+          "hbm_bytes": 16896000,
+          "dynamic_instructions": 773898,
+          "ops_used": [
+            "H_PREFETCH_V",
+            "I_EQ_MASK",
+            "S_EXP_F",
+            "S_MAP_V_FP",
+            "S_MOVI_F",
+            "S_MOVI_I",
+            "S_MOV_F",
+            "S_MUL_F",
+            "S_RECIP_F",
+            "S_ST_FP",
+            "S_ST_INT",
+            "S_SUB_F",
+            "V_EXP_VF",
+            "V_RED_MAX_IDX",
+            "V_RED_SUM",
+            "V_SELECT_INT",
+            "V_TOPK_MASK"
+          ],
+          "latency_ms": 3.299606,
+          "sim_seconds": 4.89
+        }
+      }
+    }
+  },
   "experiments": {
     "table2_sampling_performance": {
       "results": {
-        "a6000_gpu": {
-          "latency_ms": 2.51,
-          "speedup_vs_a6000": 1.0,
-          "vector_sram_MB": 0.0,
-          "int_sram_kB": 0.0,
-          "fp_sram_kB": 0.0
-        },
-        "dplena_512": {
-          "latency_ms": 3.404898,
-          "speedup_vs_a6000": 0.7371733308897945,
+        "vlen512": {
+          "speedup_vs_a6000": 1.1540845396811967,
+          "latency_ms": 2.174884,
           "vector_sram_MB": 8.067072,
-          "int_sram_kB": 8.0,
-          "fp_sram_kB": 1.0
+          "vector_area_mm2": 0.733836,
+          "scalar_area_um2": 661.0,
+          "total_power_mW": 382.37913820000006
         },
-        "dplena_1024": {
-          "latency_ms": 1.784362,
-          "speedup_vs_a6000": 1.4066652394525325,
+        "vlen1024": {
+          "speedup_vs_a6000": 1.9408917276256166,
+          "latency_ms": 1.29322,
           "vector_sram_MB": 8.067072,
-          "int_sram_kB": 8.0,
-          "fp_sram_kB": 2.0
+          "vector_area_mm2": 1.464972,
+          "scalar_area_um2": 661.0,
+          "total_power_mW": 763.0085398
         },
-        "dplena_2048": {
-          "latency_ms": 0.985492,
-          "speedup_vs_a6000": 2.5469511675386505,
+        "vlen2048": {
+          "speedup_vs_a6000": 2.751312079904241,
+          "latency_ms": 0.912292,
           "vector_sram_MB": 8.067072,
-          "int_sram_kB": 8.0,
-          "fp_sram_kB": 4.0
+          "vector_area_mm2": 2.927244,
+          "scalar_area_um2": 661.0,
+          "total_power_mW": 1524.267343
         }
       }
     },
     "table3_instruction_breakdown": {
       "results": {
-        "dplena_2048_vector": {
-          "cycles": 483547,
-          "ratio_percent": 49.06655761792079
-        },
-        "dplena_2048_memory": {
-          "cycles": 392320,
-          "ratio_percent": 39.809557053735595
-        },
-        "dplena_2048_scalar": {
-          "cycles": 106015,
-          "ratio_percent": 10.757570837713548
-        },
-        "dplena_2048_other": {
-          "cycles": 3610,
-          "ratio_percent": 0.36631449063006094
-        },
-        "dplena_2048_total": {
-          "cycles": 985492,
-          "ratio_percent": 100.0
+        "vlen2048": {
+          "total_cycles": 912292.0,
+          "vector_cycles": 510562.0,
+          "memory_cycles": 392976.0,
+          "scalar_cycles": 6672.0,
+          "other_cycles": 2082.0
         }
       }
     },
-    "table4_synthesis": {
+    "figure5_sampling_sweeps": {
       "results": {
-        "dplena_512": {
-          "vector_area_mm2": 0.731,
-          "total_power_mW": 381.72,
-          "scalar_area_um2": 661.0
+        "batch_small": {
+          "effective_bandwidth_GBs": 0.8700339362788706,
+          "vector_sram_kB": 1.0
         },
-        "dplena_1024": {
-          "vector_area_mm2": 1.464,
-          "total_power_mW": 762.65,
-          "scalar_area_um2": 661.0
+        "batch_large": {
+          "effective_bandwidth_GBs": 0.8700446860649492,
+          "vector_sram_kB": 12.25
         },
-        "dplena_2048": {
-          "vector_area_mm2": 2.931,
-          "total_power_mW": 1524.53,
-          "scalar_area_um2": 661.0
-        }
-      }
-    },
-    "functional_equivalence": {
-      "results": {
-        "table2_vlen2048": {
-          "argmax_match_rate": 1.0,
-          "transfer_mask_match_rate": 1.0,
-          "stable_max_max_abs_error": 2.3283064365386963e-10,
-          "committed_fraction": 1.0
+        "steps_few": {
+          "effective_bandwidth_GBs": 0.870217435721677,
+          "vector_sram_kB": 1.0
         },
-        "latency_vocab_128k": {
-          "argmax_match_rate": 1.0,
-          "transfer_mask_match_rate": 1.0,
-          "stable_max_max_abs_error": 1.6298145055770874e-09,
-          "committed_fraction": 1.0
-        }
-      }
-    },
-    "figure5_scaling_trends": {
-      "results": {
-        "dplena_scaling": {
-          "batch_latency_ratio_B32_over_B2": 16.000005619366586,
-          "batch_linearity_error_percent": 3.512104116421e-05,
-          "vocab_latency_ratio_128k_over_2k": 52.50321989705321,
-          "vocab_linearity_error_percent": 17.963718910854364,
-          "batch_bandwidth_ratio_B32_over_B2": 0.9999996487897116,
-          "vocab_bandwidth_ratio_128k_over_2k": 1.2189728577692822
+        "steps_many": {
+          "effective_bandwidth_GBs": 0.8703780612413066,
+          "vector_sram_kB": 1.0
+        },
+        "vocab_mid": {
+          "effective_bandwidth_GBs": 0.897442162359695,
+          "vector_sram_kB": 1.0
+        },
+        "vocab_large": {
+          "effective_bandwidth_GBs": 0.8978298725045447,
+          "vector_sram_kB": 1.0
+        },
+        "chunk_mid": {
+          "effective_bandwidth_GBs": 4.0590191376410125,
+          "vector_sram_kB": 4.75
+        },
+        "chunk_large": {
+          "effective_bandwidth_GBs": 5.120611369963565,
+          "vector_sram_kB": 32.75
         }
       }
     }
