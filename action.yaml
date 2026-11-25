@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Resubmit (previous worker node died before run.sh started): reproduce reference on the gym-owned machine model, then run better/weaker variants and shortcuts through the hidden test."
+notes: "Hidden test runs submitted programs on a gym-owned NPU model with fresh logits and per-step decision/confidence checks; reference 2.76x vs A6000 (paper 2.53x), weaker baseline -3.39, better schedules +3.53/+5.45, all shortcuts fail with worst values (HARDENING.md). validate.py passes in all modes."
